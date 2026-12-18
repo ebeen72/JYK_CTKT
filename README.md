@@ -1,0 +1,36 @@
+# @강지형프로파일러 한국 고대사 자막 수집기
+
+YouTube 채널 [`@강지형프로파일러`](https://www.youtube.com/@%EA%B0%95%EC%A7%80%ED%98%95%ED%94%84%EB%A1%9C%ED%8C%8C%EC%9D%BC%EB%9F%AC/videos)의 영상 중 **한국 고대사 관련 콘텐츠(고조선~삼국·남북국·후삼국 및 고대사·고려 혼재 영상)**만 선별하여 한국어 자막을 `.md`와 `.srt` 형식으로 이중 저장하는 도구입니다.
+
+## 요구 사항
+- Python 3.10+
+- `yt-dlp` (`pip install yt-dlp`)
+
+## 사용 방법
+
+```powershell
+# 1. 분류 결과 미리보기 (다운로드 없이 CSV만 생성)
+python src/fetch_subtitles.py --dry-run
+
+# 2. 소량(3편) 테스트 수집
+python src/fetch_subtitles.py --limit 3
+
+# 3. 전체 대상 수집 (이미 성공한 영상은 자동 스킵 / 신규 영상 증분 수집 지원)
+python src/fetch_subtitles.py
+
+# 4. 기존 파일 포함 전체 재수집
+python src/fetch_subtitles.py --force
+```
+
+## 출력 구조
+- `subtitles/md/` : YAML frontmatter 메타데이터 + 1분 구간 타임스탬프가 포함된 정제 Markdown 본문
+- `subtitles/srt/` : 표준 UTF-8 SRT 타임스탬프 자막 파일
+- `data/manifest.json` : 수집 상태 캐시 (중단 후 재개 및 증분 실행용)
+- `data/index.csv` : 수집 대상(고대사) 영상 목록 및 수집 결과 인덱스
+- `data/excluded_report.csv` : 제외된 영상(고려사 단독·비역사) 목록 및 제외 사유. 금나라 2부작은 발해·신라 계승 논의라 예외로 포함
+- `data/classification_preview.csv` : 채널 전체 영상 분류 결과표
+
+## 테스트
+```powershell
+python -m unittest discover -s tests -v
+```
