@@ -4,7 +4,8 @@ YouTube 채널 [`@강지형프로파일러`](https://www.youtube.com/@%EA%B0%95%
 
 ## 요구 사항
 - Python 3.10+
-- `yt-dlp` (`pip install yt-dlp`)
+- `yt-dlp` (`pip install yt-dlp`) : 자막 수집
+- `markdown` (`pip install markdown`) : 검증 결과 HTML 변환
 
 ## 사용 방법
 
@@ -26,6 +27,8 @@ python src/fetch_subtitles.py --force
 - `subtitles/md/` : YAML frontmatter 메타데이터 + 1분 구간 타임스탬프가 포함된 정제 Markdown 본문
 - `subtitles/srt/` : 표준 UTF-8 SRT 타임스탬프 자막 파일
 - `summaries/` : 자막에서 역사 내용만 정리한 영상별 Markdown (자막 파일과 같은 이름, 영상의 주장을 옮긴 것으로 미검증)
+- `verified/md/` : 자막의 주장을 역사서 원문과 대조한 영상별 검증 결과 (원본). 작성 규칙은 `AGENTS.md` 참조
+- `verified/html/` : 위 Markdown을 `python src/build_html.py`로 변환한 읽기용 HTML과 목록 페이지 `index.html`
 - `data/manifest.json` : 수집 상태 캐시 (중단 후 재개 및 증분 실행용)
 - `data/index.csv` : 수집 대상(고대사) 영상 목록 및 수집 결과 인덱스
 - `data/excluded_report.csv` : 제외된 영상(고려사 단독·비역사) 목록 및 제외 사유. 금나라 2부작은 발해·신라 계승 논의라 예외로 포함
