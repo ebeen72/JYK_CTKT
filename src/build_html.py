@@ -43,12 +43,13 @@ main { max-width:860px; margin:0 auto; padding:32px 20px 80px; }
 h1 { font-size:1.6em; line-height:1.35; margin:0 0 12px; }
 h2 { font-size:1.3em; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
 h3 { font-size:1.1em; margin:36px 0 8px; }
-a { color:var(--link); word-break:break-all; }
+a { color:var(--link); overflow-wrap:anywhere; }
 .meta { color:var(--muted); font-size:0.9em; margin:0 0 24px; padding:0; list-style:none; }
 .meta li { display:inline-block; margin-right:16px; }
 blockquote { margin:12px 0; padding:10px 16px; background:var(--panel); border-left:4px solid var(--line);
   font-family:"Noto Serif CJK KR","Noto Serif KR","Batang","Source Han Serif K",serif; font-size:1.08em; }
-blockquote p { margin:4px 0; }
+blockquote p { margin:0; }
+blockquote p + p { margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); }
 table { border-collapse:collapse; width:100%; margin:16px 0; font-size:0.94em; }
 th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
 th { background:var(--panel); }
@@ -59,6 +60,11 @@ code { background:var(--panel); padding:1px 5px; border-radius:4px; font-size:0.
 .result.partial { border-color:#9a6700; }
 .result.differ { border-color:#cf222e; }
 .result.notfound, .result.open, .result.unavailable { border-color:var(--muted); }
+.status { display:inline-block; padding:0 8px; border-radius:4px; border:1px solid var(--line); background:var(--panel);
+  color:var(--fg); font-size:0.88em; font-weight:600; white-space:nowrap; }
+.status.partial { border-color:#9a6700; }
+.status.done { border-color:#1a7f37; }
+h3:target { background:var(--panel); outline:2px solid var(--line); outline-offset:4px; }
 nav.top { font-size:0.9em; margin-bottom:20px; }
 ul.index { padding-left:20px; }
 ul.index li { margin:6px 0; }
@@ -116,15 +122,67 @@ def mark_results(body_html: str) -> str:
     return re.sub(rf"<strong>({pattern})</strong>", repl, body_html)
 
 
+def normalize_list_indent(body_md: str) -> str:
+    """하위 목록을 두 칸으로 들여 쓴 문서는 네 칸으로 바꾼다(변환기는 네 칸이어야 하위 목록으로 본다)."""
+    item = re.compile(r"^( +)(?=(?:[-*+]|\d+\.) )", re.MULTILINE)
+    indents = [len(match.group(1)) for match in item.finditer(body_md)]
+    if not indents or min(indents) != 2:
+        return body_md
+    return item.sub(lambda match: match.group(1) * 2, body_md)
+
+
+def link_claims(body_html: str) -> str:
+    """주장 제목에 `claim-번호` 앵커를 달고, 요약 표의 번호와 본문의 "주장 N"을 그 앵커로 잇는다."""
+    numbers: set[str] = set()
+
+    def heading(match: re.Match[str]) -> str:
+        numbers.add(match.group(1))
+        return f'<h3 id="claim-{match.group(1)}">{match.group(1)}. '
+
+    body_html = re.sub(r"<h3>(\d+)\. ", heading, body_html)
+    if not numbers:
+        return body_html
+
+    def link(number: str) -> str:
+        return f'<a href="#claim-{number}">{number}</a>' if number in numbers else number
+
+    # 본문의 "주장 12" (태그 안과 "주장 35개" 같은 개수 표현은 건드리지 않는다)
+    body_html = re.sub(
+        r"주장 (\d+)(?!\d|개|가지)(?![^<]*>)",
+        lambda m: f'<a href="#claim-{m.group(1)}">주장 {m.group(1)}</a>' if m.group(1) in numbers else m.group(0),
+        body_html,
+    )
+    # 검증 요약 표: 대조 결과 | 개수 | 해당 주장 번호들
+    labels = "|".join(re.escape(label) for label in RESULT_LABELS)
+    return re.sub(
+        rf"(<td>(?:{labels})</td>\s*<td>\d+</td>\s*<td>)([\d, ]+)(</td>)",
+        lambda m: m.group(1) + re.sub(r"\d+", lambda n: link(n.group(0)), m.group(2)) + m.group(3),
+        body_html,
+    )
+
+
+def status_badge(meta: dict[str, str]) -> str:
+    """머리말의 status(검증 완료/부분 검증)를 화면 표시용으로 만든다. 없으면 빈 문자열."""
+    status = meta.get("status", "").strip()
+    if not status:
+        return ""
+    kind = "partial" if "부분" in status else "done" if "완료" in status else "other"
+    return f'<span class="status {kind}">{html.escape(status)}</span>'
+
+
 def render_page(md_text: str, fallback_title: str) -> tuple[str, dict[str, str]]:
     meta, body_md = split_frontmatter(md_text)
+    body_md = normalize_list_indent(body_md)
     body = markdown.markdown(body_md, extensions=["tables", "sane_lists"], output_format="html")
     body = mark_results(body)
+    body = link_claims(body)
     # 원문 링크는 새 탭에서 열리게 한다.
     body = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', body)
 
     title = meta.get("title") or fallback_title
     items = []
+    if status_badge(meta):
+        items.append(status_badge(meta))
     if meta.get("upload_date"):
         items.append(f"영상 게시일 {html.escape(meta['upload_date'])}")
     if meta.get("verified_date"):
@@ -147,7 +205,8 @@ def render_index(entries: list[tuple[str, dict[str, str]]]) -> str:
         title = html.escape(meta.get("title") or Path(filename).stem)
         date = html.escape(meta.get("upload_date", ""))
         href = html.escape(filename, quote=True)
-        rows.append(f'<li><span class="date">{date}</span><a href="{href}">{title}</a></li>')
+        badge = status_badge(meta)
+        rows.append(f'<li><span class="date">{date}</span><a href="{href}">{title}</a>{" " + badge if badge else ""}</li>')
     body = "<h1>검증 결과 목록</h1>\n<p>영상 게시일 순이다. 모두 " + str(len(rows)) + "편.</p>\n"
     body += '<ul class="index">\n' + "\n".join(rows) + "\n</ul>"
     return PAGE.format(title="검증 결과 목록", css=CSS, body=body)
