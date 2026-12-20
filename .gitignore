@@ -4,3 +4,6 @@ __pycache__/
 venv/
 .idea/
 .vscode/
+
+# Local copies of source images and pages (not for redistribution)
+local_sources/
