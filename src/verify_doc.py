@@ -177,6 +177,9 @@ def check_summary(doc: str, results: dict[int, str]) -> list[str]:
     return errors
 
 
+NEEDS_FOR_DONE = ("원문 인용이 없다", "해석이 없다", "출처에 원문 링크가 없다")
+
+
 def verify(path: Path, root: Path = ROOT):
     """문서 하나를 검사해 (주장 수, 오류 목록, 주의 목록)을 돌려준다. 목록의 원소는 (위치, 내용)이다."""
     doc = path.read_text(encoding="utf-8")
@@ -196,6 +199,8 @@ def verify(path: Path, root: Path = ROOT):
         errors.append(("점검 파일", f"{check.name}이 없다"))
     active = {int(n) for r in items if r[5] != "제외" for n in re.findall(r"\d+", r[4])}
     excluded = {int(n) for r in items if r[5] == "제외" for n in re.findall(r"\d+", r[4])} - active
+    judged = {int(n) for r in items if r[5] not in ("제외", "의견") for n in re.findall(r"\d+", r[4])}
+    opinion = {int(n) for r in items if r[5] == "의견" for n in re.findall(r"\d+", r[4])} - judged
 
     results: dict[int, str] = {}
     found = claims(doc)
@@ -207,6 +212,8 @@ def verify(path: Path, root: Path = ROOT):
         errs, warns, results[number] = check_claim(root, body, transcript, times)
         if number in excluded:  # 사용자가 범위에서 뺀 주장은 완료 조건을 따지지 않는다
             continue
+        if number in opinion:  # 의견은 문서에 남기되 완료 조건(원문 인용, 링크)을 따지지 않는다(WORKFLOW.md 3절)
+            errs = [e for e in errs if e not in NEEDS_FOR_DONE]
         errors += [(f"주장 {number}", e) for e in errs]
         notes += [(f"주장 {number}", w) for w in warns]
     errors += [("검증 요약", e) for e in check_summary(doc, results)]

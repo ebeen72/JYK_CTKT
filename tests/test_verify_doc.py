@@ -85,6 +85,11 @@ class VerifyDocTests(unittest.TestCase):
         self.assertIn("원문 링크가 없다", self.run_verify(claim)[0])
         self.assertEqual(self.run_verify(claim, status="제외")[0], "")
 
+    def test_opinion_claim_needs_no_quote_but_other_checks_stay(self):
+        claim = CLAIM.replace(f"({LINK})", "")
+        self.assertEqual(self.run_verify(claim, status="의견")[0], "")
+        self.assertIn("자막에 없는 시점", self.run_verify(claim.replace("[00:00]", "[09:00]"), status="의견")[0])
+
     def test_exception_needs_no_translation(self):
         claim = CLAIM.replace("- **해석** : 왕이 시조가 되었다.\n", "").replace(
             "- **대조 결과**", f"- **예외** : {verify_doc.EXCEPTION}\n- **대조 결과**")
