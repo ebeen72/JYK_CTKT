@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>삼국의 일식은 어디에서 보았나</title>
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --panel:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --panel:#161b22; --line:#30363d; --link:#4493f8; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:17px; line-height:1.75; }
+main { max-width:860px; margin:0 auto; padding:32px 20px 80px; }
+h1 { font-size:1.6em; line-height:1.35; margin:0 0 12px; }
+h2 { font-size:1.3em; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+h3 { font-size:1.1em; margin:36px 0 8px; }
+a { color:var(--link); overflow-wrap:anywhere; }
+.meta { color:var(--muted); font-size:0.9em; margin:0 0 24px; padding:0; list-style:none; }
+.meta li { display:inline-block; margin-right:16px; }
+blockquote { margin:12px 0; padding:10px 16px; background:var(--panel); border-left:4px solid var(--line);
+  font-family:"Noto Serif CJK KR","Noto Serif KR","Batang","Source Han Serif K",serif; font-size:1.08em; }
+blockquote p { margin:0; }
+blockquote p + p { margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); }
+table { border-collapse:collapse; width:100%; margin:16px 0; font-size:0.94em; }
+th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+th { background:var(--panel); }
+code { background:var(--panel); padding:1px 5px; border-radius:4px; font-size:0.92em; }
+.result { display:inline-block; padding:1px 9px; border-radius:11px; border:1px solid var(--line);
+  background:var(--panel); font-weight:600; font-size:0.92em; white-space:nowrap; }
+.result.match { border-color:#1a7f37; }
+.result.partial { border-color:#9a6700; }
+.result.differ { border-color:#cf222e; }
+.result.notfound, .result.open, .result.unavailable { border-color:var(--muted); }
+.status { display:inline-block; padding:0 8px; border-radius:4px; border:1px solid var(--line); background:var(--panel);
+  color:var(--fg); font-size:0.88em; font-weight:600; white-space:nowrap; }
+.status.partial { border-color:#9a6700; }
+.status.done { border-color:#1a7f37; }
+h3:target { background:var(--panel); outline:2px solid var(--line); outline-offset:4px; }
+nav.top { font-size:0.9em; margin-bottom:20px; }
+ul.index { padding-left:20px; }
+ul.index li { margin:6px 0; }
+ul.index .date { color:var(--muted); font-size:0.9em; margin-right:8px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>삼국의 일식은 어디에서 보았나</h1>
+
+<h2>한눈에 보기</h2>
+<ul>
+<li><strong>일식 기록만으로는 삼국이 어디에 있었는지 알 수 없다.</strong> 『삼국사기』는 일식을 본 곳을 적지 않는다. 220년까지의 일식 35개는 모두 중국의 『한서』나 『후한서』에도 나온다.</li>
+<li><strong>중국 역사책의 틀린 날짜까지 같다.</strong> 직접 계산하면 기원전 34년과 308년의 일식은 그날 동아시아에서 볼 수 없었는데, 두 나라의 책에 같은 날짜로 적혀 있다. 삼국이 스스로 본 것이 아닌 기록이 섞여 있을 가능성이 크다.</li>
+<li><strong>양자강이나 하북이 가장 잘 보였다는 계산은 사실이다.</strong> 그러나 중국 도읍에서 보인 일식을 아무렇게나 골라 계산해도 비슷한 곳이 나온다. 경주에서도 거의 모두 보였다.</li>
+<li><strong>통일 뒤에는 당나라 기록을 그대로 옮긴 것이 아닌 일식도 있다.</strong> 801년 5월 초하루를 『구당서』는 일식이 있었다고 적고, 『삼국사기』는 있어야 할 일식이 없었다고 적는다.</li>
+<li><strong>신라는 고구려가 망하기 전에도 천문을 기록하였다.</strong> 400년, 631년, 647년의 기록이 있고, 경주의 첨성대는 선덕여왕이 쌓았다고 적혀 있다.</li>
+</ul>
+<h2>기록을 어떻게 다루었나</h2>
+<ul>
+<li>어느 쪽에 유리하든 찾은 기록을 모두 싣고, 각 기록이 말하지 않는 것도 적었다.</li>
+<li>뒤의 책이 앞의 책을 이어받은 기록은 한 계통으로 보았다.</li>
+<li>기억에서 떠올린 내용은 원문을 확인한 것만 실었다. 확인하지 못한 것은 끝에 따로 적었다.</li>
+</ul>
+<h2>가. 일식 기록은 중국의 역사책과 겹친다</h2>
+<h3 id="claim-1">1. 『삼국사기』의 일식은 중국 역사책의 일식과 날짜가 같다</h3>
+<blockquote>
+<p>二十四年夏六月. 壬申晦. 日有食之.</p>
+<p>建昭五年六月壬申晦，日有食之，不盡如鉤，因入。</p>
+<p>五年春正月丙子朔. 日有食之.</p>
+<p>二年正月丙子朔，日有蝕之。</p>
+<p>二十八年春正月丙申晦日有食之.</p>
+<p>八年正月丙申晦，日有蝕之，在營室十三度。</p>
+<p>十七年夏五月甲戌朔. 日有食之.</p>
+<p>十八年五月甲戌朔，日有蝕之。</p>
+<p>八月辛巳朔, 日有食之.</p>
+<p>八月辛巳朔，日有蝕之。</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 24년 여름 6월 임신일 그믐에 일식이 있었다. / 건소 5년(기원전 34) 6월 임신일 그믐에 일식이 있었다. 갈고리처럼 남고 다 가려지지 않은 채 해가 졌다. / 5년 봄 정월 병자일 초하루에 일식이 있었다. / (영가) 2년(308) 정월 병자일 초하루에 일식이 있었다. / 28년 봄 정월 병신일 그믐에 일식이 있었다. / (연희) 8년(165) 정월 병신일 그믐에 일식이 있었다. 영실 13도에 있었다. / 17년 여름 5월 갑술일 초하루에 일식이 있었다. / (태화) 18년(494) 5월 갑술일 초하루에 일식이 있었다. / 8월 신사일 초하루에 일식이 있었다. / (정원 3년, 787) 8월 신사일 초하루에 일식이 있었다.</li>
+<li><strong>출처</strong> : 『삼국사기(三國史記)』 <a href="https://dl.ndl.go.jp/pid/1920811/1/10" target="_blank" rel="noopener">권1 신라본기 혁거세 24년(기원전 34). 일본 국립국회도서관 소장본 (2026-12-29 확인)</a>; 『한서(漢書)』 <a href="https://hanchi.ihp.sinica.edu.tw/ihp/hanji.htm" target="_blank" rel="noopener">권27하의하 오행지 일식. 대만 중앙연구원 한적전자문헌에서 읽었다. 조목마다 따로 된 주소가 없어 첫 화면의 주소를 적는다 (2026-12-29 확인)</a>; 『삼국사기(三國史記)』 <a href="https://dl.ndl.go.jp/pid/1920811/1/122" target="_blank" rel="noopener">권24 백제본기 비류왕 5년(308). 일본 국립국회도서관 소장본 (2026-12-29 확인)</a>; 『진서(晉書)』 <a href="https://hanchi.ihp.sinica.edu.tw/ihp/hanji.htm" target="_blank" rel="noopener">권12 천문지 중 일식. 대만 중앙연구원 한적전자문헌에서 읽었다. 조목마다 따로 된 주소가 없어 첫 화면의 주소를 적는다 (2026-12-29 확인)</a>; 『삼국사기(三國史記)』 <a href="https://dl.ndl.go.jp/pid/1920811/1/118" target="_blank" rel="noopener">권23 백제본기 개루왕 28년(155). 일본 국립국회도서관 소장본 (2026-12-29 확인)</a>; 『후한서(後漢書)』 <a href="https://hanchi.ihp.sinica.edu.tw/ihp/hanji.htm" target="_blank" rel="noopener">지18 오행6 일식. 대만 중앙연구원 한적전자문헌에서 읽었다. 조목마다 따로 된 주소가 없어 첫 화면의 주소를 적는다 (2026-12-29 확인)</a>; 『삼국사기(三國史記)』 <a href="https://dl.ndl.go.jp/pid/1920811/1/129" target="_blank" rel="noopener">권26 백제본기 동성왕 17년(495). 일본 국립국회도서관 소장본 (2026-12-29 확인)</a>; 『위서(魏書)』 <a href="https://hanchi.ihp.sinica.edu.tw/ihp/hanji.htm" target="_blank" rel="noopener">권105의1 천상지. 대만 중앙연구원 한적전자문헌에서 읽었다. 조목마다 따로 된 주소가 없어 첫 화면의 주소를 적는다 (2026-12-29 확인)</a>; 『삼국사기(三國史記)』 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_010_0020_0200" target="_blank" rel="noopener">권10 신라본기 원성왕 3년(787) (2026-12-29 확인)</a>; 『구당서(舊唐書)』 <a href="https://hanchi.ihp.sinica.edu.tw/ihp/hanji.htm" target="_blank" rel="noopener">권12 덕종본기 상. 대만 중앙연구원 한적전자문헌에서 읽었다. 조목마다 따로 된 주소가 없어 첫 화면의 주소를 적는다 (2026-12-29 확인)</a></li>
+<li><strong>읽을 때 주의</strong> : 220년까지의 일식 35개는 모두 『한서』나 『후한서』에도 나온다. 그 가운데 넷은 글자나 달이나 해가 조금 다르다. 개루왕 28년은 열 해, 동성왕 17년은 한 해가 어긋난다. 직접 계산하면, 『한서』의 기원전 34년 일식은 그날 달이 해에서 3도 넘게 벗어나 지구 어디에서도 일어날 수 없고, 『진서』의 308년 일식은 그달에 동아시아에서 보인 것이 없는데, 『삼국사기』에도 같은 날짜로 적혀 있다. 옮겨 적었다고 밝힌 구절은 『삼국사기』에 없다.</li>
+</ul>
+<h3 id="claim-2">2. 도읍의 사관이 보지 못한 일식도 적었다</h3>
+<blockquote>
+<p>六十四年春三月. 日有食之.</p>
+<p>三年三月二日辛亥，日有蝕之，在婁五度。史官不見，遼東以聞。</p>
+<p>史官不見，郡國以聞。</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 64년 봄 3월에 일식이 있었다. / (원초) 3년(116) 3월 2일 신해일에 일식이 있었다. 누 5도에 있었다. 사관은 보지 못했고 요동에서 아뢰었다. / 사관은 보지 못했고 군과 국에서 아뢰었다.</li>
+<li><strong>출처</strong> : 『삼국사기(三國史記)』 <a href="https://dl.ndl.go.jp/pid/1920811/1/82" target="_blank" rel="noopener">권15 고구려본기 태조왕 64년(116). 일본 국립국회도서관 소장본 (2026-12-29 확인)</a>; 『후한서(後漢書)』 <a href="https://hanchi.ihp.sinica.edu.tw/ihp/hanji.htm" target="_blank" rel="noopener">지18 오행6 일식. 대만 중앙연구원 한적전자문헌에서 읽었다. 조목마다 따로 된 주소가 없어 첫 화면의 주소를 적는다 (2026-12-29 확인)</a>; 『후한서(後漢書)』 <a href="https://hanchi.ihp.sinica.edu.tw/ihp/hanji.htm" target="_blank" rel="noopener">지18 오행6 일식, 건화 원년(147)과 연희 9년(166) 등. 대만 중앙연구원 한적전자문헌에서 읽었다. 조목마다 따로 된 주소가 없어 첫 화면의 주소를 적는다 (2026-12-29 확인)</a></li>
+<li><strong>읽을 때 주의</strong> : 직접 계산하면 116년의 일식은 낙양에서는 보이지 않고 요동과 한반도에서 보였다. 『후한서』의 말과 맞는다. 『삼국사기』 고구려본기에도 같은 달의 일식이 있다. 고구려가 스스로 보았을 수도 있고, 중국의 기록에서 옮겼을 수도 있다.</li>
+</ul>
+<h2>나. 신라의 천문 관측</h2>
+<h3 id="claim-1">1. 고구려가 망하기 전에도 신라의 천문 기록이 있다</h3>
+<blockquote>
+<p>冬十月晦, 日有食之.</p>
+<p>四十五年, 秋八月, 星孛于東方.</p>
+<p>白虹飮于宮井. 土星犯月.</p>
+<p>八月, 彗星出於南方, 又衆星北流.</p>
+<p>又有瞻星臺【新羅善德女主所築】</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 겨울 10월 그믐에 일식이 있었다. / 45년(400) 가을 8월에 살별(혜성)이 동쪽에 나타났다. / 흰 무지개가 궁의 우물에 드리웠다. 토성이 달을 가까이 지났다. / 8월에 혜성이 남쪽에 나타났고, 또 많은 별이 북쪽으로 흘렀다. / 또 첨성대가 있다【신라의 선덕여왕이 쌓은 것이다】</li>
+<li><strong>출처</strong> : 『삼국사기(三國史記)』 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_002_0060_0130" target="_blank" rel="noopener">권2 신라본기 첨해이사금 10년(256) (2026-12-29 확인)</a>; 『삼국사기(三國史記)』 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_003_0020_0280" target="_blank" rel="noopener">권3 신라본기 나물이사금 45년 (2026-12-29 확인)</a>; 『삼국사기(三國史記)』 <a href="https://dl.ndl.go.jp/pid/1920811/1/31" target="_blank" rel="noopener">권4 신라본기 진평왕 53년(631). 일본 국립국회도서관 소장본의 이미지로 읽었다 (2026-12-29 확인)</a>; 『삼국사기(三國史記)』 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_005_0030_0070" target="_blank" rel="noopener">권5 신라본기 진덕왕 원년(647) (2026-12-29 확인)</a>; 『고려사(高麗史)』 <a href="https://db.history.go.kr/goryeo/level.do?types=o&amp;levelId=kr_057_0010_0010_0020_0010" target="_blank" rel="noopener">권57 지리지2 동경유수관 경주. 【】는 원래 달린 주다 (2026-12-29 확인)</a></li>
+<li><strong>읽을 때 주의</strong> : 다만 일식 기록은 256년 뒤로 787년까지 530년 동안 하나도 없다. 위의 기록들도 중국의 책에서 옮긴 것인지 하나하나 맞대어 보지는 않았다.</li>
+</ul>
+<h3 id="claim-2">2. 통일 뒤에는 물시계와 천문박사를 두었다</h3>
+<blockquote>
+<p>夏四月, 彗星守天舩.</p>
+<p>十二月, 土星入月.</p>
+<p>始造漏刻.</p>
+<p>三月, 置天文博士一貟, 漏刻博士六貟.</p>
+<p>八月辛巳朔, 日有食之.</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 여름 4월에 혜성이 천선 별자리에 머물렀다. / 12월에 토성이 달에 들어갔다. / 비로소 물시계를 만들었다. / 3월에 천문박사 1명과 누각박사 6명을 두었다. / 8월 신사일 초하루에 일식이 있었다.</li>
+<li><strong>출처</strong> : 『삼국사기(三國史記)』 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_006_0020_0760" target="_blank" rel="noopener">권6 신라본기 문무왕 8년(668) (2026-12-29 확인)</a>; 『삼국사기(三國史記)』 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_006_0020_1040" target="_blank" rel="noopener">권6 신라본기 문무왕 10년(670) 12월 (2026-12-21 확인)</a>; 『삼국사기(三國史記)』 <a href="https://dl.ndl.go.jp/pid/1920811/1/51" target="_blank" rel="noopener">권8 신라본기 성덕왕 17년(718). 일본 국립국회도서관 소장본 (2026-12-29 확인)</a>; 『삼국사기(三國史記)』 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_009_0030_0370" target="_blank" rel="noopener">권9 신라본기 경덕왕 8년(749) (2026-12-29 확인)</a>; 『삼국사기(三國史記)』 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_010_0020_0200" target="_blank" rel="noopener">권10 신라본기 원성왕 3년(787) (2026-12-29 확인)</a></li>
+<li><strong>읽을 때 주의</strong> : 787년의 일식은 『구당서』에도 있다(가-1).</li>
+</ul>
+<h3 id="claim-3">3. 801년의 일식은 신라와 당나라의 기록이 다르다</h3>
+<blockquote>
+<p>夏五月壬戌朔. 日當食不食.</p>
+<p>五月壬戌朔，日有蝕之。</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 여름 5월 임술일 초하루에 해가 가려져야 하는데 가려지지 않았다. / (정원 17년, 801) 5월 임술일 초하루에 일식이 있었다.</li>
+<li><strong>출처</strong> : 『삼국사기(三國史記)』 <a href="https://dl.ndl.go.jp/pid/1920811/1/60" target="_blank" rel="noopener">권10 신라본기 애장왕 2년(801). 일본 국립국회도서관 소장본의 이미지로 읽었다 (2026-12-29 확인)</a>; 『구당서(舊唐書)』 <a href="https://hanchi.ihp.sinica.edu.tw/ihp/hanji.htm" target="_blank" rel="noopener">권13 덕종본기 하. 대만 중앙연구원 한적전자문헌에서 읽었다. 조목마다 따로 된 주소가 없어 첫 화면의 주소를 적는다 (2026-12-29 확인)</a></li>
+<li><strong>읽을 때 주의</strong> : 신라는 일식이 일어날 것을 미리 알고 있었고, 그날 일식을 보지 못했다고 적었다. 당나라는 같은 날 일식이 있었다고 적었다. 당나라의 책을 그대로 옮긴 기록이 아니다. 직접 계산하면 그날 경주에서도 해가 40%쯤 가려졌다. 보지 못한 까닭은 적혀 있지 않다.</li>
+</ul>
+<h3 id="claim-4">4. 중국의 연호와 역법을 쓰면서도 천문을 관측하였다</h3>
+<blockquote>
+<p>太宗勅御史問, “新羅臣事大朝, 何以別稱年號.” 帙許言, “曾是天朝未頒正朔, 是故先祖法興王以來, 私有紀年.</p>
+<p>是歲, 始行中國永徽年號.</p>
+<p>入唐宿衛大奈麻德福傳學曆術還. 改用新曆法.</p>
+<p>日食. 上以素服, 御仁政殿月臺上救蝕 … 以術者李天奉推步先一刻, 杖之.</p>
+<p>凡古所謂渾儀、渾象、圭表、簡儀與夫自擊漏、小簡儀、仰釜、天平、懸珠日晷等器, 制作無遺</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 태종이 어사를 시켜 물었다. "신라는 큰 조정을 신하로 섬기면서 어찌 따로 연호를 쓰는가?" 한질허가 말하였다. "일찍이 천자의 조정에서 역법을 나누어 주지 않았으므로, 선조 법흥왕 때부터 사사로이 연호를 두었습니다." / 이해에 비로소 중국의 영휘 연호를 썼다. / 당나라에 들어가 숙위하던 대나마 덕복이 역술을 배워 돌아와, 새 역법으로 고쳐 썼다. / 일식이 있었다. 임금이 흰옷을 입고 인정전 월대 위에 나아가 일식을 구제하는 의식을 하였다. … 술자 이천봉이 (일식을) 1각 앞서게 추산하였으므로 매를 때렸다. / 옛날에 이른바 혼의, 혼상, 규표, 간의와 자격루, 소간의, 앙부, 천평, 현주일구 같은 기구를 빠짐없이 만들었다.</li>
+<li><strong>출처</strong> : 『삼국사기(三國史記)』 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_005_0030_0120" target="_blank" rel="noopener">권5 신라본기 진덕왕 2년(648) 겨울 (2026-12-21 확인)</a>; 『삼국사기(三國史記)』 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_005_0030_0190" target="_blank" rel="noopener">권5 신라본기 진덕왕 4년(650) (2026-12-29 확인)</a>; 『삼국사기(三國史記)』 <a href="https://dl.ndl.go.jp/pid/1920811/1/46" target="_blank" rel="noopener">권7 신라본기 문무왕 14년(674). 일본 국립국회도서관 소장본의 이미지로 읽었다 (2026-12-29 확인)</a>; 『세종실록(世宗實錄)』 <a href="https://sillok.history.go.kr/id/wda_10401001_002" target="_blank" rel="noopener">권15 세종 4년(1422) 1월 1일 둘째 기사 (2026-12-29 확인)</a>; 『세종실록(世宗實錄)』 <a href="https://sillok.history.go.kr/id/wda_11904015_003" target="_blank" rel="noopener">권77 세종 19년(1437) 4월 15일 셋째 기사 (2026-12-29 확인)</a></li>
+<li><strong>읽을 때 주의</strong> : 신라는 648년에 당나라가 따로 연호를 쓰는 까닭을 따져 물은 뒤 당나라의 연호를 썼다. 『세종실록』의 두 기사에는 명나라의 눈치를 보았다는 말이 없다.</li>
+</ul>
+<h2>다. 직접 계산한 결과</h2>
+<p>『삼국사기』의 일식 기록은 모두 67개다. 일식이 없었다고 적은 801년을 빼고 66개의 날짜를 양력으로 바꾸고, 그날 해가 얼마나 가려졌는지를 곳마다 계산하였다. 원문이 아니라 이 문서에서 계산한 것이다. 숫자는 해의 지름이 가려진 비율의 평균이다(1이면 모두 가려짐).</p>
+<table>
+<thead>
+<tr>
+<th>묶음</th>
+<th>계산에 쓴 개수</th>
+<th>경주</th>
+<th>평양</th>
+<th>베이징</th>
+<th>난징</th>
+<th>낙양</th>
+<th>가장 크게 나온 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>신라, 201년까지</td>
+<td>15</td>
+<td>0.67</td>
+<td>0.65</td>
+<td>0.71</td>
+<td>0.75</td>
+<td>0.76</td>
+<td>안휘성 북쪽</td>
+</tr>
+<tr>
+<td>신라, 787년부터</td>
+<td>9</td>
+<td>0.51</td>
+<td>0.50</td>
+<td>0.47</td>
+<td>0.47</td>
+<td>0.44</td>
+<td>한반도 남쪽과 일본 서쪽</td>
+</tr>
+<tr>
+<td>고구려</td>
+<td>8</td>
+<td>0.46</td>
+<td>0.49</td>
+<td>0.48</td>
+<td>0.43</td>
+<td>0.48</td>
+<td>몽골 서쪽(계산한 범위의 서쪽 끝)</td>
+</tr>
+<tr>
+<td>백제</td>
+<td>18</td>
+<td>0.54</td>
+<td>0.57</td>
+<td>0.59</td>
+<td>0.56</td>
+<td>0.58</td>
+<td>만주 서쪽(넓게 비슷함)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>경주에서도 보였다:</strong> 201년까지의 신라 일식 15개 가운데 14개, 백제의 일식 18개는 모두 경주에서도 보였다.</li>
+<li><strong>차이가 작다:</strong> 백제의 일식은 하북, 산동, 만주, 한반도 북쪽이 모두 0.03 안에 든다. 한 곳을 짚어 낼 만한 차이가 아니다.</li>
+<li><strong>아무 일식이나 골라도 비슷하다:</strong> 같은 시대에 낙양에서 보인 일식 가운데 같은 개수를 아무렇게나 2천 번씩 골라 보았다. 백제 시기에는 195개에서 18개씩 골랐더니 북위 39도보다 북쪽의 하북·몽골·만주가 가장 크게 나온 것이 48%, 양자강 둘레가 22%, 한반도가 3%였다. 신라 초기에는 77개에서 15개씩 골라 북쪽 54%, 양자강 둘레 25%, 한반도 2%였다. 중국의 기록에서 옮겨 적기만 해도 대륙이 가장 크게 나온다.</li>
+<li><strong>통일 뒤의 신라:</strong> 787년부터는 한반도 남쪽과 일본 서쪽이 가장 크게 나온다. 아무렇게나 골랐을 때 한반도나 일본 쪽이 나온 것은 27%다. 일본 전체와 중국 동쪽 바닷가까지 차이가 0.03 안에 들어, 한반도라고 못 박을 수는 없다.</li>
+<li><strong>계산에서 뺀 것:</strong> 날짜에 맞는 초하루가 없는 4개, 계산한 열 곳(경주, 공주, 평양, 집안, 베이징, 제남, 합비, 난징, 장안, 낙양) 어디에서도 거의 보이지 않은 12개다. 이 16개는 날짜가 틀렸거나 동아시아에서 보이지 않은 일식이다.</li>
+<li><strong>계산의 한계:</strong> 옛날 지구가 돈 빠르기를 어림한 값을 썼으므로 몇 분에서 십몇 분쯤 어긋날 수 있다. 해가 뜨고 질 무렵의 일식은 결과가 달라질 수 있다.</li>
+</ul>
+<h2>라. 영상 주장에 미치는 영향</h2>
+<p>검증 문서에서 이 쟁점과 관련된 <code>미확정</code>·<code>확인되지 않음</code>은 모두 44개다. 그중 이 비교로 <strong>23개를 다시 판정할 수 있다.</strong> 자리를 말했지만 아직 정하지 않은 것이 20개 있다.</p>
+<table>
+<thead>
+<tr>
+<th>주장 묶음</th>
+<th>개수</th>
+<th>다시 판정하면</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>신라 초기의 일식은 대륙(안휘성, 양자강 일대)에서 보았다</td>
+<td>5</td>
+<td>확인되지 않음</td>
+<td>가-1·다. 본 곳을 적은 기록이 없고, 중국 역사책의 일식과 날짜가 같다. 계산으로도 가려낼 수 없다</td>
+</tr>
+<tr>
+<td>백제 초기의 일식은 하북성 북쪽에서 보았다</td>
+<td>1</td>
+<td>확인되지 않음</td>
+<td>가-1·다. 본 곳을 적은 기록이 없고, 중국 역사책의 일식과 날짜가 같다. 계산으로도 가려낼 수 없다</td>
+</tr>
+<tr>
+<td>한반도의 신라는 고구려가 망하기 전에는 천문을 관측한 기록이 없다</td>
+<td>3</td>
+<td>원문과 다름</td>
+<td>나-1. 400년, 631년, 647년의 천문 기록이 있고, 경주에 첨성대가 있다</td>
+</tr>
+<tr>
+<td>고구려가 망한 뒤에 신라가 천문을 관측하였다</td>
+<td>1</td>
+<td>원문과 일치</td>
+<td>나-2. 718년에 물시계를, 749년에 천문박사를 두었다</td>
+</tr>
+<tr>
+<td>통일 뒤 신라가 일식을 본 곳은 한반도다</td>
+<td>4</td>
+<td>일부 일치</td>
+<td>나-2·나-3. 천문을 맡은 관리와 첨성대가 있었고, 801년에는 당나라와 다르게 적었다. 본 곳은 적혀 있지 않다</td>
+</tr>
+<tr>
+<td>한반도의 신라는 고구려가 망하고 한참 뒤에 일식을 관측하였다</td>
+<td>1</td>
+<td>일부 일치</td>
+<td>나-2. 고구려가 망하고 119년 뒤인 787년부터 일식 기록이 나온다. 독립국이 되면서 시작했다는 말은 없다</td>
+</tr>
+<tr>
+<td>신라의 천문학자가 일식을 관측한 기록이 있다</td>
+<td>1</td>
+<td>일부 일치</td>
+<td>나-2. 천문박사를 둔 기록과 일식 기록이 따로 있다. 잘 보이는 곳에서 보았다는 말은 없다</td>
+</tr>
+<tr>
+<td>자주국만 일식을 관측할 수 있고 속국은 할 수 없다</td>
+<td>2</td>
+<td>원문과 다름</td>
+<td>나-3·나-4. 신라는 당나라의 연호와 역법을 쓰면서 일식을 살폈다</td>
+</tr>
+<tr>
+<td>김춘추 뒤로 신라는 당나라의 속국이 되어 일식을 관측하지 못하였다</td>
+<td>2</td>
+<td>원문과 다름</td>
+<td>나-2·나-4. 김춘추 뒤에도 천문 기록이 이어지고 787년부터 일식도 나온다</td>
+</tr>
+<tr>
+<td>세종은 명나라의 눈치 때문에 일식을 관측하지 못하였다</td>
+<td>1</td>
+<td>원문과 다름</td>
+<td>나-4. 세종 때 일식을 미리 추산하고 의식을 치렀으며, 관측 기구를 만들었다</td>
+</tr>
+<tr>
+<td>일식이 보인 것만으로 신라와 백제의 자리를 정할 수 없다</td>
+<td>2</td>
+<td>일부 일치</td>
+<td>가-2·다. 도읍에서 보지 못한 일식도 다른 곳의 보고를 받아 적었다</td>
+</tr>
+</tbody>
+</table>
+<p><strong>아직 정하지 않은 것</strong></p>
+<table>
+<thead>
+<tr>
+<th>주장 묶음</th>
+<th>개수</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일식 기록의 차이는 잘 보이고 안 보이는 차이뿐이다</td>
+<td>3</td>
+<td>영상이 전하는 다른 사람의 말이고, 원문은 까닭을 적지 않는다</td>
+</tr>
+<tr>
+<td>초기에는 대륙에서, 나중에는 한반도에서 보았다(나라별로 나눈 항목)</td>
+<td>10</td>
+<td>이미 "확인되지 않음"이며, 이 비교의 결과도 같다</td>
+</tr>
+<tr>
+<td>일식 기록으로 한반도의 신라가 독립국이었음을 안다</td>
+<td>1</td>
+<td>일식을 적은 것과 독립국인 것을 잇는 원문이 없다. 자주국만 관측한다는 말은 위에서 판정하였다</td>
+</tr>
+<tr>
+<td>고려가 자주국이라서 일식을 관측하였다</td>
+<td>1</td>
+<td>『고려사』 천문지의 일식 기록은 있으나 까닭을 적은 구절은 찾지 못했다</td>
+</tr>
+<tr>
+<td>두 신라가 한 정권이라면 당나라가 관측을 허락하지 않았을 것이다</td>
+<td>1</td>
+<td>가정이다</td>
+</tr>
+<tr>
+<td>천문 기록은 과학적 증거와 같다, 천문학자가 한국사를 풀이하였다, 앞선 영상에서 일식을 근거로 들었다</td>
+<td>4</td>
+<td>지금의 일을 말한 것이거나 영상을 되짚은 말이다</td>
+</tr>
+</tbody>
+</table>
+<h3>다시 판정할 항목</h3>
+<p>아래 항목은 제안이다. 검증 문서에는 아직 반영하지 않았다. 점검 세션의 최종 판정은 받지 않았다.</p>
+<p><strong>신라 초기의 일식은 대륙(안휘성, 양자강 일대)에서 보았다 → 확인되지 않음</strong></p>
+<ul>
+<li><code>20231027</code> 21번 (미확정) 『삼국사기』 신라 일식의 초기 관측지가 안휘성이라는 풀이</li>
+<li><code>20240116</code> 44번 (미확정) 신라 초기 일식 기록의 관측 위치는 양자강 일대다</li>
+<li><code>20240116</code> 204번 (미확정) 신라 초기 일식은 대륙에서 관측했다는 추론</li>
+<li><code>20240127</code> 111번 (미확정) 김춘추 이전 관측지를 대륙으로 본다</li>
+<li><code>20261217</code> 49번 (미확정) 신라 초중반 일식의 관측지는 대륙이었다</li>
+</ul>
+<p><strong>백제 초기의 일식은 하북성 북쪽에서 보았다 → 확인되지 않음</strong></p>
+<ul>
+<li><code>20240116</code> 48번 (미확정) 백제 초기 일식 관측 위치는 하북성 북쪽이다</li>
+</ul>
+<p><strong>한반도의 신라는 고구려가 망하기 전에는 천문을 관측한 기록이 없다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20240127</code> 37번 (미확정) 한반도 신라는 고구려 멸망 이전에 천문 관측 기록이 없다</li>
+<li><code>20261217</code> 50번 (확인되지 않음) 한반도 신라는 고구려 멸망 전에는 천문 관측이 없었다</li>
+<li><code>20240127</code> 229번 (미확정) 속국 지위 때문에 한반도 신라에 천문 기록이 없었다는 해석</li>
+</ul>
+<p><strong>고구려가 망한 뒤에 신라가 천문을 관측하였다 → 원문과 일치</strong></p>
+<ul>
+<li><code>20240127</code> 71번 (미확정) 고구려 멸망 뒤 신라가 천문을 관측했다</li>
+</ul>
+<p><strong>통일 뒤 신라가 일식을 본 곳은 한반도다 → 일부 일치</strong></p>
+<ul>
+<li><code>20231027</code> 79번 (미확정) 그 이후의 관측지는 한반도라는 풀이</li>
+<li><code>20240127</code> 174번 (미확정) 고구려 멸망 뒤 신라의 관측지를 한반도로 본다</li>
+<li><code>20240116</code> 130번 (미확정) 그 기록의 관측 주체를 한반도 신라로 본다</li>
+<li><code>20240121</code> 237번 (미확정) 일식 기록의 관측 주체를 한반도 신라로 비정한다</li>
+</ul>
+<p><strong>한반도의 신라는 고구려가 망하고 한참 뒤에 일식을 관측하였다 → 일부 일치</strong></p>
+<ul>
+<li><code>20240611</code> 109번 (미확정) 한반도 신라는 독립할 무렵부터 일식을 관측했다</li>
+</ul>
+<p><strong>신라의 천문학자가 일식을 관측한 기록이 있다 → 일부 일치</strong></p>
+<ul>
+<li><code>20231020</code> 22번 (확인되지 않음) (진행자) 신라 시대 천문학자의 일식 관측 기록이 있다</li>
+</ul>
+<p><strong>자주국만 일식을 관측할 수 있고 속국은 할 수 없다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20240116</code> 40번 (미확정) 자주국만 일식을 관측할 수 있고 속국은 관측할 수 없다는 전제</li>
+<li><code>20240116</code> 202번 (미확정) 천문 관측 기록으로 속국 여부를 판단할 수 있다는 전제</li>
+</ul>
+<p><strong>김춘추 뒤로 신라는 당나라의 속국이 되어 일식을 관측하지 못하였다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20240116</code> 208번 (미확정) 김춘추 이후 대륙 신라가 당 속국이 되어 일식 관측을 못 했다는 해석</li>
+<li><code>20240127</code> 205번 (미확정) 천문 관측 중단을 당 속국의 근거로 든다</li>
+</ul>
+<p><strong>세종은 명나라의 눈치 때문에 일식을 관측하지 못하였다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20240116</code> 128번 (미확정) 관측을 못 한 원인이 명에 대한 의식이었다는 해석</li>
+</ul>
+<p><strong>일식이 보인 것만으로 신라와 백제의 자리를 정할 수 없다 → 일부 일치</strong></p>
+<ul>
+<li><code>20231005</code> 69번 (미확정) 일식 가시성만으로 신라의 대륙 위치를 정할 수 없다는 반론</li>
+<li><code>20231005</code> 70번 (미확정) 일식 가시성만으로 백제의 대륙 위치를 정할 수 없다는 반론</li>
+</ul>
+<h2>마. 아직 확인하지 못한 것</h2>
+<ul>
+<li>『삼국사기』의 일식을 어디에서 누가 보았는지 적은 원문</li>
+<li>221년 뒤의 일식 31개가 중국 역사책에 모두 있는지(이 가운데 308년, 335년, 495년, 787년의 넷만 찾아보았고 넷 다 있었다)</li>
+<li>신라의 혜성과 별 기록이 중국의 기록과 겹치는지</li>
+<li>654년부터 786년까지 신라의 일식 기록이 없는 까닭</li>
+<li>영상이 말하는 연구자의 논문(현대의 연구이므로 근거로 쓰지 않았다)</li>
+</ul>
+</main>
+</body>
+</html>
