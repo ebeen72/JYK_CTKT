@@ -1,6 +1,6 @@
 {
   "channel": "@강지형프로파일러",
-  "updated_at": "2026-12-18T08:29:49.605679+00:00",
+  "updated_at": "2026-12-26T08:59:12.226591+00:00",
   "videos": {
     "_VV0Ba9gwGQ": {
       "status": "done",
@@ -832,6 +832,32 @@
       "md_path": "subtitles/md/20240114_프로파일러의 역사프로파일링 식민강단사학자 참교육 영상_hKm5E36dpAs.md",
       "srt_path": "subtitles/srt/20240114_프로파일러의 역사프로파일링 식민강단사학자 참교육 영상_hKm5E36dpAs.srt",
       "reason": "override_include: 제목에 고대사 키워드가 없으나 내용은 고구려·백제 영토 입증 방법론",
+      "error": ""
+    },
+    "ND7DpGMRJKE": {
+      "status": "done",
+      "title": "대륙신라 멸망 후 한반도로 넘어간 '함보', 그가 만주에서 세운 제국이 중국을 집어삼켰다! [108분 몰아보기]",
+      "upload_date": "20261225",
+      "duration": 4104,
+      "subtitle_source": "automatic",
+      "subtitle_lang": "ko-orig",
+      "cue_count": 1772,
+      "md_path": "subtitles/md/20261225_대륙신라 멸망 후 한반도로 넘어간 '함보', 그가 만주에서 세운 제국이 중국을 집어삼켰다! [108분 몰아보기]_ND7DpGMRJKE.md",
+      "srt_path": "subtitles/srt/20261225_대륙신라 멸망 후 한반도로 넘어간 '함보', 그가 만주에서 세운 제국이 중국을 집어삼켰다! [108분 몰아보기]_ND7DpGMRJKE.srt",
+      "reason": "ancient_kw: 신라, 대륙신라",
+      "error": ""
+    },
+    "XIWFWy0cIkc": {
+      "status": "done",
+      "title": "조작된 삼국사기 한반도 역사 900년간 속았던 역사의 비밀 -- 역사프로파일링 -",
+      "upload_date": "20261223",
+      "duration": 1495,
+      "subtitle_source": "automatic",
+      "subtitle_lang": "ko-orig",
+      "cue_count": 659,
+      "md_path": "subtitles/md/20261223_조작된 삼국사기 한반도 역사 900년간 속았던 역사의 비밀 -- 역사프로파일링 -_XIWFWy0cIkc.md",
+      "srt_path": "subtitles/srt/20261223_조작된 삼국사기 한반도 역사 900년간 속았던 역사의 비밀 -- 역사프로파일링 -_XIWFWy0cIkc.srt",
+      "reason": "ancient_kw: 삼국사기, 삼국사",
       "error": ""
     }
   }
