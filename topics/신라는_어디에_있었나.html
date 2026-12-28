@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신라는 어디에 있었나</title>
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --panel:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --panel:#161b22; --line:#30363d; --link:#4493f8; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:17px; line-height:1.75; }
+main { max-width:860px; margin:0 auto; padding:32px 20px 80px; }
+h1 { font-size:1.6em; line-height:1.35; margin:0 0 12px; }
+h2 { font-size:1.3em; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+h3 { font-size:1.1em; margin:36px 0 8px; }
+a { color:var(--link); overflow-wrap:anywhere; }
+.meta { color:var(--muted); font-size:0.9em; margin:0 0 24px; padding:0; list-style:none; }
+.meta li { display:inline-block; margin-right:16px; }
+blockquote { margin:12px 0; padding:10px 16px; background:var(--panel); border-left:4px solid var(--line);
+  font-family:"Noto Serif CJK KR","Noto Serif KR","Batang","Source Han Serif K",serif; font-size:1.08em; }
+blockquote p { margin:0; }
+blockquote p + p { margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); }
+table { border-collapse:collapse; width:100%; margin:16px 0; font-size:0.94em; }
+th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+th { background:var(--panel); }
+code { background:var(--panel); padding:1px 5px; border-radius:4px; font-size:0.92em; }
+.result { display:inline-block; padding:1px 9px; border-radius:11px; border:1px solid var(--line);
+  background:var(--panel); font-weight:600; font-size:0.92em; white-space:nowrap; }
+.result.match { border-color:#1a7f37; }
+.result.partial { border-color:#9a6700; }
+.result.differ { border-color:#cf222e; }
+.result.notfound, .result.open, .result.unavailable { border-color:var(--muted); }
+.status { display:inline-block; padding:0 8px; border-radius:4px; border:1px solid var(--line); background:var(--panel);
+  color:var(--fg); font-size:0.88em; font-weight:600; white-space:nowrap; }
+.status.partial { border-color:#9a6700; }
+.status.done { border-color:#1a7f37; }
+h3:target { background:var(--panel); outline:2px solid var(--line); outline-offset:4px; }
+nav.top { font-size:0.9em; margin-bottom:20px; }
+ul.index { padding-left:20px; }
+ul.index li { margin:6px 0; }
+ul.index .date { color:var(--muted); font-size:0.9em; margin-right:8px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>신라는 어디에 있었나</h1>
+
+<h2>한눈에 보기</h2>
+<ul>
+<li><strong>신라의 도읍은 한반도의 경주로 이어진다.</strong> 지리지의 연혁, 6~7세기의 비문, 당나라가 적은 바닷길, 847년의 항해 기록이 서로 맞는다.</li>
+<li><strong>당나라 사람이 적은 거리도 맞는다.</strong> 당은포(경기도 남양)에서 동남쪽 육로 700리라고 한 왕성까지의 거리는, 『구당서』의 다른 고을로 잰 1리의 길이로 계산하면 경주까지 678~753리다.</li>
+<li><strong>9세기의 신라 사람이 남긴 글에서 신라는 바다 건너에 있다.</strong> 최치원은 회수를 떠나 바닷가의 유산과 동모 동쪽에서 바람을 기다린 뒤 "곧장 계림을 향한다"고 적었다.</li>
+<li><strong>대륙에는 신라 사람의 마을과 배를 대던 곳이 산동에서 절강까지 있었다.</strong> 다만 찾은 기록은 모두 당이나 송의 현에 딸린 곳으로 적는다. 신라가 그곳을 직접 다스렸다고 적은 기록은 찾지 못했다. 7세기 이전에 대해서는 있었다는 기록도, 없었다는 기록도 찾지 못했다.</li>
+<li><strong>풀리지 않는 기록도 있다.</strong> 남북 3천 리라는 크기, 낙랑의 땅이라는 말, 819년에 군사 3만을 보낸 길, 신라 왕이 받은 영해군사라는 관직이다.</li>
+</ul>
+<h2>기록을 어떻게 다루었나</h2>
+<ul>
+<li>어느 쪽에 유리하든 찾은 기록을 모두 싣고, 각 기록이 말하지 않는 것도 적었다.</li>
+<li>뒤의 책이 앞의 책을 이어받은 기록은 한 계통으로 보았다.</li>
+<li>기억에서 떠올린 내용은 원문을 확인한 것만 실었다. 확인하지 못한 것은 끝에 따로 적었다.</li>
+</ul>
+<h2>가. 도읍과 나라의 자리를 적은 기록</h2>
+<h3>가-1. 경주는 본래 신라의 옛 도읍이다</h3>
+<blockquote>
+<p>東京留守官慶州本新羅古都. 始祖赫居世王, 開國建都, 國號徐耶伐, 或稱斯羅, 或稱斯盧, 後稱新羅. 脫解王九年, 始林有雞怪, 更名雞林, 因以爲國號.</p>
+<p>末王金傅, 以國敀我太祖, 以其國爲慶州.</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 동경유수관 경주는 본래 신라의 옛 도읍이다. 시조 혁거세왕이 나라를 열고 도읍을 세워 국호를 서야벌이라 하였고, 사라 또는 사로라고도 하다가 뒤에 신라라고 하였다. 탈해왕 9년에 시림에 닭의 괴이한 일이 있어 계림으로 이름을 고치고 국호로 삼았다. / 마지막 왕 김부가 나라를 들어 우리 태조에게 귀부하니, 그 나라를 경주로 삼았다.</li>
+<li><strong>출처</strong> : 『고려사(高麗史)』 권57 지리2 <a href="https://db.history.go.kr/goryeo/level.do?types=o&amp;levelId=kr_057_0010_0010_0020_0010" target="_blank" rel="noopener">동경유수관 경주</a>, 『삼국사기(三國史記)』 권34 지리1 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_034r_0020_0220" target="_blank" rel="noopener">신라의 멸망과 경주</a> (khistory 캐시에서 2026-12-28 확인)</li>
+<li><strong>읽을 때 주의</strong> : 두 책은 고려와 조선에서 쓴 한 계통의 기록이다. 도읍을 옮겼다는 말은 이 조목에 없다.</li>
+</ul>
+<h3>가-2. 「대동여지도」의 경주와 낭산</h3>
+<blockquote>
+<p>慶州 · 狼山 · 金城 · 月城 · 滿月城 · 明活城 · 南山 · 金鰲山 · 吐含山 · 〔바다〕</p>
+<p>狼山。在府東九里。鎭山。</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 경주의 동남쪽에 금성·월성·만월성·명활성이 모여 있고 그 바로 북동쪽에 낭산이 있다. 동쪽에 토함산이 있고, 지도에는 그 너머에 바다가 그려져 있다. / 낭산은 부의 동쪽 9리에 있다. 진산이다.</li>
+<li><strong>출처</strong> : 「대동여지도(大東輿地圖)」(규장각 奎10333) <a href="https://kyudb.snu.ac.kr/pf01/rendererImg.do?item_cd=GZD&amp;book_cd=GK10333_00&amp;vol_no=0017&amp;imgFileNm=GM10333IL0017_001.jpg" target="_blank" rel="noopener">17첩 경주 면</a>, 『신증동국여지승람(新增東國輿地勝覽)』 권21 <a href="https://db.itkc.or.kr/dir/node?dataId=ITKC_KP_B001A_0220_010_0020" target="_blank" rel="noopener">경주부 산천</a></li>
+<li><strong>읽을 때 주의</strong> : 지도는 19세기, 지리지는 16세기의 것이다. 가-1의 경주가 한반도의 어느 자리인지 보여 준다.</li>
+</ul>
+<h3>가-3. 6~7세기 신라의 비문이 경주를 가운데 두고 한반도 곳곳에서 나왔다</h3>
+<blockquote>
+<p>〔울진 봉평리〕 甲辰年正月十五日喙部牟即智寐錦王 … 新羅六部</p>
+<p>〔창녕〕 四方軍主 … 漢城軍主</p>
+<p>〔북한산〕 … 興太王及衆臣䓁巡狩管境之時記 … 新羅太王</p>
+<p>〔마운령〕 四方託境, 廣獲民土, 隣國誓信, 和使交通</p>
+<p>〔경주 남산신성〕 辛亥年二月廿六日南山新城作節如法以作後三年崩破者罪敎事爲聞敎令誓事之</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 〔울진 봉평리〕 갑진년 정월 15일 탁부 모즉지 매금왕 … 신라 6부 / 〔창녕〕 사방의 군주 … 한성군주 / 〔북한산〕 … (앞 글자가 닳음)흥태왕과 여러 신하가 다스리는 땅을 돌아볼 때의 기록 … 신라 태왕 / 〔마운령〕 사방으로 땅을 넓혀 백성과 토지를 널리 얻으니, 이웃 나라가 믿음을 맹세하고 사신이 오갔다. / 〔경주 남산신성〕 신해년 2월 26일 남산신성을 만들 때, 법대로 만든 뒤 3년 안에 무너지면 죄를 준다는 명령을 듣고 맹세하게 하였다.</li>
+<li><strong>출처</strong> : <a href="https://portal.nrich.go.kr/kor/ksmUsrView.do?menuIdx=584&amp;ksm_idx=2755" target="_blank" rel="noopener">울진 봉평리 신라비</a>, <a href="https://portal.nrich.go.kr/kor/ksmUsrView.do?menuIdx=584&amp;ksm_idx=2760" target="_blank" rel="noopener">창녕 진흥왕 척경비</a>, <a href="https://portal.nrich.go.kr/kor/ksmUsrView.do?menuIdx=584&amp;ksm_idx=2761" target="_blank" rel="noopener">북한산 진흥왕 순수비</a>, <a href="https://portal.nrich.go.kr/kor/ksmUsrView.do?menuIdx=584&amp;ksm_idx=2763" target="_blank" rel="noopener">마운령 진흥왕 순수비</a>(함경남도 이원군), <a href="https://portal.nrich.go.kr/kor/ksmUsrView.do?menuIdx=584&amp;ksm_idx=2765" target="_blank" rel="noopener">경주 남산신성비 제1비</a>. 국가유산 지식이음 판독문, 2026-12-28 확인. 경주시 동부동에서는 <a href="https://portal.nrich.go.kr/kor/ksmUsrView.do?menuIdx=584&amp;ksm_idx=2812" target="_blank" rel="noopener">문무대왕릉비</a>도 나왔다.</li>
+<li><strong>읽을 때 주의</strong> : 글자가 새겨진 유물이므로 직접 증거로 쓴다. 비가 나온 자리에 신라의 왕과 군사, 백성이 있었다는 것을 보여 주며, 신라의 땅이 여기까지뿐이었다는 뜻은 아니다. 갑진년과 신해년이 몇 년인지는 비문에 적혀 있지 않다. 판독자마다 읽은 글자가 조금씩 다르다.</li>
+</ul>
+<h3>가-4. 서쪽에 백제, 북쪽에 고구려, 동쪽과 남쪽은 바다다</h3>
+<blockquote>
+<p>其國在漢時樂浪之地, 東及南方俱限大海, 西接百濟, 北鄰高麗. 東西千里, 南北二千里.</p>
+<p>居漢樂浪地, 橫千里, 縱三千里, 東拒長人, 東南日本, 西百濟, 南瀕海, 北高麗.</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 그 나라는 한나라 때 낙랑의 땅에 있다. 동쪽과 남쪽은 모두 큰 바다로 막히고, 서쪽은 백제와 이어지며 북쪽은 고려(고구려)와 이웃한다. 동서 천 리, 남북 2천 리다. / 한나라 낙랑 땅에 살며, 가로 천 리, 세로 3천 리다. 동쪽은 장인, 동남쪽은 일본, 서쪽은 백제, 남쪽은 바다, 북쪽은 고려다.</li>
+<li><strong>출처</strong> : 『구당서(舊唐書)』 권199상 <a href="https://db.history.go.kr/ancient/level.do?levelId=jo_014_0010_0030_0010" target="_blank" rel="noopener">신라</a>, 『신당서(新唐書)』 권220 <a href="https://db.history.go.kr/ancient/level.do?levelId=jo_015_0020_0030_0010" target="_blank" rel="noopener">신라</a></li>
+<li><strong>읽을 때 주의</strong> : 낙랑의 땅이라는 말과 리 수는 나-4·나-5에서 따로 다룬다. 『삼국사기』는 낙랑이 낙양 동북 5천 리라는 주를 들어 "似與雞林地分隔絶"(계림의 땅과는 떨어져 있는 듯하다)이라고 적는다(<a href="https://db.history.go.kr/ancient/level.do?levelId=sg_034r_0020_0070" target="_blank" rel="noopener">지리1</a>).</li>
+</ul>
+<h3>가-5. 등주에서 바다를 건너 당은포에 내리고, 동남쪽 육로 700리에 왕성이 있다</h3>
+<blockquote>
+<p>登州東北海行 … 東傍海壖, 過靑泥浦·桃花浦·杏花浦·石人汪·橐駝灣·烏骨江八百里. 乃南傍海壖, 過烏牧島·貝江口·椒島, 得新羅西北之長口鎭. 又過秦王石橋·麻田島·古寺島·得物島, 千里至鴨淥江唐恩浦口. 乃東南陸行, 七百里至新羅王城.</p>
+<p>唐城郡本高句麗唐城郡, 新羅景德王, 改爲唐恩郡 … 降爲南陽府.</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 등주에서 동북쪽으로 바다를 간다. … 동쪽으로 바닷가를 끼고 청니포, 도화포, 행화포, 석인왕, 탁타만, 오골강을 지나 800리다. 이어 남쪽으로 바닷가를 끼고 오목도, 패강 어귀, 초도를 지나면 신라 서북쪽의 장구진에 닿는다. 다시 진왕석교, 마전도, 고사도, 득물도를 지나 천 리에 압록강 당은포 어귀에 이른다. 여기서 동남쪽으로 육지를 700리 가면 신라의 왕성에 이른다. / 당성군은 본래 고구려의 당성군이다. 신라 경덕왕이 당은군으로 고쳤다. … 낮추어 남양부로 삼았다.</li>
+<li><strong>출처</strong> : 『신당서』 권43하 지리7하 <a href="https://db.history.go.kr/ancient/level.do?levelId=ko_035_0350_0090" target="_blank" rel="noopener">등주에서 고려·발해로 가는 바닷길</a>, 『고려사』 권56 지리1 <a href="https://db.history.go.kr/goryeo/level.do?types=o&amp;levelId=kr_056_0010_0030_0040_0020" target="_blank" rel="noopener">당성군</a></li>
+<li><strong>읽을 때 주의</strong> : 원문은 압록강과 당은포 어귀를 한 구절에 나란히 적는다. 압록강에 있는 당은포라고 읽으면 왕성은 압록강에서 동남쪽 700리가 되어 경주와 맞지 않는다. 바로 뒤에 압록강 어귀에서 발해로 가는 길을 따로 적는다. 당은포와 초도(황해도 풍주의 섬, 『고려사』 권58)의 이름은 한반도 서해안의 고을로 이어진다.</li>
+</ul>
+<h3>가-6. 847년 배는 웅주, 무주, 탐라가 보이는 바다, 신라 동남쪽을 차례로 지나 대마도로 갔다</h3>
+<blockquote>
+<p>六日卯時, 到武州南界黃茅嶋泥浦泊舩</p>
+<p>近東有黃龍寺庄 … 向西南望見躭羅嶋</p>
+<p>行到新羅國東南, 出到大海, 望東南行. 十日平明, 向東遙見對馬嶋</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 6일 묘시에 무주 남쪽 경계의 황모도 이포에 닿아 배를 대었다. / 가까운 동쪽에 황룡사의 농장이 있다. … 서남쪽으로 탐라도가 보인다. / 신라국 동남쪽에 이르러 큰 바다로 나가 동남쪽을 향해 갔다. 10일 날이 밝을 무렵 동쪽으로 멀리 대마도가 보인다.</li>
+<li><strong>출처</strong> : 엔닌(圓仁) 『입당구법순례행기(入唐求法巡禮行記)』 권4 대중 원년(847) 9월 6~10일. 일본 국립국회도서관 <a href="https://dl.ndl.go.jp/pid/987531/1/55" target="_blank" rel="noopener">55번째 화상</a>, <a href="https://dl.ndl.go.jp/pid/987531/1/56" target="_blank" rel="noopener">56번째</a>, <a href="https://dl.ndl.go.jp/pid/987531/1/57" target="_blank" rel="noopener">57번째</a>. 도지(東寺) 필사본 영인 이미지를 직접 읽음, 2026-12-28</li>
+<li><strong>읽을 때 주의</strong> : 산동의 적산에서 동쪽으로 바다를 건너 옛 백제 땅인 웅주 서쪽 경계에 먼저 닿은 배다(백제 문서 가-6). 필사본의 흘려 쓴 글자를 읽은 것이라 한두 글자는 다르게 읽을 수 있다.</li>
+</ul>
+<h3>가-7. 산동의 등주와 회수의 초주는 당나라 땅이다</h3>
+<blockquote>
+<p>先入新羅坊 … 便入山陽縣通状 … 登州是唐國東北地極</p>
+<p>等遇惡風, 飄至楚州鹽城縣界, 淮南節度使李鄘以聞. 是歲, 新羅飢, 其衆一百七十人求食於浙東.</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 먼저 신라방에 들어갔다. … 이어 (초주의) 산양현에 들어가 문서를 냈다. … 등주는 당나라 동북쪽 땅의 끝이다. / (신라 사신들이) 사나운 바람을 만나 초주 염성현 경계에 떠밀려 닿으니 회남절도사 이용이 아뢰었다. 이해 신라에 흉년이 들어 그 무리 170명이 절동에서 먹을 것을 구하였다.</li>
+<li><strong>출처</strong> : 『입당구법순례행기』 권4 회창 5년(845) 7월 <a href="https://db.history.go.kr/ancient/level.do?levelId=ds_004_0030_0070_0010" target="_blank" rel="noopener">초주</a>, 『구당서』 권199상 <a href="https://db.history.go.kr/ancient/level.do?levelId=jo_014_0010_0030_0190" target="_blank" rel="noopener">신라 원화 11년(816)</a></li>
+<li><strong>읽을 때 주의</strong> : 9세기의 기록이다. 그 앞 시대에 산동의 주인이 누구였는지는 이 구절로 알 수 없다.</li>
+</ul>
+<h3>가-8. 최치원은 회수에서 배를 타고 동모의 동쪽을 거쳐 바다 건너 계림으로 향했다</h3>
+<blockquote>
+<p>今則共別淮城。齊登海艦。</p>
+<p>某舟船行李。自到乳山。旬日候風。</p>
+<p>去歲初冬。及東牟東。… 方期利涉。龜從筮叶。直指雞林。</p>
+<p>海內誰憐海外人。問津何處是通津。</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 이제 함께 회성을 떠나 나란히 바다 배에 올랐습니다. / 제 배와 짐이 유산에 이르러 열흘 동안 바람을 기다렸습니다. / 지난해 초겨울 동모(東牟)의 동쪽에 이르렀습니다. … 이제 순조롭게 건너기를 바라니 거북점과 시초점이 모두 좋습니다. 곧장 계림을 향합니다. / 바다 안쪽의 누가 바다 바깥사람을 가엾게 여기랴. 나루를 묻노니 어디가 건널 나루인가.</li>
+<li><strong>출처</strong> : 최치원(崔致遠) 『계원필경집(桂苑筆耕集)』 권20 <a href="https://db.itkc.or.kr/dir/node?dataId=ITKC_MO_0001A_0210_020_0010" target="_blank" rel="noopener">별지</a>, <a href="https://db.itkc.or.kr/dir/node?dataId=ITKC_MO_0001A_0210_020_0040" target="_blank" rel="noopener">유산에서 올린 별지</a>, <a href="https://db.itkc.or.kr/dir/node?dataId=ITKC_MO_0001A_0210_030_0010" target="_blank" rel="noopener">참산 신에게 올린 제문</a>, <a href="https://db.itkc.or.kr/dir/node?dataId=ITKC_MO_0001A_0210_040_0010" target="_blank" rel="noopener">시</a> (받아 둔 원문에서 2026-12-28 확인)</li>
+<li><strong>읽을 때 주의</strong> : 최치원 본인이 9세기에 쓴 글이다. 동모는 등주 쪽의 옛 군 이름으로 보았으나, 그렇게 적은 원문은 이 문서에서 따로 확인하지 않았다. 계림을 회남과 다른, 바다 건너의 땅으로 적는다. 『삼국사기』도 열두 살에 "將隨海舶入唐"(바다 배를 따라 당에 들어가려 했다)이라고 적는다(<a href="https://db.history.go.kr/ancient/level.do?levelId=sg_046_0030_0020" target="_blank" rel="noopener">권46</a>).</li>
+</ul>
+<h3>가-9. 북쪽은 패강까지 받았고, 북동쪽에 천정군이 있다</h3>
+<blockquote>
+<p>勑賜浿江以南地.</p>
+<p>有大同江【卽浿江, 又名王城江 …】</p>
+<p>自新羅泉井郡, 至柵城府, 凢三十九驛.</p>
+<p>宜州本高句麗泉井郡</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 칙서로 패강 이남의 땅을 주었다. / 대동강이 있다(곧 패강이며 왕성강이라고도 한다). / 신라의 천정군에서 책성부까지 모두 39역이다. / 의주(宜州)는 본래 고구려의 천정군이다.</li>
+<li><strong>출처</strong> : 『삼국사기』 권8 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_008_0040_1640" target="_blank" rel="noopener">성덕왕 34년(735)</a>, 『고려사』 권58 지리3 <a href="https://db.history.go.kr/goryeo/level.do?types=o&amp;levelId=kr_058_0010_0040_0020_0010" target="_blank" rel="noopener">서경유수관 평양부</a>, 『삼국사기』 권37 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_037r_0070_0010" target="_blank" rel="noopener">가탐 『고금군국지』</a>, 『고려사』 권58 <a href="https://db.history.go.kr/goryeo/level.do?types=o&amp;levelId=kr_058_0010_0030_0020_0110" target="_blank" rel="noopener">의주</a></li>
+<li><strong>읽을 때 주의</strong> : 대동강이 곧 패강이라는 말은 15세기 『고려사』의 주다. 같은 책은 황해도 평주의 저천도 패강이라고 한다고 적는다. 다만 가-5의 바닷길도 패강 어귀를 초도의 바로 앞에 적어 대동강과 맞는다.</li>
+</ul>
+<h3>가-10. 12세기 송나라 지도의 신라</h3>
+<blockquote>
+<p>登 · 萊 · 密 〔바다〕 百濟 · 新羅</p>
+<p>登 · 萊 〔바다〕 平壤 · 高麗 · 百濟 · 新羅</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 산동의 등주·내주·밀주 동쪽에 바다가 있고, 그 건너에 백제, 다시 그 동쪽에 신라가 있다. 두 지도가 같다.</li>
+<li><strong>출처</strong> : 「화이도(華夷圖)」(1136년 새긴 돌의 탁본, 미국의회도서관) <a href="https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7820:g7820:ct000198/7467,569,1962,2721/pct:50/0/default.jpg" target="_blank" rel="noopener">이미지</a>, 『역대지리지장도(歷代地理指掌圖)』 「고금화이구역총요도」(명 간본, 일본 국립공문서관) <a href="https://www.digital.archives.go.jp/api/content/item/da12/C101047506100/iiif/F1000000000000097815_0009.jp2/1950,380,1100,1250/pct:75/0/default.jpg" target="_blank" rel="noopener">이미지</a>. 이미지를 직접 읽음</li>
+<li><strong>읽을 때 주의</strong> : 신라가 없어진 뒤에 옛 나라 이름을 적은 지도다. 송나라 사람이 신라의 자리를 산동의 바다 건너로 알았다는 기록이다. 거리와 크기는 정확하지 않다.</li>
+</ul>
+<h2>나. 대륙과 관련된 기록, 경주만으로 풀리지 않는 기록</h2>
+<h3>나-1. 당나라 바닷가에 신라 사람들의 마을이 있었다</h3>
+<blockquote>
+<p>即文登懸清寕郷赤山村. 山裏有寺, 名赤山法花院, 本張寶高初所建也.</p>
+<p>新羅坊在縣東一里舊志云五代時以新羅國人居此故名</p>
+<p>新羅嶼在縣東南三十里昔有新羅賈人艤舟於此故名</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 문등현 청녕향 적산촌이다. 산속에 절이 있는데 이름은 적산법화원이며, 본래 장보고가 처음 세운 것이다. / (황암현의) 신라방은 현의 동쪽 1리에 있다. 옛 지리지에 오대 때 신라국 사람이 여기에 살아서 붙은 이름이라고 하였다. / 신라서(신라섬)는 현의 동남쪽 30리에 있다. 옛날 신라 상인이 이곳에 배를 대어서 붙은 이름이다.</li>
+<li><strong>출처</strong> : 『입당구법순례행기』 권2 <a href="https://db.history.go.kr/ancient/level.do?levelId=ds_002_0010_0030_0070" target="_blank" rel="noopener">적산촌</a>, 『가정적성지(嘉定赤城志)』(『태주총서』 수록, 일본 국립국회도서관) <a href="https://dl.ndl.go.jp/pid/2598711/1/46" target="_blank" rel="noopener">신라방</a>, <a href="https://dl.ndl.go.jp/pid/2598715/1/15" target="_blank" rel="noopener">신라서</a>. 신라방과 신라서는 이미지를 직접 읽음, 2026-12-28</li>
+<li><strong>읽을 때 주의</strong> : 원문의 "懸"은 "縣"을 잘못 쓴 글자다. 산동에서 절강까지 신라 사람이 살거나 드나든 자취가 있다. 세 기록 모두 당이나 송의 현에 딸린 마을, 거리, 섬으로 적으며, 신라의 땅이라고 적지 않는다. 신라섬은 상인이 배를 댄 곳이라고 적는다. 신라섬이 있는 현의 이름은 그 쪽에 적혀 있지 않다. 신라방이 황암현에 있다는 것은 『여지기승(輿地紀勝)』(<a href="https://dl.ndl.go.jp/pid/2578798/1/22" target="_blank" rel="noopener">22번째 화상</a>)에도 나온다(전문 검색으로 찾았고, 이미지는 직접 읽지 않았다).</li>
+</ul>
+<h3>나-2. 신라 왕의 관직에 산동의 군 이름이 있다</h3>
+<blockquote>
+<p>持節大都督雞林州諸軍事, 兼持節充寧海軍使·上柱國·新羅國王</p>
+<p>平盧淄靑節度觀察使·海運押新羅渤海兩蕃使</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 지절 대도독 계림주제군사 겸 지절 충영해군사 상주국 신라국왕 / 평로치청절도관찰사 해운압신라발해양번사</li>
+<li><strong>출처</strong> : 『구당서』 권199상 <a href="https://db.history.go.kr/ancient/level.do?levelId=jo_014_0010_0030_0190" target="_blank" rel="noopener">신라 헌덕왕 책봉</a>, 『구당서』 권124 <a href="https://db.history.go.kr/ancient/level.do?levelId=ko_034_1010_0030" target="_blank" rel="noopener">이정기</a></li>
+<li><strong>읽을 때 주의</strong> : 733년 성덕왕에게 처음 준 뒤 785년, 809년, 841년의 책봉에도 영해군사가 나온다(<a href="https://db.history.go.kr/ancient/level.do?levelId=sg_008_0040_1560" target="_blank" rel="noopener">733년</a>, <a href="https://db.history.go.kr/ancient/level.do?levelId=jo_014_0010_0030_0170" target="_blank" rel="noopener">785년</a>, <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_010_0050_0030" target="_blank" rel="noopener">809년</a>, <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_011_0020_0090" target="_blank" rel="noopener">841년</a>). 100년 넘게 이어진 관직이다. 산동을 다스린 절도사 이정기는 바닷길로 오는 신라와 발해의 일을 맡는 관직을 함께 받았다. 신라 왕이 산동을 실제로 다스렸다고 적은 원문은 찾지 못했다.</li>
+</ul>
+<h3>나-3. 신라가 등주 싸움과 운주 싸움에 군사를 냈다</h3>
+<blockquote>
+<p>發兵擊靺鞨南鄙. 㑹大雪丈餘, 山路阻隘, 士卒死者過半, 無㓛而還.</p>
+<p>唐 鄆州節度使李師道叛. 憲宗將欲討平, 詔遣楊州節度使趙恭, 徴發我兵馬, 王奉勑旨, 命順天軍將軍金雄元, 率甲兵三萬以助之.</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 군사를 내어 말갈의 남쪽 변두리를 쳤다. 마침 큰 눈이 한 길 넘게 내려 산길이 막히고 군사가 반 넘게 죽어 공 없이 돌아왔다. / 당나라 운주절도사 이사도가 반란을 일으켰다. 헌종이 토벌하려고 양주절도사 조공을 보내 우리 군사를 징발하였다. 왕이 칙지를 받들어 순천군장군 김웅원에게 명하여 갑병 3만을 거느리고 돕게 하였다.</li>
+<li><strong>출처</strong> : 『삼국사기』 권8 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_008_0040_1560" target="_blank" rel="noopener">성덕왕 32년(733)</a>, 권10 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_010_0050_0440" target="_blank" rel="noopener">헌덕왕 11년(819)</a></li>
+<li><strong>읽을 때 주의</strong> : 733년의 군사는 발해의 남쪽으로 갔고 산길에서 막혔다. 819년 3만 명이 어떤 길로 갔는지, 산동에 닿았는지는 적혀 있지 않다. 신라가 대륙에 있어서 가능했다고도, 배로 건넜다고도 원문만으로 정할 수 없다.</li>
+</ul>
+<h3>나-4. 낙랑의 땅이고, 진나라에서 온 사람들이라고 한다</h3>
+<blockquote>
+<p>居漢時樂浪之地</p>
+<p>辰韓在馬韓之東, 其耆老傳世, 自言古之亡人避秦役來適韓國, 馬韓割其東界地與之.</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 한나라 때 낙랑의 땅에 산다. / 진한은 마한의 동쪽에 있다. 그 노인들이 대대로 전하기를, 옛날에 도망한 사람들이 진나라의 부역을 피해 한국으로 오자 마한이 동쪽 경계의 땅을 떼어 주었다고 한다.</li>
+<li><strong>출처</strong> : 『수서(隋書)』 권81 <a href="https://db.history.go.kr/ancient/level.do?levelId=jo_013_0010_0030_0010" target="_blank" rel="noopener">신라</a>, 『삼국지(三國志)』 권30 <a href="https://db.history.go.kr/ancient/level.do?levelId=jo_004_0010_0070_0110" target="_blank" rel="noopener">진한</a></li>
+<li><strong>읽을 때 주의</strong> : 대륙에서 사람이 왔다는 기록이지, 나라가 대륙에 있었다는 기록은 아니다. 낙랑의 자리는 이 문서에서 정하지 않았다.</li>
+</ul>
+<h3>나-5. 동서 천 리, 남북 2천 리 또는 3천 리다</h3>
+<blockquote>
+<p>東西千里, 南北二千里.</p>
+<p>橫千里, 縱三千里</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 동서 천 리, 남북 2천 리. / 가로 천 리, 세로 3천 리.</li>
+<li><strong>출처</strong> : 『구당서』 <a href="https://db.history.go.kr/ancient/level.do?levelId=jo_014_0010_0030_0010" target="_blank" rel="noopener">신라</a>, 『신당서』 <a href="https://db.history.go.kr/ancient/level.do?levelId=jo_015_0020_0030_0010" target="_blank" rel="noopener">신라</a></li>
+<li><strong>읽을 때 주의</strong> : 같은 나라를 두고 두 책이 천 리나 다르다. 후보지와 비교한 숫자는 아래 "다"에 적었다. 한반도의 신라와 다 맞지 않으며, 그대로 남겨 둔다.</li>
+</ul>
+<h3>나-6. 계림을 길림이라고 적은 청나라 기록이 있다</h3>
+<blockquote>
+<p>若唐時所稱雞林，應即今吉林之訛，而新羅百濟諸國亦皆其附近之地</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 당나라 때 일컫던 계림은 틀림없이 지금의 길림이 잘못 전해진 것일 테고, 신라와 백제 여러 나라도 모두 그 부근의 땅이다.</li>
+<li><strong>출처</strong> : 『흠정만주원류고(欽定滿洲源流考)』 서 (<a href="https://ctext.org/wiki.pl?if=gb&amp;chapter=727898" target="_blank" rel="noopener">Chinese Text Project</a>, 전사본이며 영인본 대조는 하지 못했다)</li>
+<li><strong>읽을 때 주의</strong> : 18세기의 견해다. "應即"이라는 추정하는 말로 적었다. 9세기 최치원은 동모 동쪽에서 바다를 건너 계림으로 갔고(가-8), 『고려사』는 계림을 경주의 옛 이름으로 적는다(가-1).</li>
+</ul>
+<h3>나-7. 백제에서 바다로 신라에 갔고, 백제의 동남 5천여 리라고 한다</h3>
+<blockquote>
+<p>其王本百濟人, 自海逃入新羅, 遂王其國.</p>
+<p>其國在百濟東南五千餘里.</p>
+<p>其國在百濟東南五百餘里</p>
+</blockquote>
+<ul>
+<li><strong>해석</strong> : 그 왕은 본래 백제 사람인데 바다로 도망해 신라에 들어가 마침내 그 나라의 왕이 되었다. / 그 나라는 백제의 동남쪽 5천여 리에 있다. / 그 나라는 백제의 동남쪽 5백여 리에 있다.</li>
+<li><strong>출처</strong> : 『수서』 권81 <a href="https://db.history.go.kr/ancient/level.do?levelId=jo_013_0010_0030_0010" target="_blank" rel="noopener">신라</a>, 『양서(梁書)』 권54 <a href="https://db.history.go.kr/ancient/level.do?levelId=jo_008_0010_0040_0020" target="_blank" rel="noopener">신라</a>, 『문헌통고(文獻通考)』 권326 <a href="https://dl.ndl.go.jp/pid/11607946/1/128" target="_blank" rel="noopener">신라</a></li>
+<li><strong>읽을 때 주의</strong> : 5천 리와 5백 리는 열 배 다르다. 부여에서 경주까지는 직선 213km로 5백여 리(530~590리)와 맞는다. 5천 리에 맞는 자리는 어느 후보지에서도 찾지 못했다.</li>
+</ul>
+<h2>다. 후보지 비교</h2>
+<p>○ 맞음, × 맞지 않음, △ 일부만 맞거나 정해지지 않음, · 기록 없음</p>
+<table>
+<thead>
+<tr>
+<th>기록의 조건</th>
+<th>경주(한반도)</th>
+<th>산동</th>
+<th>강소·절강</th>
+<th>길림</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>신라의 옛 도읍이라는 연혁(가-1)</td>
+<td>○</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+</tr>
+<tr>
+<td>6~7세기 신라의 비문이 나온 곳(가-3)</td>
+<td>○</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+</tr>
+<tr>
+<td>동쪽과 남쪽이 바다(가-4)</td>
+<td>○</td>
+<td>△</td>
+<td>×</td>
+<td>×</td>
+</tr>
+<tr>
+<td>당은포에서 동남쪽 육로 700리(가-5)</td>
+<td>○</td>
+<td>×</td>
+<td>×</td>
+<td>×</td>
+</tr>
+<tr>
+<td>등주에서 바다를 건너서 간다(가-5)</td>
+<td>○</td>
+<td>×</td>
+<td>×</td>
+<td>△</td>
+</tr>
+<tr>
+<td>무주를 지나 대마도로 가는 길목(가-6)</td>
+<td>○</td>
+<td>×</td>
+<td>×</td>
+<td>×</td>
+</tr>
+<tr>
+<td>북쪽 경계가 패강(가-9)</td>
+<td>○</td>
+<td>×</td>
+<td>×</td>
+<td>×</td>
+</tr>
+<tr>
+<td>산동의 바다 건너, 백제의 동쪽(가-10)</td>
+<td>○</td>
+<td>×</td>
+<td>×</td>
+<td>×</td>
+</tr>
+<tr>
+<td>신라 사람의 마을(나-1)</td>
+<td>·</td>
+<td>○</td>
+<td>○</td>
+<td>·</td>
+</tr>
+<tr>
+<td>동서 천 리(나-5)</td>
+<td>△</td>
+<td>△</td>
+<td>△</td>
+<td>·</td>
+</tr>
+<tr>
+<td>남북 2천 리(나-5)</td>
+<td>△</td>
+<td>×</td>
+<td>△</td>
+<td>·</td>
+</tr>
+<tr>
+<td>남북 3천 리(나-5)</td>
+<td>×</td>
+<td>×</td>
+<td>×</td>
+<td>·</td>
+</tr>
+<tr>
+<td>백제의 동남 5백여 리(나-7)</td>
+<td>○</td>
+<td>×</td>
+<td>×</td>
+<td>×</td>
+</tr>
+<tr>
+<td>백제의 동남 5천여 리(나-7)</td>
+<td>×</td>
+<td>×</td>
+<td>×</td>
+<td>×</td>
+</tr>
+<tr>
+<td>한나라 낙랑의 땅(나-4)</td>
+<td>△</td>
+<td>△</td>
+<td>△</td>
+<td>△</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>1리의 길이:</strong> 『구당서』 지리지에서 자리가 이어지는 고을 일곱 곳(심주, 청주, 유주, 내주, 양주, 등주, 영주)의 장안까지 거리로 재면 1리가 직선 0.36~0.40km다(백제 문서 "다"). 고을의 자리는 지금 도시의 경위도로 잡았다.</li>
+<li><strong>당은포~왕성 700리:</strong> 화성 남양 앞바다에서 경주까지 직선 271km, 678~753리다.</li>
+<li><strong>천정군~책성부 39역:</strong> 한 역을 30리로 치면 1,170리다. 덕원에서 훈춘까지 직선 481km, 1,202~1,336리로 가깝다. 책성부를 훈춘으로 본 것과 한 역 30리는 계산을 위한 가정이다.</li>
+<li><strong>남북의 크기:</strong> 부산에서 의주까지가 직선 692km, 1,730~1,922리로 『구당서』의 2천 리에 가깝지만, 신라가 받은 땅은 패강 이남까지다. 부산에서 대동강 어귀까지는 526km, 1,315~1,461리다. 3천 리에는 한반도 전체도 못 미친다. 산동의 등주에서 절강의 월주까지는 869km, 2,171~2,413리로 2천 리에 맞고, 태주까지는 997km, 2,492~2,769리다. 산동부터 절강까지를 하나로 묶으면 2천 리에 맞지만, 표에서는 산동과 강소·절강을 나누어 적어 ×와 △가 되었다. <strong>신라가 받은 땅이 패강까지라면, 크기는 산동~절강이 한반도보다 더 가깝다.</strong> 그러나 그 땅은 가-5~가-8의 바닷길, 가-9의 경계와 맞지 않는다.</li>
+<li><strong>백제와의 거리:</strong> 백제의 도읍을 부여로 보고 쟀다. 산동과 강소·절강은 부여의 동남쪽이 아니다.</li>
+<li><strong>길림:</strong> 바다를 건넌 뒤 다시 육지로 갈 수 있어 △로 적었다. 길림의 크기는 견줄 경계가 없어 ·로 두었다. 낙랑의 자리는 정하지 않아 모두 △다.</li>
+<li><strong>동서의 크기:</strong> 목포에서 경주까지 직선 282km, 706~784리다. 천 리에 못 미친다.</li>
+</ul>
+<h2>라. 영상 주장에 미치는 영향</h2>
+<p>검증 문서에서 신라와 관련된 <code>미확정</code>·<code>확인되지 않음</code>은 모두 830개다. 그중 이 비교로 <strong>116개를 다시 판정할 수 있다.</strong> 자리를 말했지만 아직 정하지 않은 것이 84개 있다. 나머지 630개는 사람이 옮겨 갔다는 추정, 학계의 견해, 인구 추산, 당과의 관계처럼 자리만으로 판정할 수 없는 주장이다.</p>
+<table>
+<thead>
+<tr>
+<th>주장 묶음</th>
+<th>개수</th>
+<th>다시 판정하면</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한반도에 신라가 있었다, 경주가 한반도의 신라 도읍이다, 고려가 이은 신라가 한반도의 신라다</td>
+<td>13</td>
+<td>원문과 일치</td>
+<td>가-1·가-2·가-3·가-5</td>
+</tr>
+<tr>
+<td>낭산은 경상북도 경주에 있다</td>
+<td>1</td>
+<td>원문과 일치</td>
+<td>가-2</td>
+</tr>
+<tr>
+<td>계림은 만주의 길림이 아니다</td>
+<td>3</td>
+<td>원문과 일치</td>
+<td>가-1. 계림은 경주의 옛 이름으로 적혀 있다. 길림이라고 적은 18세기 기록도 있다(나-6)</td>
+</tr>
+<tr>
+<td>통일신라의 북쪽 경계는 대동강이다</td>
+<td>3</td>
+<td>일부 일치</td>
+<td>가-9. 패강 이남을 받았다는 기록은 있다. 그 패강이 대동강이라는 것은 15세기의 주다</td>
+</tr>
+<tr>
+<td>산동에 신라 사람들이 많이 살았다</td>
+<td>1</td>
+<td>원문과 일치</td>
+<td>나-1</td>
+</tr>
+<tr>
+<td>신라가 대륙과 한반도에 하나씩 있었다</td>
+<td>6</td>
+<td>일부 일치</td>
+<td>한반도의 신라는 가-1~가-3에 있다. 대륙에 있던 또 하나의 신라는 찾지 못했다</td>
+</tr>
+<tr>
+<td>대륙에도 신라가 있었다</td>
+<td>6</td>
+<td>확인되지 않음</td>
+<td>신라 사람의 마을(나-1)과 관직 이름(나-2)은 있으나, 신라라는 나라가 대륙에 있었다고 적은 원문은 찾지 못했다</td>
+</tr>
+<tr>
+<td>신라 왕이 산동반도를 다스렸다, 산동을 받았다</td>
+<td>8</td>
+<td>확인되지 않음</td>
+<td>나-2. 관직 이름만 있다</td>
+</tr>
+<tr>
+<td>신라가 산동성의 관직을 받았다</td>
+<td>1</td>
+<td>일부 일치</td>
+<td>나-2. 신라 왕이 영해군사를 받은 것은 적혀 있다. 영해군이 산동의 어느 곳인지는 이 문서에서 원문으로 확인하지 못했다</td>
+</tr>
+<tr>
+<td>신라는 처음부터 대륙 동부에 있었다, 도읍이 대륙(양자강)에 있었다</td>
+<td>3</td>
+<td>원문과 다름</td>
+<td>가-1. 『고려사』는 시조가 도읍을 세운 곳을 경주로 적는다. 후대의 기록이며, 같은 시대의 증거는 6세기 비문부터다(가-3)</td>
+</tr>
+<tr>
+<td>낭산은 양자강 동쪽이다</td>
+<td>2</td>
+<td>원문과 다름</td>
+<td>가-2. 신라의 낭산은 경주부의 동쪽 9리다</td>
+</tr>
+<tr>
+<td>계림(계림주)은 산동성에 있다</td>
+<td>2</td>
+<td>원문과 다름</td>
+<td>가-1·가-8. 최치원은 동모 동쪽에서 바다를 건너 계림으로 향했다</td>
+</tr>
+<tr>
+<td>신라 왕이 대륙 동쪽·산동에 있었다</td>
+<td>4</td>
+<td>원문과 다름</td>
+<td>가-5. 왕성은 당은포에서 동남쪽 육로 700리다</td>
+</tr>
+<tr>
+<td>신라는 산동성에 있었다, 산동이 신라의 본토·핵심이다</td>
+<td>12</td>
+<td>원문과 다름</td>
+<td>가-1·가-3·가-5~가-8. 6~7세기의 비문과 8~9세기의 바닷길이 모두 경주를 도읍으로 가리킨다</td>
+</tr>
+<tr>
+<td>산동(대륙 동쪽)은 신라의 영토(영역)였다</td>
+<td>11</td>
+<td>확인되지 않음</td>
+<td>나-1·나-2. 9세기의 등주는 당나라 땅이다(가-7). 그 앞 시대에 신라가 산동에 땅을 가졌다는 원문도 찾지 못했다</td>
+</tr>
+<tr>
+<td>신라의 핵심·본토가 강소성·절강성·양자강(초주·양주) 쪽이다</td>
+<td>8</td>
+<td>원문과 다름</td>
+<td>가-1·가-3·가-7·가-8</td>
+</tr>
+<tr>
+<td>강소성·절강성·양자강 일대가 신라의 영토였다</td>
+<td>6</td>
+<td>확인되지 않음</td>
+<td>나-1. 9세기의 초주와 절동은 당나라 땅이다(가-7). 그 앞 시대에 신라가 땅을 가졌다는 원문도 찾지 못했다</td>
+</tr>
+<tr>
+<td>신라는 대륙 동쪽에 있었다</td>
+<td>10</td>
+<td>원문과 다름</td>
+<td>가-1·가-3·가-5~가-8</td>
+</tr>
+<tr>
+<td>신라는 태산의 동쪽(남쪽·동남쪽)에 있었다</td>
+<td>6</td>
+<td>원문과 다름</td>
+<td>가-1·가-3·가-5~가-8</td>
+</tr>
+<tr>
+<td>신라는 당에 갈 때 바다를 건널 필요가 없었다</td>
+<td>2</td>
+<td>원문과 다름</td>
+<td>가-5~가-8</td>
+</tr>
+<tr>
+<td>최치원은 대륙 신라 사람(관리)이다</td>
+<td>5</td>
+<td>원문과 다름</td>
+<td>가-8</td>
+</tr>
+<tr>
+<td>신라는 대륙에서 멸망했다</td>
+<td>3</td>
+<td>원문과 다름</td>
+<td>가-1. 마지막 왕이 고려에 항복하고 그 나라가 경주가 되었다</td>
+</tr>
+</tbody>
+</table>
+<p><strong>아직 정하지 않은 것</strong></p>
+<table>
+<thead>
+<tr>
+<th>주장 묶음</th>
+<th>개수</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정사 동이열전의 신라는 대륙의 나라다, 한반도의 나라가 아니다</td>
+<td>14</td>
+<td>같은 열전 안에서 갈린다. 크기(나-5)는 한반도와 맞지 않고, 신라 사람이 바다를 건너 초주와 절동에 닿았다는 기록(가-7)은 대륙과 맞지 않는다</td>
+</tr>
+<tr>
+<td>동서·남북의 리 수로 한반도나 대륙을 판정한 주장</td>
+<td>25</td>
+<td>나-5. 한반도도, 산동에서 절강까지도 숫자가 다 맞지는 않는다</td>
+</tr>
+<tr>
+<td>김춘추·문무왕 때의 전쟁과 통일이 대륙에서 일어났다는 주장</td>
+<td>16</td>
+<td>백제 쪽은 공주·부여로 이어지지만(백제 문서), 고구려 평양의 자리를 아직 비교하지 않았다</td>
+</tr>
+<tr>
+<td>패강이 황하 하류라는 주장, 패강과 패수의 자리</td>
+<td>8</td>
+<td>신라가 받은 패강은 가-9로 이어지지만, 영상이 든 기록마다 어느 시대의 패강인지 다시 맞추어 보아야 한다</td>
+</tr>
+<tr>
+<td>광개토왕비의 신라가 한반도의 신라라는 주장</td>
+<td>7</td>
+<td>비문에 신라의 자리를 정할 만한 거리나 방향이 없다</td>
+</tr>
+<tr>
+<td>초기 신라(진한)가 대륙에 있었다, 한반도 신라가 3세기 이후 건국했다는 주장</td>
+<td>8</td>
+<td>나-4. 낙랑과 진한의 자리를 먼저 비교해야 한다</td>
+</tr>
+<tr>
+<td>신라와 백제가 태산·황산을 경계로 맞닿았다는 주장, 발해와 산동에서 맞닿았다는 주장</td>
+<td>6</td>
+<td>백제·발해 쪽 자리와 함께 보아야 한다</td>
+</tr>
+</tbody>
+</table>
+<p><strong>시대에 대하여:</strong> 도읍의 자리를 말한 주장을 <code>원문과 다름</code>으로 둔 것은 『고려사』가 시조 때부터 신라의 도읍을 경주로 적기 때문이다(가-1). 같은 시대의 증거는 6세기 비문부터 있다. 산동이나 강소가 신라의 영토였다는 주장은 이 기록으로 부정되지 않으므로 <code>확인되지 않음</code>으로 두었다. 질문이나 남의 가설을 소개한 말, 인구를 근거로 든 말은 넣지 않았다.</p>
+<p>아래는 제안이며, 검증 문서에는 아직 반영하지 않았다. 반영할 때는 항목마다 자막과 다시 맞추어 본다.</p>
+<p><strong>한반도에 신라가 있었다, 경주가 한반도의 신라 도읍이다, 고려가 이은 신라가 한반도의 신라다 → 원문과 일치</strong></p>
+<ul>
+<li><code>20231214</code> 5번 (미확정) 한반도에도 신라가 있었다</li>
+<li><code>20261109</code> 126번 (미확정) 한반도에도 신라가 있었다</li>
+<li><code>20261225</code> 514번 (미확정) 한반도에도 신라가 있었다</li>
+<li><code>20260801</code> 84번 (미확정) 한반도 신라의 서라벌은 경주 일대다</li>
+<li><code>20260801</code> 109번 (미확정) 신라는 한반도에도 있었다</li>
+<li><code>20260517</code> 104번 (미확정) 한반도 남쪽에도 신라가 있었다</li>
+<li><code>20260723</code> 444번 (미확정) 한반도 남쪽에도 신라가 있었다</li>
+<li><code>20260517</code> 109번 (미확정) 경주는 한반도 동쪽</li>
+<li><code>20260723</code> 445번 (미확정) 경주는 한반도 동쪽</li>
+<li><code>20261103</code> 223번 (미확정) 통합 대상 신라는 한반도에 있었다</li>
+<li><code>20261225</code> 18번 (미확정) 통합 대상 신라는 한반도에 있었다</li>
+<li><code>20240205</code> 151번 (미확정) 『고려사』 지리지의 신라를 한반도 신라로 해석한다</li>
+<li><code>20240127</code> 258번 (미확정) 고려가 한반도 신라를 계승했다는 주장</li>
+</ul>
+<p><strong>낭산은 경상북도 경주에 있다 → 원문과 일치</strong></p>
+<ul>
+<li><code>20231027</code> 3번 (미확정) 낭산은 경상북도 경주시에 있다</li>
+</ul>
+<p><strong>계림은 만주의 길림이 아니다 → 원문과 일치</strong></p>
+<ul>
+<li><code>20240116</code> 30번 (미확정) 계림은 만주의 길림이 아니다</li>
+<li><code>20260415</code> 56번 (미확정) 계림과 길림은 다르다([17:01] 관련)</li>
+<li><code>20260430</code> 424번 (미확정) 계림과 길림은 다르다</li>
+</ul>
+<p><strong>통일신라의 북쪽 경계는 대동강이다 → 일부 일치</strong></p>
+<ul>
+<li><code>20240606</code> 14번 (미확정) 주류 견해로 소개한 신라 영역은 대동강 이남이다(발해 영역은 V70 등)</li>
+<li><code>20260517</code> 111번 (미확정) (통설) 통일신라 강역은 대동강 이남</li>
+<li><code>20260723</code> 271번 (미확정) (통설) 통일신라 강역은 대동강 이남</li>
+</ul>
+<p><strong>산동에 신라 사람들이 많이 살았다 → 원문과 일치</strong></p>
+<ul>
+<li><code>20240615</code> 65번 (미확정) 재당 신라인은 산동성 일대를 중심으로 활동했다</li>
+</ul>
+<p><strong>신라가 대륙과 한반도에 하나씩 있었다 → 일부 일치</strong></p>
+<ul>
+<li><code>20260801</code> 99번 (미확정) 신라가 대륙과 한반도에 하나씩 있었다</li>
+<li><code>20261217</code> 71번 (확인되지 않음) 대륙과 한반도에 각각 신라가 있었다</li>
+<li><code>20261209</code> 1번 (확인되지 않음) 대륙 신라(서신라)와 한반도 신라(동신라)가 따로 있었다</li>
+<li><code>20240205</code> 13번 (미확정) 대륙 신라와 한반도 신라는 별개 정권이었다</li>
+<li><code>20240127</code> 235번 (확인되지 않음) 대륙 신라와 한반도 신라가 별개 정권이었다는 주장</li>
+<li><code>20240127</code> 47번 (미확정) 두 기록이 다른 것은 두 개의 신라가 있었기 때문이다</li>
+</ul>
+<p><strong>대륙에도 신라가 있었다 → 확인되지 않음</strong></p>
+<ul>
+<li><code>20261109</code> 128번 (미확정) 대륙에도 신라가 있었다</li>
+<li><code>20261122</code> 1번 (미확정) 대륙에도 신라가 있었다</li>
+<li><code>20261225</code> 516번 (미확정) 대륙에도 신라가 있었다</li>
+<li><code>20260417</code> 71번 (미확정) 신라는 대륙에도 있었다</li>
+<li><code>20240711</code> 15번 (미확정) 경상도 밖에 다른 신라가 있었을 수 있다</li>
+<li><code>20231214</code> 27번 (미확정) 현재로서는 대륙 동쪽에 신라가 있었다는 정도까지만 판단할 수 있다</li>
+</ul>
+<p><strong>신라 왕이 산동반도를 다스렸다, 산동을 받았다 → 확인되지 않음</strong></p>
+<ul>
+<li><code>20240127</code> 183번 (미확정) 대륙 신라가 9세기 후반까지 산동성을 통치했다</li>
+<li><code>20240121</code> 99번 (미확정) 신라 왕이 산동반도를 통치했다</li>
+<li><code>20240121</code> 100번 (확인되지 않음) 신라 왕족이 산동반도를 통치했다</li>
+<li><code>20240121</code> 101번 (확인되지 않음) 신라 귀족이 산동반도를 통치했다</li>
+<li><code>20240116</code> 223번 (확인되지 않음) 신라가 산동반도를 하사받았다</li>
+<li><code>20240127</code> 114번 (미확정) 신라가 산동성을 통치했다</li>
+<li><code>20250509</code> 95번 (미확정) 신라가 산동성 동쪽을 관할했다</li>
+<li><code>20240116</code> 143번 (미확정) 계림주 도독 관직을 산동반도 관리로 풀이한다</li>
+</ul>
+<p><strong>신라가 산동성의 관직을 받았다 → 일부 일치</strong></p>
+<ul>
+<li><code>20240127</code> 113번 (미확정) 신라가 산동성의 관직을 받았다</li>
+</ul>
+<p><strong>신라는 처음부터 대륙 동부에 있었다, 도읍이 대륙(양자강)에 있었다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20240116</code> 83번 (미확정) 신라는 처음부터 대륙 동부에 있었다</li>
+<li><code>20240121</code> 85번 (미확정) 신라가 처음부터 대륙 동부에 도읍했다</li>
+<li><code>20240121</code> 41번 (확인되지 않음) 신라의 수도는 양자강 일대다</li>
+</ul>
+<p><strong>낭산은 양자강 동쪽이다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20260517</code> 41번 (미확정) 낭산은 양자강 동쪽</li>
+<li><code>20260723</code> 247번 (미확정) 낭산은 양자강 동쪽</li>
+</ul>
+<p><strong>계림(계림주)은 산동성에 있다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20240116</code> 27번 (미확정) 계림주는 산동성 일대다</li>
+<li><code>20240116</code> 116번 (미확정) 계림은 산동성에 있다</li>
+</ul>
+<p><strong>신라 왕이 대륙 동쪽·산동에 있었다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20240116</code> 63번 (미확정) 신라 왕이 대륙 동쪽에서 왕으로 행세했다</li>
+<li><code>20240121</code> 179번 (확인되지 않음) 신라 왕이 있던 곳은 대륙 동쪽이라는 주장</li>
+<li><code>20240205</code> 21번 (미확정) 진행자가 기록에서 전제한 신라 왕의 위치는 산동반도다</li>
+<li><code>20240205</code> 187번 (미확정) 당시 신라 왕이 산동반도에 있었다는 전제</li>
+</ul>
+<p><strong>신라는 산동성에 있었다, 산동이 신라의 본토·핵심이다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20260415</code> 14번 (미확정) 산동성 지역에 신라가 있었다</li>
+<li><code>20260430</code> 381번 (미확정) 산동성 지역에 신라가 있었다</li>
+<li><code>20260430</code> 384번 (미확정) 신라는 대륙의 동쪽 산동성 지역에 있었다</li>
+<li><code>20260716</code> 8번 (미확정) 신라는 산동성에 있었다</li>
+<li><code>20261201</code> 96번 (미확정) 산동성은 신라의 본토다</li>
+<li><code>20261223</code> 45번 (미확정) 산동성은 신라의 본토다</li>
+<li><code>20261209</code> 56번 (미확정) 산동성이 신라의 본토다</li>
+<li><code>20261223</code> 3번 (미확정) 산동성은 신라의 본토다(예고)</li>
+<li><code>20260407</code> 28번 (미확정) 산동성은 신라의 핵심 지역이었다</li>
+<li><code>20260429</code> 238번 (미확정) 산동성은 신라의 핵심 지역이었다</li>
+<li><code>20260326</code> 98번 (미확정) 신라의 핵심 지역으로 산동성을 든다</li>
+<li><code>20260430</code> 335번 (미확정) 신라의 핵심 지역으로 산동성을 든다</li>
+</ul>
+<p><strong>산동(대륙 동쪽)은 신라의 영토(영역)였다 → 확인되지 않음</strong></p>
+<ul>
+<li><code>20260517</code> 20번 (미확정) 산동성은 신라 영토</li>
+<li><code>20260723</code> 61번 (미확정) 산동성은 신라 영토</li>
+<li><code>20260313</code> 101번 (미확정) 산동성은 신라의 영토다</li>
+<li><code>20260427</code> 526번 (미확정) 산동성은 신라의 영토다</li>
+<li><code>20240615</code> 11번 (미확정) 산동반도는 신라 영역이었다</li>
+<li><code>20240615</code> 120번 (미확정) 대륙 동쪽은 신라 영역이었다</li>
+<li><code>20260313</code> 183번 (미확정) 산동반도가 신라의 영토였다</li>
+<li><code>20260427</code> 677번 (미확정) 산동반도가 신라의 영토였다</li>
+<li><code>20260801</code> 5번 (미확정) 산동성 동쪽 돌출부는 대륙 신라 땅이다</li>
+<li><code>20260330</code> 121번 (미확정) 신라가 산동성까지 장악하였다</li>
+<li><code>20260429</code> 127번 (미확정) 신라가 산동성까지 장악하였다</li>
+</ul>
+<p><strong>신라의 핵심·본토가 강소성·절강성·양자강(초주·양주) 쪽이다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20260326</code> 198번 (미확정) 신라의 핵심 지역으로 강소성을 든다</li>
+<li><code>20260430</code> 331번 (미확정) 신라의 핵심 지역으로 강소성을 든다</li>
+<li><code>20260326</code> 199번 (미확정) 신라의 핵심 지역으로 절강성을 든다</li>
+<li><code>20260430</code> 332번 (미확정) 신라의 핵심 지역으로 절강성을 든다</li>
+<li><code>20260326</code> 200번 (미확정) 신라의 핵심 지역으로 양자강 일대를 든다</li>
+<li><code>20260430</code> 333번 (미확정) 신라의 핵심 지역으로 양자강 일대를 든다</li>
+<li><code>20260423</code> 49번 (미확정) 신라의 본토는 초주와 양주 쪽에 있었다</li>
+<li><code>20260430</code> 560번 (미확정) 신라의 본토는 초주와 양주 쪽에 있었다</li>
+</ul>
+<p><strong>강소성·절강성·양자강 일대가 신라의 영토였다 → 확인되지 않음</strong></p>
+<ul>
+<li><code>20241030</code> 27번 (미확정) 강소성은 신라 땅이다</li>
+<li><code>20260313</code> 204번 (미확정) 강소성 일대가 신라 영토였다(산동성은 V101)</li>
+<li><code>20260427</code> 720번 (미확정) 강소성 일대가 신라 영토였다</li>
+<li><code>20260407</code> 15번 (미확정) 신라는 산동성에서 강소성과 절강성까지 있었다</li>
+<li><code>20260429</code> 225번 (미확정) 신라는 산동성에서 강소성과 절강성까지 있었다</li>
+<li><code>20231214</code> 62번 (미확정) 신라 강역을 양자강 일대로 추정한다</li>
+</ul>
+<p><strong>신라는 대륙 동쪽에 있었다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20240906</code> 122번 (미확정) 신라가 대륙에 있었다</li>
+<li><code>20241010</code> 212번 (미확정) 신라가 대륙 동쪽에 있었다</li>
+<li><code>20250504</code> 116번 (미확정) 신라가 대륙 동쪽에 있었다</li>
+<li><code>20250509</code> 214번 (미확정) 신라가 대륙 동쪽에 있었다</li>
+<li><code>20260407</code> 69번 (미확정) 신라는 대륙 동쪽에 있었다</li>
+<li><code>20260429</code> 282번 (미확정) 신라는 대륙 동쪽에 있었다</li>
+<li><code>20260716</code> 63번 (미확정) 신라는 대륙 동쪽에 있었다</li>
+<li><code>20260422</code> 66번 (미확정) 신라는 대륙의 동쪽에 있었다</li>
+<li><code>20240711</code> 191번 (미확정) 대륙 신라는 대륙 동쪽에 있었다</li>
+<li><code>20240205</code> 203번 (미확정) 대륙 동쪽에 신라가 있었다는 주장</li>
+</ul>
+<p><strong>신라는 태산의 동쪽(남쪽·동남쪽)에 있었다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20261109</code> 124번 (미확정) 신라는 태산 동쪽에 있었다</li>
+<li><code>20261225</code> 511번 (미확정) 신라는 태산 동쪽에 있었다</li>
+<li><code>20261109</code> 184번 (미확정) 신라는 태산 남쪽에 있었다</li>
+<li><code>20261225</code> 512번 (미확정) 신라는 태산 남쪽에 있었다</li>
+<li><code>20260417</code> 5번 (미확정) 태산을 기준으로 그 동쪽이 신라다([15:00] 관련)</li>
+<li><code>20260801</code> 101번 (미확정) 태산 동남쪽은 신라다</li>
+</ul>
+<p><strong>신라는 당에 갈 때 바다를 건널 필요가 없었다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20260407</code> 35번 (미확정) 신라는 바다를 건널 필요가 없는 곳에 있었다</li>
+<li><code>20260429</code> 245번 (미확정) 신라는 바다를 건널 필요가 없는 곳에 있었다</li>
+</ul>
+<p><strong>최치원은 대륙 신라 사람(관리)이다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20261209</code> 138번 (미확정) 서라벌은 대륙 신라에 있었다</li>
+<li><code>20261201</code> 14번 (미확정) 최치원은 한반도 신라가 아니라 대륙 신라의 관리였다</li>
+<li><code>20261122</code> 101번 (미확정) 최치원은 대륙 신라 사람이었다</li>
+<li><code>20260423</code> 40번 (미확정) 최치원전은 최치원의 신라가 대륙 신라임을 밝힌다([16:00] 반복)</li>
+<li><code>20260430</code> 551번 (미확정) 최치원전은 최치원의 신라가 대륙 신라임을 밝힌다</li>
+</ul>
+<p><strong>신라는 대륙에서 멸망했다 → 원문과 다름</strong></p>
+<ul>
+<li><code>20261103</code> 225번 (미확정) 대륙 신라는 대륙에서 멸망했다</li>
+<li><code>20261225</code> 33번 (미확정) 대륙 신라는 대륙에서 멸망했다</li>
+<li><code>20240711</code> 204번 (미확정) 대륙 신라가 멸망한 곳도 대륙 동쪽이다</li>
+</ul>
+<h2>마. 아직 확인하지 못한 것</h2>
+<ul>
+<li>『건도사명도경』의 신라오산, 『보경사명지』의 신라 관련 기록, 이븐 쿠르다드베와 이드리시의 지리서, 『고려도경』의 바닷길, 『통전』 신라의 원본 이미지, 『책부원귀』의 735년 칙서</li>
+<li>819년 군사 3만이 간 길을 적은 원문</li>
+<li>신라 왕이 영해군사로서 산동에서 실제로 한 일을 적은 원문</li>
+<li>7세기 이전에 신라가 산동이나 강소에 땅을 가졌다고 적은 원문</li>
+</ul>
+</main>
+</body>
+</html>
