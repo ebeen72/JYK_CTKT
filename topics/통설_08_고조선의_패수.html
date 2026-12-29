@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고조선의 패수는 어느 강인가</title>
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --panel:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --panel:#161b22; --line:#30363d; --link:#4493f8; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:17px; line-height:1.75; }
+main { max-width:860px; margin:0 auto; padding:32px 20px 80px; }
+h1 { font-size:1.6em; line-height:1.35; margin:0 0 12px; }
+h2 { font-size:1.3em; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+h3 { font-size:1.1em; margin:36px 0 8px; }
+a { color:var(--link); overflow-wrap:anywhere; }
+.meta { color:var(--muted); font-size:0.9em; margin:0 0 24px; padding:0; list-style:none; }
+.meta li { display:inline-block; margin-right:16px; }
+blockquote { margin:12px 0; padding:10px 16px; background:var(--panel); border-left:4px solid var(--line);
+  font-family:"Noto Serif CJK KR","Noto Serif KR","Batang","Source Han Serif K",serif; font-size:1.08em; }
+blockquote p { margin:0; }
+blockquote p + p { margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); }
+table { border-collapse:collapse; width:100%; margin:16px 0; font-size:0.94em; }
+th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+th { background:var(--panel); }
+code { background:var(--panel); padding:1px 5px; border-radius:4px; font-size:0.92em; }
+.result { display:inline-block; padding:1px 9px; border-radius:11px; border:1px solid var(--line);
+  background:var(--panel); font-weight:600; font-size:0.92em; white-space:nowrap; }
+.result.match { border-color:#1a7f37; }
+.result.partial { border-color:#9a6700; }
+.result.differ { border-color:#cf222e; }
+.result.notfound, .result.open, .result.unavailable { border-color:var(--muted); }
+.status { display:inline-block; padding:0 8px; border-radius:4px; border:1px solid var(--line); background:var(--panel);
+  color:var(--fg); font-size:0.88em; font-weight:600; white-space:nowrap; }
+.status.partial { border-color:#9a6700; }
+.status.done { border-color:#1a7f37; }
+h3:target { background:var(--panel); outline:2px solid var(--line); outline-offset:4px; }
+nav.top { font-size:0.9em; margin-bottom:20px; }
+ul.index { padding-left:20px; }
+ul.index li { margin:6px 0; }
+ul.index .date { color:var(--muted); font-size:0.9em; margin-right:8px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>고조선의 패수는 어느 강인가</h1>
+
+<p><a href="통설을_원문에_대어_보면.html">통설 14개를 한눈에 보기</a></p>
+<p><strong>결과: 하나로 정해진 통설이 없다.</strong> 공공기관의 글은 패수를 두고 한반도설, 요동설, 요서설이 있다고 적는다. 옛 책끼리도 말이 다르다. 『한서』는 패수가 서쪽으로 해(海)에 든다고 하고, 『설문해자』와 『수경』은 동쪽으로 해(海)에 든다고 한다. 그래서 어느 설을 고르든 맞지 않는 기록이 남는다.</p>
+<p><strong>세 설에 똑같이 붙는 전제</strong> : 세 책의 패수는 1~3세기에 적은 낙랑의 강이다. 낙랑의 강을 적은 책이어서 "뒤의 책"으로 세지 않았다. 고조선의 도읍을 수백 년 뒤에 풀이한 주는 "뒤의 주"로 셌다. 이 강이 기원전 2세기 고조선의 패수와 같은 강이라는 말은 없다. 아래 표는 같은 강이라고 놓고 댄 것이다.</p>
+<p>강이 바다에 드는 마지막 40km쯤의 방향을 지금의 지도에서 쟀다. 숫자는 원문의 방향에서 벗어난 각도다. 45도 안이면 ○, 넘으면 ×다.</p>
+<table>
+<thead>
+<tr>
+<th>조건</th>
+<th>압록강</th>
+<th>청천강</th>
+<th>요하</th>
+<th>혼하</th>
+<th>번한현의 沛水</th>
+<th>대릉하</th>
+<th>난하</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>마지막 구간의 방향</td>
+<td>서남쪽</td>
+<td>서쪽</td>
+<td>남쪽</td>
+<td>바다에 바로 들지 않음</td>
+<td>자리를 모름. 『한서』에는 서남쪽 <a href="#w8-9">〔8-9〕</a></td>
+<td>남남동쪽</td>
+<td>동남동쪽</td>
+</tr>
+<tr>
+<td>『한서』: 서쪽으로 해(海)에 듦 <a href="#w8-6">〔8-6〕</a></td>
+<td>○ 40도</td>
+<td>○ 15도</td>
+<td>× 84도</td>
+<td>×</td>
+<td>○ 45도</td>
+<td>× 113도</td>
+<td>× 156도</td>
+</tr>
+<tr>
+<td>『설문해자』, 『수경』: 동쪽으로 해(海)에 듦 <a href="#w8-11">〔8-11〕</a> <a href="#w8-12">〔8-12〕</a></td>
+<td>× 140도</td>
+<td>× 165도</td>
+<td>× 96도</td>
+<td>×</td>
+<td>× 135도</td>
+<td>× 67도</td>
+<td>○ 24도</td>
+</tr>
+<tr>
+<td>『한서』에 다른 이름으로 나오지 않음</td>
+<td>× 마자수 <a href="#w8-8">〔8-8〕</a></td>
+<td>○ 찾지 못함</td>
+<td>× 대요수 <a href="#w8-7">〔8-7〕</a></td>
+<td>× 요수 <a href="#w8-7">〔8-7〕</a></td>
+<td>× 沛水 <a href="#w8-9">〔8-9〕</a></td>
+<td>× 투수 <a href="#w8-10">〔8-10〕</a></td>
+<td>× 유수 <a href="#w8-10">〔8-10〕</a></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>혼하는 『한서』의 요수로 보고, 대요수로 들어간다는 글을 따랐다.</li>
+<li>마지막 줄은 "한 책에 다른 이름으로 나오면 다른 강이다"라는 잣대를 일곱 칸에 똑같이 쓴 것이다. 옛 이름이 지금의 어느 강인지는 원문에 없고 이 문서가 이어 읽었다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>설</th>
+<th>결과</th>
+<th>맞지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한반도설(압록강, 청천강)</td>
+<td>맞지 않는 기록이 있음</td>
+<td>『설문해자』, 『수경』. 압록강은 『한서』의 이름도</td>
+</tr>
+<tr>
+<td>요동설(요하, 혼하)</td>
+<td>맞지 않는 기록이 있음</td>
+<td>『한서』의 방향과 이름, 『설문해자』, 『수경』</td>
+</tr>
+<tr>
+<td>요서설(대릉하, 난하)</td>
+<td>맞지 않는 기록이 있음</td>
+<td>『한서』의 방향과 이름. 대릉하는 『설문해자』, 『수경』도</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>이어 읽은 이름을 빼도 세 설의 결과는 같다.</li>
+<li>같은 강이라는 전제를 빼면 세 설 모두 <strong>댈 기록이 없음</strong>이 된다. 기원전 2세기의 일을 적은 『사기』와 『위략』에는 강을 가를 만한 거리도 흐르는 방향도 없다.</li>
+</ul>
+<p><strong>어느 강인지 가릴 수 없는 조건</strong> (나루, 요새의 끝, 왕험성의 자리가 적혀 있지 않다)</p>
+<ul>
+<li>고조선은 위만 때 사방 수천 리였다. 땅이 넓어 크기만으로는 강을 가르지 못한다. <a href="#w8-26">〔8-26〕</a></li>
+<li>요동의 옛 요새를 고치고 패수까지를 경계로 하였다. <a href="#w8-1">〔8-1〕</a></li>
+<li>위만은 동쪽으로 달아나 요새를 나가 패수를 건넜다. 사람이 간 방향이지 강이 흐르는 방향이 아니다. <a href="#w8-2">〔8-2〕</a> <a href="#w8-5">〔8-5〕</a></li>
+<li>섭하는 곧 건너 달려서 요새로 들어갔다. 요새까지 얼마인지는 없다. <a href="#w8-3">〔8-3〕</a></li>
+<li>요동에서 나간 군사가 패수의 군사를 깨고 왕험성의 서북쪽을 에워쌌다. <a href="#w8-4">〔8-4〕</a></li>
+<li>진나라가 동쪽으로 沛水를 건너 조선을 멸하였다. 『염철론』의 말이다. 번한현의 沛水와 글자가 같으나, 같은 강이라는 말은 없다. <a href="#w8-20">〔8-20〕</a></li>
+</ul>
+<h2>통설의 말</h2>
+<ul>
+<li>"『史記』의 浿水는 고조선과 漢나라의 경계선이 되는 강으로 이의 위치 비정에 많은 논란이 있어왔다. 크게 보면 한반도설(압록강·청천강), 요동설(요하·혼하), 요서설(대릉하·난하)로 나뉜다고 할 수 있다."<ul>
+<li>동북아역사재단, 동북아역사넷 중국정사동이전 『사기』 조선열전의 번역주 9. <a href="https://contents.nahf.or.kr/id/NAHF.jd.k_0001_0115_0010" target="_blank" rel="noopener">https://contents.nahf.or.kr/id/NAHF.jd.k_0001_0115_0010</a></li>
+</ul>
+</li>
+<li>같은 주는 패수를 "오늘날의 渾河 하류를 의미하는 것으로 이해된다"고 적는다. 패수를 한반도의 강이라고 못 박은 공공기관의 문장은 찾지 못했다.</li>
+<li>같은 주는 "『前漢紀』에도 '漢나라가 건국하여서는 그 지역이 멀어 지키기 어려운 까닭에 요수를 경계로 하였다.'라고 하여"라고 옮긴다. 『전한기』의 원문은 공인 DB에서 확인하지 못했다. 그래서 위의 표에 넣지 않았다.</li>
+<li><strong>예외</strong> : 현대의 주장이어서 역사서 원전이 아닌 공공기관 자료로 확인함</li>
+</ul>
+<h2>통설대로라면</h2>
+<ul>
+<li>설이 여럿이어서 하나의 통설을 시험할 수 없다. 아래에서는 한반도설을 기준으로 기록을 나눈다. 문서 끝의 원문마다 붙은 "통설에: 맞음"과 "통설에: 맞지 않음"은 모두 <strong>한반도설에</strong> 맞는지를 말한다.</li>
+</ul>
+<h2>한반도설과 맞지 않는 기록</h2>
+<ul>
+<li>『설문해자』는 패수가 낙랑 누방에서 나와 동쪽으로 해(海)에 들어간다고 적는다. <a href="#w8-11">〔8-11〕</a></li>
+<li>『수경』은 누방현에서 나와 동남쪽으로 임패현을 지나 동쪽으로 해(海)에 들어간다고 적는다. <a href="#w8-12">〔8-12〕</a></li>
+<li>(뒤의 주) 응소는 요동군 험독현이 위만의 도읍이라고 하였다. <a href="#w8-16">〔8-16〕</a></li>
+<li>(뒤의 주) 『후한서』 군국지의 주는 요동속국의 험독에 "왕험은 위만이 도읍한 곳"이라고 적었다. <a href="#w8-24">〔8-24〕</a></li>
+<li>(뒤의 주) 『사기정의』는 섭하가 달려 들어간 요새를 평주의 유림관이라고 풀었다. <a href="#w8-15">〔8-15〕</a></li>
+</ul>
+<h2>한반도설과 맞는 기록</h2>
+<ul>
+<li>『한서』의 패수는 낙랑군에 있고 서쪽으로 해(海)에 들어간다. <a href="#w8-6">〔8-6〕</a></li>
+</ul>
+<p><strong>여러 설에 모두 맞을 수 있는 기록</strong></p>
+<ul>
+<li>첫머리의 "어느 강인지 가릴 수 없는 조건"에 적은 기록들.</li>
+<li>『한서』에 다른 이름으로 나오는 강을 빼면 압록강(마자수) <a href="#w8-8">〔8-8〕</a>, 요하와 혼하(대요수, 요수) <a href="#w8-7">〔8-7〕</a>, 대릉하와 난하(투수, 유수) <a href="#w8-10">〔8-10〕</a>가 모두 빠진다. 청천강은 이름을 찾지 못해 남는다. 옛 이름을 지금의 강에 놓은 것이 이어 읽은 것이어서, 세 기록 모두 "맞음"으로 세지 않았다. 마자수가 압록수라는 말은 801년의 『통전』에 있다.</li>
+<li>연나라가 조선의 서쪽 땅 2천여 리를 빼앗아 만번한까지를 경계로 하였다. <a href="#w8-17">〔8-17〕</a> 연나라가 동호를 쫓아 땅 천 리를 넓히고 요동을 건너 조선을 쳤다. <a href="#w8-21">〔8-21〕</a></li>
+<li>(뒤의 주) 찬(臣瓚)은 왕험성이 낙랑군 패수의 동쪽이라고 하였고, 안사고가 옳다고 하였다. <a href="#w8-22">〔8-22〕</a></li>
+<li>(뒤의 주) 『사기정의』는 패수가 요동의 요새 밖에서 나와 낙랑현의 서쪽에서 해(海)에 들어간다고 적는다. <a href="#w8-14">〔8-14〕</a></li>
+<li>(뒤의 책) 역도원은 패수가 동쪽으로 흐르면 위만이 건널 수 없다고 하여 『수경』이 틀렸다고 하였다. <a href="#w8-13">〔8-13〕</a> 같은 책에 옮겨진 『십삼주지』는 패수현이 낙랑의 동북쪽, 누방현이 군의 동쪽이라고 한다. <a href="#w8-25">〔8-25〕</a></li>
+</ul>
+<p><strong>견줄 수 없는 기록</strong></p>
+<ul>
+<li>(뒤의 주) 서광은 창려에 험독현이 있다고 하였다. 패수의 자리는 말하지 않는다. <a href="#w8-23">〔8-23〕</a></li>
+<li>(뒤의 책) 『삼국사기』는 고구려의 평양 곁을 흐르는 강을 말한다. <a href="#w8-18">〔8-18〕</a></li>
+<li>(뒤의 새긴 글) 주몽이 패수에 다다라 도읍을 열었다. 어디인지는 이 글에 없다. <a href="#w8-19">〔8-19〕</a></li>
+</ul>
+<h2>같은 조건을 대륙의 자리에 대면</h2>
+<ul>
+<li>첫머리의 표에 함께 댔다.</li>
+<li>『한서』와 『설문해자』의 패수는 모두 낙랑의 강이다. 낙랑의 자리는 9번에서 따로 보았다.</li>
+</ul>
+<h2>거꾸로 반박해 보면</h2>
+<ul>
+<li><strong>두 때의 패수가 다른 강이라면</strong> : 첫머리의 표는 세 설 모두에 쓸 수 없다.</li>
+<li><strong>방향을 재는 길이를 바꾸면</strong> : 20km나 60km로 재도 압록강, 요하, 대릉하, 난하의 ○와 ×는 바뀌지 않는다.</li>
+<li><strong>난하</strong> : 동쪽으로 든다는 말에는 맞는다. 그러나 두 책은 패수가 낙랑 누방에서 나온다고도 적는다. 낙랑이 난하 쪽에 있었다는 그때의 기록은 찾지 못했다(9번).</li>
+<li><strong>1리의 길이</strong> : 요새에서 패수까지의 거리를 적은 기록이 없어 쓰지 않았다.</li>
+</ul>
+<h2>확인되지 않은 전제</h2>
+<ul>
+<li>강의 어귀와 물길은 지금의 것이다(Natural Earth의 공개 지도 자료. 청천강은 이 자료에 없어 안주에서 어귀까지를 대략의 경위도로 쟀다). 옛 어귀는 달랐을 수 있다.</li>
+<li>번한현의 沛水가 지금의 어느 강인지.</li>
+<li>왕험성과 험독의 자리.</li>
+<li>한나라 초에 고친 요동의 요새가 어디까지였는지.</li>
+<li>마자수, 대요수, 요수, 유수, 투수를 압록강, 요하, 혼하, 난하, 대릉하 쪽으로 놓은 것. 『한서』에는 지금의 이름이 없다.</li>
+<li>『위략』은 경계의 강을 溴水라고도 적었다. 浿水와 같은 글자인지.</li>
+</ul>
+<p><strong>찾아본 곳</strong> : 『염철론』은 일본국회도서관의 『증정한위총서』 화상에서 읽었다. 『전한기』는 같은 도서관의 본문 검색(遼水爲塞, 朝鮮本秦時屬遼東)에서 나오지 않았다.</p>
+<h2>원문</h2>
+<p>본문의 〔번호〕를 누르면 여기로 온다. "통설에"는 그 구절이 통설과 맞는지를 이 문서가 나눈 것이다.</p>
+<p><a id="w8-1"></a></p>
+<p><strong>8-1</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>漢興, 爲其遠難守, 復修遼東故塞, 至浿水爲界</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 기원전 202년 뒤</li>
+<li><strong>해석</strong> : 한나라가 일어나자 그곳이 멀어 지키기 어려우므로, 요동의 옛 요새를 다시 고치고 패수까지를 경계로 삼았다.</li>
+<li><strong>출처</strong> : 『사기(史記)』 권115 조선열전 <a href="https://contents.nahf.or.kr/item/level.do?levelId=jd.d_0001_0115_0010" target="_blank" rel="noopener">원문</a></li>
+</ul>
+<p><a id="w8-2"></a></p>
+<p><strong>8-2</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>聚黨千餘人, 魋結蠻夷服而東走出塞. 渡 … 浿水 , 居秦故空地 上下鄣</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 기원전 2세기 초</li>
+<li><strong>해석</strong> : (위만은) 무리 천여 명을 모아 상투를 틀고 만이의 옷을 입고 동쪽으로 달아나 요새를 나갔다. 패수를 건너 진나라의 옛 빈 땅인 상하장에 살았다.</li>
+<li><strong>출처</strong> : 『사기(史記)』 권115 조선열전 <a href="https://contents.nahf.or.kr/item/level.do?levelId=jd.d_0001_0115_0010" target="_blank" rel="noopener">원문</a></li>
+</ul>
+<p><a id="w8-3"></a></p>
+<p><strong>8-3</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>何去至界上 … 臨 浿水 , 使御 … 刺殺送何者 … 朝鮮禆 … 王長 … 卽渡 … 馳入塞</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 기원전 109년</li>
+<li><strong>해석</strong> : 섭하가 떠나 경계에 이르러 패수에 다다랐다. 마부를 시켜 섭하를 배웅하던 조선의 비왕 장을 찔러 죽이고, 곧 (패수를) 건너 달려서 요새로 들어갔다.</li>
+<li><strong>출처</strong> : 『사기(史記)』 권115 조선열전 <a href="https://contents.nahf.or.kr/item/level.do?levelId=jd.d_0001_0115_0010" target="_blank" rel="noopener">원문</a></li>
+</ul>
+<p><a id="w8-4"></a></p>
+<p><strong>8-4</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>左將軍擊 朝鮮 浿水 西軍 … 左將軍破 浿水 上軍, 乃前, 至城下, 圍其西北. 樓船亦往 … 會, 居城南</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 기원전 109~108년</li>
+<li><strong>해석</strong> : 좌장군이 조선의 패수 서쪽 군사를 쳤다. … 좌장군이 패수 가의 군사를 깨뜨리고 나아가 (왕험)성 아래에 이르러 그 서북쪽을 에워쌌다. 누선장군도 가서 만나 성의 남쪽에 머물렀다.</li>
+<li><strong>출처</strong> : 『사기(史記)』 권115 조선열전 <a href="https://contents.nahf.or.kr/item/level.do?levelId=jd.d_0001_0115_0010" target="_blank" rel="noopener">원문</a></li>
+</ul>
+<p><a id="w8-5"></a></p>
+<p><strong>8-5</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>及綰反, 入匈奴, 燕人衛滿亡命, 爲胡服, 東度浿水, 詣準降, 說準求居西界</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 기원전 2세기 초</li>
+<li><strong>해석</strong> : 노관이 배반하여 흉노로 들어가자 연나라 사람 위만이 망명하였다. 호의 옷을 입고 동쪽으로 패수를 건너 준왕에게 가서 항복하고, 서쪽 경계에 살게 해 달라고 하였다.</li>
+<li><strong>출처</strong> : 『삼국지(三國志)』 권30 위서 동이전 한에 옮겨진 『위략』. 옛 주(배송지, 유송) <a href="https://contents.nahf.or.kr/item/level.do?levelId=jd.d_0004_0030_0070_0010" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 바로 앞에서는 경계의 강을 溴水라고 적었다.</li>
+</ul>
+<p><a id="w8-6"></a></p>
+<p><strong>8-6</strong> (통설에: 맞음)</p>
+<blockquote>
+<p>浿水, 水西至增地入海.</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 1세기</li>
+<li><strong>해석</strong> : 패수(현), 물이 서쪽으로 증지에 이르러 해(海)로 들어간다.</li>
+<li><strong>출처</strong> : 『한서(漢書)』 권28하 지리지 낙랑군 <a href="https://db.history.go.kr/ancient/level.do?levelId=ko_020_0220_0010" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 기원전 2세기의 패수와 이 책의 패수가 같은 강인지는 적혀 있지 않다.</li>
+</ul>
+<p><a id="w8-7"></a></p>
+<p><strong>8-7</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>大遼水出塞外, 南至安市入海, 行千二百五十里. … 遼陽, 大梁水西南至遼陽入遼. … 高句驪, 遼山, 遼水所出, 西南至遼隊入大遼水.</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 1세기</li>
+<li><strong>해석</strong> : 대요수는 요새 밖에서 나와 남쪽으로 안시에 이르러 해(海)로 들어가며 1,250리를 흐른다. … 요양, 대양수가 서남쪽으로 요양에 이르러 요수로 들어간다. … 고구려(현), 요산은 요수가 나오는 곳이다. 서남쪽으로 요대에 이르러 대요수로 들어간다.</li>
+<li><strong>출처</strong> : 『한서(漢書)』 권28하 지리지 요동군, 현도군 <a href="https://db.history.go.kr/ancient/level.do?levelId=ko_020_0220_0010" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 요수와 대양수를 지금의 혼하와 태자하로 본 것은 물길의 모양에서 읽은 것이다.</li>
+</ul>
+<p><a id="w8-10"></a></p>
+<p><strong>8-10</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>肥如, 玄水東入濡水. 濡水南入海陽. … 渝水首受塞外, 南入海.</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 1세기</li>
+<li><strong>해석</strong> : 비여(현), 현수가 동쪽으로 유수에 들어간다. 유수는 남쪽으로 해양에 들어간다. … 투수는 요새 밖에서 물을 받아 남쪽으로 해(海)에 들어간다.</li>
+<li><strong>출처</strong> : 『한서(漢書)』 권28하 지리지 요서군 <a href="https://db.history.go.kr/ancient/level.do?levelId=ko_020_0220_0010" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 유수를 난하 쪽, 투수를 대릉하 쪽으로 본 것은 고을의 자리에서 읽은 것이다.</li>
+</ul>
+<p><a id="w8-11"></a></p>
+<p><strong>8-11</strong> (통설에: 맞지 않음)</p>
+<blockquote>
+<p>浿：水。出樂浪鏤方，東入海。从水貝聲。一曰出浿水縣。</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 2세기 초</li>
+<li><strong>해석</strong> : 패는 물 이름이다. 낙랑 누방에서 나와 동쪽으로 해(海)에 들어간다. (글자는) 물 수를 따르고 패가 소리다. 패수현에서 나온다고도 한다.</li>
+<li><strong>출처</strong> : 『설문해자(說文解字)』 권11 수부. 본문(후한 허신) <a href="https://ctext.org/shuo-wen-jie-zi/shui-bu/zh" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 같은 때의 『한서』와 방향이 반대다.</li>
+</ul>
+<p><a id="w8-12"></a></p>
+<p><strong>8-12</strong> (통설에: 맞지 않음)</p>
+<blockquote>
+<p>浿水出樂浪鏤方縣東南過臨浿縣東入于海</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 3세기 무렵(책의 때는 정해지지 않음)</li>
+<li><strong>해석</strong> : 패수는 낙랑 누방현에서 나와 동남쪽으로 임패현을 지나 동쪽으로 해(海)에 들어간다.</li>
+<li><strong>출처</strong> : 『수경(水經)』(『수경주(水經注)』 권14에 실린 경문) <a href="https://dl.ndl.go.jp/pid/2573613/1/96" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 『설문해자』의 말을 이어받은 것인지는 적혀 있지 않다. 역도원은 이 경문을 틀렸다고 하였다(8-13).</li>
+</ul>
+<p><a id="w8-14"></a></p>
+<p><strong>8-14</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>地理志云浿水出遼東塞外, 西南至樂浪縣西入海.</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 연나라가 진번과 조선을 쳤다는 대목에 붙인 주(8세기)</li>
+<li><strong>해석</strong> : 「지리지」에 패수는 요동의 요새 밖에서 나와 서남쪽으로 낙랑현의 서쪽에 이르러 해(海)로 들어간다고 하였다.</li>
+<li><strong>출처</strong> : 『사기(史記)』 권115 조선열전. 옛 주(장수절의 『사기정의』, 당) <a href="https://contents.nahf.or.kr/item/level.do?levelId=jd.d_0001_0115_0010" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 지금 전하는 『한서』 지리지에는 이 문장이 그대로 있지 않다.</li>
+<li><strong>뒤의 책</strong> : 그 일보다 한참 뒤에 나온 글이어서 결과를 정하는 받침으로 쓰지 않았다</li>
+</ul>
+<p><a id="w8-15"></a></p>
+<p><strong>8-15</strong> (통설에: 맞지 않음)</p>
+<blockquote>
+<p>入平州楡林關也.</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 기원전 109년의 일에 붙인 주(7세기 전후)</li>
+<li><strong>해석</strong> : (섭하가 달려 들어간 요새는) 평주의 유림관으로 들어간 것이다.</li>
+<li><strong>출처</strong> : 『사기(史記)』 권115 조선열전. 옛 주(장수절의 『사기정의』, 당) <a href="https://contents.nahf.or.kr/item/level.do?levelId=jd.d_0001_0115_0010" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 같은 사람이 8-14에서는 패수가 요동의 요새 밖에서 나온다고 적었다.</li>
+<li><strong>뒤의 책</strong> : 그 일보다 한참 뒤에 나온 글이어서 결과를 정하는 받침으로 쓰지 않았다</li>
+</ul>
+<p><a id="w8-17"></a></p>
+<p><strong>8-17</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>燕乃遣將秦開 攻其西方, 取地二千餘里, 至滿番汗爲界 朝鮮遂弱.</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 연나라 때(책은 3세기)</li>
+<li><strong>해석</strong> : 연나라가 장수 진개를 보내 그 서쪽을 쳐서 땅 2천여 리를 빼앗고 만번한까지를 경계로 삼으니 조선이 드디어 약해졌다.</li>
+<li><strong>출처</strong> : 『삼국지(三國志)』 권30 위서 동이전 한에 옮겨진 『위략』. 옛 주(배송지, 유송) <a href="https://contents.nahf.or.kr/item/level.do?levelId=jd.d_0004_0030_0070_0010" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 만번한을 문현과 번한현으로 읽는 풀이는 원문에 없다.</li>
+</ul>
+<p><a id="w8-18"></a></p>
+<p><strong>8-18</strong> (통설에: 견줄 수 없음)</p>
+<blockquote>
+<p>平壤城似今西亰, 而浿水則大同江是也.</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 7세기 이후에 고구려의 평양을 적은 글(책은 1145년)</li>
+<li><strong>해석</strong> : 평양성은 지금의 서경인 듯하고, 패수는 곧 대동강이다.</li>
+<li><strong>출처</strong> : 『삼국사기(三國史記)』 권37 지리4 고구려 <a href="https://db.history.go.kr/ancient/level.do?levelId=sg_037_0020_0030" target="_blank" rel="noopener">원문</a></li>
+<li><strong>뒤의 책</strong> : 그 일보다 한참 뒤에 나온 글이어서 결과를 정하는 받침으로 쓰지 않았다</li>
+</ul>
+<p><a id="w8-8"></a></p>
+<p><strong>8-8</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>西蓋馬. 馬訾水西北入鹽難水, 西南至西安平入海, 過郡二, 行二千一百里.</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 1세기</li>
+<li><strong>해석</strong> : 서개마(현), 마자수가 서북쪽으로 염난수에 들어가고 서남쪽으로 서안평에 이르러 해(海)로 들어간다. 두 군을 지나며 2,100리를 흐른다.</li>
+<li><strong>출처</strong> : 『한서(漢書)』 권28하 지리지 현도군 <a href="https://db.history.go.kr/ancient/level.do?levelId=ko_020_0220_0010" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 마자수가 압록수라는 말은 801년의 『통전』에 있다. 『한서』만으로는 가르지 못한다.</li>
+</ul>
+<p><a id="w8-9"></a></p>
+<p><strong>8-9</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>番汗, 沛水出塞外, 西南入海.</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 1세기</li>
+<li><strong>해석</strong> : 번한(현), 패수(沛水)가 요새 밖에서 나와 서남쪽으로 해(海)에 들어간다.</li>
+<li><strong>출처</strong> : 『한서(漢書)』 권28하 지리지 요동군 <a href="https://db.history.go.kr/ancient/level.do?levelId=ko_020_0220_0010" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 『염철론』은 조선 쪽의 강을 沛水라고 적는다(8-20).</li>
+</ul>
+<p><a id="w8-13"></a></p>
+<p><strong>8-13</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>昔燕人衞滿自浿水西至朝鮮 … 若浿水東流無渡浿之理 … 蓋經誤證也</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 기원전 2세기의 일과 6세기의 강을 함께 적은 글(6세기)</li>
+<li><strong>해석</strong> : 옛날 연나라 사람 위만은 패수의 서쪽에서 조선에 이르렀다. … 만약 패수가 동쪽으로 흐른다면 패수를 건널 이치가 없다. … 아마 경문이 틀리게 증명한 것이다.</li>
+<li><strong>출처</strong> : 『수경주(水經注)』 권14 패수. 본문(북위 역도원) <a href="https://dl.ndl.go.jp/pid/2573613/1/97" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 西는 이 판이 고친 글자다. 다른 판에는 而로 되어 있었다고 작은 글자로 적었다.</li>
+<li><strong>뒤의 책</strong> : 그 일보다 한참 뒤에 나온 글이어서 결과를 정하는 받침으로 쓰지 않았다</li>
+</ul>
+<p><a id="w8-16"></a></p>
+<p><strong>8-16</strong> (통설에: 맞지 않음)</p>
+<blockquote>
+<p>險瀆, 應劭曰 :「朝鮮王滿都也. 依水險, 故曰險瀆.」</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 1세기의 책에 붙인 주(2세기)</li>
+<li><strong>해석</strong> : 험독(현). 응소는 "조선 왕 위만의 도읍이다. 물이 험한 데 기대어 험독이라고 하였다"고 하였다.</li>
+<li><strong>출처</strong> : 『한서(漢書)』 권28하 지리지 요동군 험독현. 옛 주(응소, 후한) <a href="https://db.history.go.kr/ancient/level.do?levelId=ko_020_0220_0010" target="_blank" rel="noopener">원문</a></li>
+<li><strong>뒤의 책</strong> : 그 일보다 한참 뒤에 나온 글이어서 결과를 정하는 받침으로 쓰지 않았다</li>
+</ul>
+<p><a id="w8-19"></a></p>
+<p><strong>8-19</strong> (통설에: 견줄 수 없음)</p>
+<blockquote>
+<p>朱蒙孕日臨浿水而開都</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 고구려가 처음 생긴 때를 적은 글(702년에 새김)</li>
+<li><strong>해석</strong> : 주몽은 해를 품고 (태어나) 패수에 다다라 도읍을 열었다.</li>
+<li><strong>출처</strong> : 「천남산묘지명(泉男産墓誌銘)」. 새긴 글 <a href="https://db.history.go.kr/ancient/level.do?levelId=gskh_001_0030_0200_0020" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 고조선 때의 패수와 같은 강인지도 적혀 있지 않다.</li>
+<li><strong>뒤의 책</strong> : 그 일보다 한참 뒤에 나온 글이어서 결과를 정하는 받침으로 쓰지 않았다</li>
+</ul>
+<p><a id="w8-20"></a></p>
+<p><strong>8-20</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>秦旣幷天下東絕沛水幷滅朝鮮南取陸梁北却胡狄</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 진나라 때의 일을 기원전 81년의 논의에서 말함</li>
+<li><strong>해석</strong> : 진나라가 천하를 아우르고 나서 동쪽으로 패수(沛水)를 건너 조선을 아울러 멸하고, 남쪽으로 육량을 차지하고 북쪽으로 호와 적을 물리쳤다.</li>
+<li><strong>출처</strong> : 『염철론(鹽鐵論)』 권9 주진 제44. 본문(대부의 말) <a href="https://dl.ndl.go.jp/pid/2597297/1/47" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 두 책의 沛水가 같은 강이라는 말은 없다. 진나라가 조선을 멸하였다는 말은 『사기』에 없다.</li>
+</ul>
+<p><a id="w8-21"></a></p>
+<p><strong>8-21</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>燕襲走東胡辟地千里度遼東而攻朝鮮</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 연나라 때의 일을 기원전 81년의 논의에서 말함</li>
+<li><strong>해석</strong> : 연나라가 동호를 쳐서 쫓아 땅 천 리를 넓히고, 요동을 건너 조선을 쳤다.</li>
+<li><strong>출처</strong> : 『염철론(鹽鐵論)』 권9 벌공 제45. 본문(대부의 말) <a href="https://dl.ndl.go.jp/pid/2597297/1/49" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 강 이름은 나오지 않는다.</li>
+</ul>
+<p><a id="w8-22"></a></p>
+<p><strong>8-22</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>臣瓚曰 :「王險城在樂浪郡浿水之東, 此自是險瀆也.」 師古曰 :「瓚說是也.</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 1세기의 책에 붙인 주(3~7세기)</li>
+<li><strong>해석</strong> : 찬(瓚)은 "왕험성은 낙랑군 패수의 동쪽에 있다. 여기는 따로 험독이다"라고 하였다. 안사고는 "찬의 말이 옳다"고 하였다.</li>
+<li><strong>출처</strong> : 『한서(漢書)』 권28하 지리지 요동군 험독현. 옛 주(臣瓚은 서진, 안사고는 당) <a href="https://db.history.go.kr/ancient/level.do?levelId=ko_020_0220_0010" target="_blank" rel="noopener">원문</a></li>
+<li><strong>뒤의 책</strong> : 그 일보다 한참 뒤에 나온 글이어서 결과를 정하는 받침으로 쓰지 않았다</li>
+</ul>
+<p><a id="w8-23"></a></p>
+<p><strong>8-23</strong> (통설에: 견줄 수 없음)</p>
+<blockquote>
+<p>徐廣曰, 昌黎有險瀆縣也.</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 기원전 2세기의 도읍에 붙인 주(5세기 초)</li>
+<li><strong>해석</strong> : 서광은 "창려에 험독현이 있다"고 하였다.</li>
+<li><strong>출처</strong> : 『사기(史記)』 권115 조선열전 왕험. 옛 주(서광, 동진) <a href="https://contents.nahf.or.kr/item/level.do?levelId=jd.d_0001_0115_0010" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 서광이 왕험성이 거기라고 바로 말한 것은 아니다.</li>
+<li><strong>뒤의 책</strong> : 그 일보다 한참 뒤에 나온 글이어서 결과를 정하는 받침으로 쓰지 않았다</li>
+</ul>
+<p><a id="w8-24"></a></p>
+<p><strong>8-24</strong> (통설에: 맞지 않음)</p>
+<blockquote>
+<p>險瀆史記曰王險衛滿所都</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 후한 때의 고을에 붙인 주(단 때는 가려지지 않는다)</li>
+<li><strong>해석</strong> : 험독(현). 『사기』에 "왕험은 위만이 도읍한 곳이다"라고 하였다.</li>
+<li><strong>출처</strong> : 『후한서(後漢書)』 지23 군국5 요동속국. 옛 주(단 사람은 이 화상에서 가려지지 않는다) <a href="https://dl.ndl.go.jp/pid/774943/1/46" target="_blank" rel="noopener">원문</a></li>
+<li><strong>뒤의 책</strong> : 그 일보다 한참 뒤에 나온 글이어서 결과를 정하는 받침으로 쓰지 않았다</li>
+</ul>
+<p><a id="w8-25"></a></p>
+<p><strong>8-25</strong> (통설에: 둘 다 될 수 있음)</p>
+<blockquote>
+<p>十三州志曰浿水縣在樂浪東北鏤方縣在郡東</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 낙랑의 고을을 적은 글(6세기의 책에 옮겨짐)</li>
+<li><strong>해석</strong> : 『십삼주지』에 패수현은 낙랑의 동북쪽에 있고 누방현은 군의 동쪽에 있다고 하였다.</li>
+<li><strong>출처</strong> : 『수경주(水經注)』 권14 패수. 본문이 옮긴 『십삼주지』 <a href="https://dl.ndl.go.jp/pid/2573613/1/97" target="_blank" rel="noopener">원문</a></li>
+<li><strong>이어 읽은 것</strong> : 1세기 낙랑군의 패수를 말한다. 기원전 2세기의 패수와 같은 강인지는 적혀 있지 않다.</li>
+<li><strong>뒤의 책</strong> : 그 일보다 한참 뒤에 나온 글이어서 결과를 정하는 받침으로 쓰지 않았다</li>
+</ul>
+<p><a id="w8-26"></a></p>
+<p><strong>8-26</strong> (통설에: 견줄 수 없음)</p>
+<blockquote>
+<p>以故滿得兵威財物, 侵降其旁小邑, 眞番 · 臨屯 … 皆來服屬. 方數千里</p>
+</blockquote>
+<ul>
+<li><strong>때</strong> : 위만 때(기원전 2세기 초)</li>
+<li><strong>해석</strong> : 이 때문에 위만은 군사의 위세와 재물을 얻어 그 곁의 작은 고을을 쳐서 항복시켰다. 진번과 임둔이 모두 와서 딸렸다. 사방 수천 리였다.</li>
+<li><strong>출처</strong> : 『사기(史記)』 권115 조선열전 <a href="https://contents.nahf.or.kr/item/level.do?levelId=jd.d_0001_0115_0010" target="_blank" rel="noopener">원문</a></li>
+</ul>
+</main>
+</body>
+</html>
