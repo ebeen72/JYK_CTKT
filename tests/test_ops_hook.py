@@ -25,7 +25,7 @@ class OpsHook(unittest.TestCase):
         time.sleep(0.02); (self.dir / "check_abcd1234.md").write_text(body, encoding="utf-8")
 
     def test_prompt_is_logged_and_rules_shown(self):
-        out = self.say("계획서 고쳐줘"); self.assertIn("보리스 체르니", out); self.assertIn("1번", out)
+        out = self.say("계획서 고쳐줘"); self.assertIn("보리스 체르니", out); self.assertIn("advisor의 검토를 받은 뒤", out); self.assertIn("1번", out)
         self.assertIn("2번", self.say("둘째 말")); self.say("<task-notification>끝</task-notification>"); self.say("Another Claude session sent a message:\n<agent-message>보고</agent-message>")
         self.assertEqual(len((self.dir / "prompts_abcd1234.jsonl").read_text(encoding="utf-8").splitlines()), 2)
 
