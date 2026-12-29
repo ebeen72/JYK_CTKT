@@ -128,6 +128,11 @@ class ClaimPageTests(unittest.TestCase):
         self.assertIn('<td>1</td>\n<td><a href="#claim-1">1</a></td>', self.page)
         self.assertIn('<td><a href="#claim-2">2</a></td>', self.page)
 
+    def test_topic_links_point_to_html(self) -> None:
+        page, _ = render_page("# 표본\n\n[발해](../../topics/발해는_어디.md#가-1)와 [원문](https://example.org/a.md)", "표본")
+        self.assertIn('href="../../topics/발해는_어디.html#가-1"', page)
+        self.assertIn('href="https://example.org/a.md"', page)
+
     def test_two_space_sublist_is_nested(self) -> None:
         self.assertRegex(self.page, r"<li>한국사데이터베이스\s*<ul>\s*<li>『표본』 조목 1개</li>")
 

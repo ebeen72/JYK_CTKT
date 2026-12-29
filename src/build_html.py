@@ -176,6 +176,8 @@ def render_page(md_text: str, fallback_title: str) -> tuple[str, dict[str, str]]
     body = markdown.markdown(body_md, extensions=["tables", "sane_lists"], output_format="html")
     body = mark_results(body)
     body = link_claims(body)
+    # 쟁점 문서(topics)로 가는 링크는 Markdown이 아니라 만들어 둔 HTML로 잇는다.
+    body = re.sub(r'<a href="(\.\./\.\./topics/[^"#]+)\.md((?:#[^"]*)?)"', r'<a href="\1.html\2" target="_blank" rel="noopener"', body)
     # 원문 링크는 새 탭에서 열리게 한다.
     body = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', body)
 
