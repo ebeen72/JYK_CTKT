@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -X utf8 \"$CLAUDE_PROJECT_DIR/.claude/hooks/ops.py\" prompt",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|advisor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -X utf8 \"$CLAUDE_PROJECT_DIR/.claude/hooks/ops.py\" gate",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
