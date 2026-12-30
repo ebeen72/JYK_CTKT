@@ -29,6 +29,7 @@ python src/fetch_subtitles.py --force
 - `summaries/` : 자막에서 역사 내용만 정리한 영상별 Markdown (자막 파일과 같은 이름, 영상의 주장을 옮긴 것으로 미검증)
 - `verified/md/` : 자막의 주장을 역사서 원문과 대조한 영상별 검증 결과 (원본). 작성 규칙은 `AGENTS.md` 참조
 - `verified/html/` : 위 Markdown을 `python src/build_html.py`로 변환한 읽기용 HTML과 목록 페이지 `index.html`
+- `topics/나라와_때로_찾는_원문.md` : 나라와 때를 골라 그때의 크기, 경계, 거리, 이웃을 적은 원문을 찾는 문서. 원문은 `data/passages.jsonl` 한 곳에 있다. `python src/sources.py find --nation 신라 --when 7세기 --kind 크기`처럼 찾고, 원문을 고치면 `python src/sources.py build`와 `python src/build_html.py`를 실행한다
 - `topics/` : 여러 영상에 걸친 쟁점을 원문으로 견준 쟁점 문서와 지도. 먼저 읽을 것은 `통설을_원문에_대어_보면.md`. HTML은 `python src/build_html.py`가 함께 만든다
 - `checks/` : 영상별 점검 파일. 주장마다 점검을 받았는지와 결과. 만드는 절차는 `WORKFLOW.md` 참조
 - `review/` : 통과하지 못한 주장, 통과한 뒤에 고쳐 다시 점검받지 않은 주장 등의 목록

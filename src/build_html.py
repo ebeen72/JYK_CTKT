@@ -223,7 +223,7 @@ def build_topics(topics_dir: Path) -> list[tuple[str, str]]:
         page, meta = render_page(md_path.read_text(encoding="utf-8"), md_path.stem)
         page = page.replace('<nav class="top"><a href="index.html">← 목록</a></nav>',
                             '<nav class="top"><a href="../verified/html/index.html">← 목록</a></nav>')
-        page = re.sub(r'(href="[^":/]+)\.md"', r'\1.html"', page)
+        page = re.sub(r'(href="[^":/#]+)\.md((?:#[^"]*)?)"', r'\1.html\2"', page)
         page = page.replace("<img ", '<img style="max-width:100%;height:auto;border-radius:8px" ')
         md_path.with_suffix(".html").write_text(page, encoding="utf-8", newline="\n")
         made.append((md_path.with_suffix(".html").name, meta.get("title") or md_path.stem))
