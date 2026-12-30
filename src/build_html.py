@@ -19,6 +19,7 @@ import markdown
 ROOT_DIR = Path(__file__).resolve().parent.parent
 VERIFIED_MD_DIR = ROOT_DIR / "verified" / "md"
 VERIFIED_HTML_DIR = ROOT_DIR / "verified" / "html"
+TOPICS_DIR = VERIFIED_MD_DIR.parent.parent / "topics"
 
 # 대조 결과 여섯 가지(AGENTS.md 8절)와 표시용 클래스
 RESULT_LABELS = {
@@ -201,7 +202,7 @@ def render_page(md_text: str, fallback_title: str) -> tuple[str, dict[str, str]]
     return page, meta
 
 
-def render_index(entries: list[tuple[str, dict[str, str]]]) -> str:
+def render_index(entries: list[tuple[str, dict[str, str]]], topics: list[tuple[str, str]] = ()) -> str:
     rows = []
     for filename, meta in sorted(entries, key=lambda e: (e[1].get("upload_date", ""), e[0])):
         title = html.escape(meta.get("title") or Path(filename).stem)
@@ -209,12 +210,37 @@ def render_index(entries: list[tuple[str, dict[str, str]]]) -> str:
         href = html.escape(filename, quote=True)
         badge = status_badge(meta)
         rows.append(f'<li><span class="date">{date}</span><a href="{href}">{title}</a>{" " + badge if badge else ""}</li>')
-    body = "<h1>검증 결과 목록</h1>\n<p>영상 게시일 순이다. 모두 " + str(len(rows)) + "편.</p>\n"
+    body = "<h1>검증 결과 목록</h1>\n" + topic_links(list(topics))
+    body += "<h2>영상별 검증 결과</h2>\n<p>영상 게시일 순이다. 모두 " + str(len(rows)) + "편.</p>\n"
     body += '<ul class="index">\n' + "\n".join(rows) + "\n</ul>"
     return PAGE.format(title="검증 결과 목록", css=CSS, body=body)
 
 
-def build(md_dir: Path, html_dir: Path) -> list[Path]:
+def build_topics(topics_dir: Path) -> list[tuple[str, str]]:
+    """쟁점 문서(topics/*.md)를 같은 폴더의 HTML로 만들고 (파일 이름, 제목)을 돌려준다."""
+    made = []
+    for md_path in sorted(topics_dir.glob("*.md")):
+        page, meta = render_page(md_path.read_text(encoding="utf-8"), md_path.stem)
+        page = page.replace('<nav class="top"><a href="index.html">← 목록</a></nav>',
+                            '<nav class="top"><a href="../verified/html/index.html">← 목록</a></nav>')
+        page = re.sub(r'(href="[^":/]+)\.md"', r'\1.html"', page)
+        page = page.replace("<img ", '<img style="max-width:100%;height:auto;border-radius:8px" ')
+        md_path.with_suffix(".html").write_text(page, encoding="utf-8", newline="\n")
+        made.append((md_path.with_suffix(".html").name, meta.get("title") or md_path.stem))
+    return made
+
+
+def topic_links(topics: list[tuple[str, str]]) -> str:
+    if not topics:
+        return ""
+    first = "통설을_원문에_대어_보면.html"
+    rows = "\n".join(f'<li><a href="../../topics/{html.escape(n, quote=True)}">{html.escape(t)}</a></li>'
+                     for n, t in sorted(topics, key=lambda x: (x[0] != first, x[0])))
+    return ('<h2>쟁점 문서</h2>\n<p>여러 영상에 걸친 쟁점을 원문으로 견준 문서다. 처음 읽는다면 맨 위의 것부터 본다.</p>\n'
+            f'<ul class="index">\n{rows}\n</ul>\n')
+
+
+def build(md_dir: Path, html_dir: Path, topics: list[tuple[str, str]] = ()) -> list[Path]:
     html_dir.mkdir(parents=True, exist_ok=True)
     entries: list[tuple[str, dict[str, str]]] = []
     written: list[Path] = []
@@ -231,7 +257,7 @@ def build(md_dir: Path, html_dir: Path) -> list[Path]:
         if stale.name not in keep:
             stale.unlink()
     index_path = html_dir / "index.html"
-    index_path.write_text(render_index(entries), encoding="utf-8", newline="\n")
+    index_path.write_text(render_index(entries, topics), encoding="utf-8", newline="\n")
     written.append(index_path)
     return written
 
@@ -244,7 +270,10 @@ def main(argv: list[str] | None = None) -> int:
     if not args.md_dir.is_dir():
         print(f"Markdown 폴더가 없습니다: {args.md_dir}", file=sys.stderr)
         return 1
-    written = build(args.md_dir, args.html_dir)
+    topics = build_topics(TOPICS_DIR) if args.md_dir == VERIFIED_MD_DIR and TOPICS_DIR.is_dir() else []
+    written = build(args.md_dir, args.html_dir, topics)
+    if topics:
+        print(f"쟁점 문서 HTML {len(topics)}편을 만들었습니다: {TOPICS_DIR}")
     print(f"HTML {len(written) - 1}편과 목록 페이지를 만들었습니다: {args.html_dir}")
     return 0
 

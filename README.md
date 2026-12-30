@@ -29,6 +29,10 @@ python src/fetch_subtitles.py --force
 - `summaries/` : 자막에서 역사 내용만 정리한 영상별 Markdown (자막 파일과 같은 이름, 영상의 주장을 옮긴 것으로 미검증)
 - `verified/md/` : 자막의 주장을 역사서 원문과 대조한 영상별 검증 결과 (원본). 작성 규칙은 `AGENTS.md` 참조
 - `verified/html/` : 위 Markdown을 `python src/build_html.py`로 변환한 읽기용 HTML과 목록 페이지 `index.html`
+- `topics/` : 여러 영상에 걸친 쟁점을 원문으로 견준 쟁점 문서와 지도. 먼저 읽을 것은 `통설을_원문에_대어_보면.md`. HTML은 `python src/build_html.py`가 함께 만든다
+- `checks/` : 영상별 점검 파일. 주장마다 점검을 받았는지와 결과. 만드는 절차는 `WORKFLOW.md` 참조
+- `review/` : 통과하지 못한 주장, 통과한 뒤에 고쳐 다시 점검받지 않은 주장 등의 목록
+- `src/verify_doc.py` : 검증 문서의 필수 칸, 시점, 링크, 인용문, 되풀이된 잘못의 꼴을 검사하는 프로그램
 - `data/manifest.json` : 수집 상태 캐시 (중단 후 재개 및 증분 실행용)
 - `data/index.csv` : 수집 대상(고대사) 영상 목록 및 수집 결과 인덱스
 - `data/excluded_report.csv` : 제외된 영상(고려사 단독·비역사) 목록 및 제외 사유. 금나라 2부작은 발해·신라 계승 논의라 예외로 포함

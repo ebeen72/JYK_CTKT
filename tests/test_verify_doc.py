@@ -50,6 +50,13 @@ class VerifyDocTests(unittest.TestCase):
         for text in ("원문 인용이 없다", "해석이 없다", "원문 링크가 없다"):
             self.assertIn(text, errors)
 
+    def test_character_filled_in_brackets(self):
+        # 원문 쪽에 그림으로 든 글자를 대괄호로 채워 적은 인용
+        claim = CLAIM.replace("王爲始祖…國號高句麗", "王爲[其]始祖…國號高句麗")
+        self.assertEqual(self.run_verify(claim)[0], "")
+        # 채운 글자를 빼도 맞지 않으면 그대로 오류다
+        self.assertIn("링크한 원문에 없는 인용", self.run_verify(claim, page="다른 글 王在位")[0])
+
     def test_quote_absent_from_linked_page(self):
         self.assertIn("링크한 원문에 없는 인용", self.run_verify(page="다른 글 王在位")[0])
 
@@ -94,6 +101,23 @@ class VerifyDocTests(unittest.TestCase):
         claim = CLAIM.replace("- **해석** : 왕이 시조가 되었다.\n", "").replace(
             "- **대조 결과**", f"- **예외** : {verify_doc.EXCEPTION}\n- **대조 결과**")
         self.assertEqual(self.run_verify(claim)[0], "")
+
+
+
+class RepeatedMistakesTest(unittest.TestCase):
+    def test_size_needs_time_or_book(self):
+        self.assertTrue(verify_doc.repeated_mistakes("신라는 동서 1,000리다. 넓다.", ""))
+        self.assertFalse(verify_doc.repeated_mistakes("7세기의 신라는 동서 1,000리다.", ""))
+
+    def test_book_must_be_in_sources(self):
+        src = "『구당서(舊唐書)』 권199상"
+        self.assertEqual(1, len(verify_doc.repeated_mistakes("『수서』는 다르게 적었다.", src)))
+        self.assertFalse(verify_doc.repeated_mistakes("『구당서』는 이렇게 적었다. 『수서』에서는 찾지 못했다.", src))
+
+    def test_pasted_verdict(self):
+        long = "같은 글" * 30
+        self.assertTrue(verify_doc.pasted([(1, long, "가"), (2, long, "나")]))
+        self.assertFalse(verify_doc.pasted([(1, long, "가"), (2, long, "가")]))
 
 
 if __name__ == "__main__":

@@ -27,6 +27,7 @@ NEEDS_QUOTE = {"원문과 일치", "일부 일치", "원문과 다름", "미확�
 EXCEPTION = "현대의 주장이어서 역사서 원전이 아닌 공공기관 자료로 확인함"
 WIKI = re.compile(r"(^|\.)(namu\.wiki|wikipedia\.org|wikisource\.org|wikimedia\.org)$")
 FIELD = re.compile(r"^- \*\*(.+?)\*\* :[ \t]*(.*?)(?=^- \*\*|\Z)", re.S | re.M)
+FILLER = re.compile(r"(?<=\s)(?:어|아|음)[,.]?(?=\s)")
 LINK = re.compile(r"\]\(<?(https?://[^\s)>]+)")
 TIME = re.compile(r"\[((?:\d+:)?\d{1,2}:\d{2})\]")
 POPUP = re.compile(r'<span class="fc1 popup-type1".*?</div></div></span>', re.S)
@@ -95,6 +96,9 @@ def check_claim(root: Path, body: str, transcript: str, times: set[str]):
     fields = {k: v.strip() for k, v in FIELD.findall(body)}
     exception = "예외" in fields
 
+    for link in re.findall(r"\]\((https?://[^)\n]*[ (가-힣][^)\n]*)", body):
+        if re.search(r"\s|저장본", link):
+            errors.append(f"주소 안에 다른 말이 있다 '{link[:50]}'")
     said = fields.get("영상의 주장", "")
     if not said:
         errors.append("'영상의 주장' 칸이 없다")
@@ -105,7 +109,10 @@ def check_claim(root: Path, body: str, transcript: str, times: set[str]):
         if times and stamp not in times:
             errors.append(f"자막에 없는 시점 [{stamp}]")
     for quote in re.findall(r'"([^"]+)"', said):
-        if transcript and any(compact(p) not in transcript for p in pieces(quote)):
+        # 인용 안의 괄호는 자막의 말을 바로잡아 적은 것이므로 빼고 견준다: 사만(삼한)
+        # 말을 고르는 소리(어, 아, 음)를 옮기지 않은 것은 다른 말로 보지 않는다
+        if transcript and any(compact(FILLER.sub(" ", f" {p} ")) not in transcript
+                              for p in pieces(re.sub(r"\([^)]*\)", "", quote))):
             notes.append(f"자막과 다른 인용 \"{quote[:30]}\"")
 
     m = re.match(r"\*\*(.+?)\*\*\s*(.*)", fields.get("대조 결과", ""), re.S)
@@ -141,6 +148,10 @@ def check_claim(root: Path, body: str, transcript: str, times: set[str]):
     have = [p for p in pages if p]
     for quote in quotes:
         parts = [han(p) for p in pieces(quote) if han(p)]
+        # 원문 쪽에 그림으로 든 글자는 [離]처럼 채워 적으므로, 그대로 맞지 않으면 빼고 맞춘다
+        plain = [han(p) for p in pieces(re.sub(r"\[[\u3400-\u9fff]\]", "", quote)) if han(p)]
+        if plain != parts and any(all(p in page for p in plain) for page in have):
+            continue
         if not parts or any(all(p in page for p in parts) for page in have):
             continue
         folded = [p.translate(VARIANTS) for p in parts]
@@ -190,7 +201,7 @@ def verify(path: Path, root: Path = ROOT):
     if not raw:
         errors.append(("문서", "같은 이름의 자막 파일이 없다"))
     times = set(re.findall(r"^\*\*\[([\d:]+)\]\*\*", raw, re.M))
-    transcript = compact(re.sub(r"^\*\*\[[\d:]+\]\*\*", "", raw, flags=re.M))
+    transcript = compact(FILLER.sub(" ", re.sub(r"^\*\*\[[\d:]+\]\*\*", " ", raw, flags=re.M)))
 
     vid = path.stem[-11:]
     check = root / "checks" / f"{path.name[:8]}_{vid}.md"
@@ -203,6 +214,7 @@ def verify(path: Path, root: Path = ROOT):
     opinion = {int(n) for r in items if r[5] == "의견" for n in re.findall(r"\d+", r[4])} - judged
 
     results: dict[int, str] = {}
+    texts: list[tuple[int, str, str]] = []
     found = claims(doc)
     if not found:
         errors.append(("문서", "'주장별 검증'에 주장이 없다"))
@@ -216,7 +228,12 @@ def verify(path: Path, root: Path = ROOT):
             errs = [e for e in errs if e not in NEEDS_FOR_DONE]
         errors += [(f"주장 {number}", e) for e in errs]
         notes += [(f"주장 {number}", w) for w in warns]
+        fields = {k: v.strip() for k, v in FIELD.findall(body)}
+        verdict = re.sub(r"^\*\*[^*]+\*\*\s*", "", fields.get("대조 결과", ""))
+        notes += [(f"주장 {number}", w) for w in repeated_mistakes(verdict, fields.get("출처", ""))]
+        texts.append((number, verdict, "\n".join(re.findall(r"^> (.+)$", body, re.M))))
     errors += [("검증 요약", e) for e in check_summary(doc, results)]
+    notes += pasted(texts)
 
     for row in items:
         if row[5] == "제외":
@@ -227,6 +244,36 @@ def verify(path: Path, root: Path = ROOT):
         elif missing := [n for n in linked if n not in results]:
             errors.append((f"항목 {row[0]}", f"검증 문서에 없는 주장 번호 {missing}"))
     return len(found), errors, notes
+
+
+SIZE = re.compile(r"(?:동서|남북|사방|가로|세로)[^.]{0,14}\d[\d,]*여? ?리")
+WHEN = re.compile(r"\d{2,4}년|세기|때|무렵|이전|당시|『")
+
+
+def repeated_mistakes(verdict: str, source: str) -> list[str]:
+    """되풀이된 잘못의 꼴. 확정할 수 없으므로 주의로만 알린다."""
+    found = []
+    for line in re.split(r"(?<=다)\. ", verdict):
+        if SIZE.search(line) and not WHEN.search(line):
+            found.append(f"크기를 말하면서 때나 책이 없다 '{SIZE.search(line)[0]}'")
+    named = {re.sub(r"\(.*", "", b) for b in re.findall(r"『([^』]+)』", source)}
+    for line in re.split(r"(?<=다)\. ", verdict):
+        if re.search(r"찾지 못|찾아본|찾아보았|없다|topics/", line):  # 없다는 말과 쟁점 문서를 가리키는 말은 뺀다
+            continue
+        for book in dict.fromkeys(re.sub(r"\(.*", "", b) for b in re.findall(r"『([^』]+)』", line)):
+            if named and book not in named:
+                found.append(f"판정 글의 『{book}』이 출처 칸에 없다")
+    return list(dict.fromkeys(found))
+
+
+def pasted(rows: list[tuple[int, str, str]]) -> list[tuple[str, str]]:
+    """원문이 서로 다른데 판정 글이 똑같은 주장. rows는 (번호, 판정 글, 원문)."""
+    groups: dict[str, list[tuple[int, str]]] = {}
+    for number, verdict, quote in rows:
+        if len(verdict) > 60:
+            groups.setdefault(verdict, []).append((number, quote))
+    return [("문서", f"원문이 다른데 판정 글이 같다: 주장 {', '.join(str(n) for n, _ in g)}")
+            for g in groups.values() if len({q for _, q in g}) > 1]
 
 
 def main(argv: list[str]) -> int:
