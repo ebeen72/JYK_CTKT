@@ -4,6 +4,9 @@
 쟁점 문서(topics/*.md)에서 "때" 칸이 있는 표의 줄과 "**5세기**"처럼 때를 적은 묶음의 줄을 읽고,
 그 줄이 단 원문(#w5-3 등)의 "- **때** :" 와 겹치지 않으면 알린다.
 
+때가 다른 두 기록을 맞세운 문장도 본다. 한 문장이 단 두 원문의 때가 겹치지 않는데 "부딪친다", "함께 맞을 수 없다", "맞지 않는다"가 있으면
+알린다. 땅의 주인이 바뀌었을 수 있기 때문이다. 원문을 둘 넘게 달지 않은 "부딪친다" 문장은 견줄 수 없어 수만 센다.
+
 사용: python src/check_periods.py [파일 ...]
 일부러 다른 때의 기록을 댄 줄에는 "뒤의 책", "앞선 때", "다른 때", "때가 다르다" 가운데 하나를 적는다. 그런 줄은 견주지 않는다.
 원문 번호(#w)를 달지 않은 줄은 볼 수 없으므로, 통과했다고 해서 문서 전체가 맞다는 뜻은 아니다.
@@ -81,9 +84,32 @@ def check(path: Path) -> list[str]:
     return found
 
 
+CLASH = re.compile(r"부딪(?!치지 않|히지 않)|함께 맞을 수 없|함께 성립할 수 없|모순(?!되지 않)|맞지 않는다")
+
+
+def clashes(path: Path) -> tuple[list[str], list[str]]:
+    """(때가 다른 두 기록을 맞세운 문장, 원문이 모자라 견줄 수 없는 문장)."""
+    text = path.read_text(encoding="utf-8")
+    when, found, blind = sources(text), [], []
+    for no, line in enumerate(text.splitlines(), 1):
+        if line.startswith((">", "- **해석", "- **출처", "- **때**")):
+            continue
+        for part in re.split(r"(?<=다\.)\s|(?<=다\.\*\*)\s|\|", line):
+            if not CLASH.search(part) or MARK.search(part):
+                continue
+            spans = [y for y in (years(when.get(r, "")) for r in dict.fromkeys(re.findall(r"\(#(w[\w-]+)\)", part))) if y]
+            if len(spans) < 2:
+                if not re.search(r"맞지 않는다", part):
+                    blind.append(f"{path.name}:{no} {part.strip()[:60]}")
+            elif any(a[1] < b[0] - 5 or b[1] < a[0] - 5 for a in spans for b in spans):
+                found.append(f"{path.name}:{no} 때가 다른 기록을 맞세웠다: {part.strip()[:70]}")
+    return found, blind
+
+
 def main(argv: list[str]) -> int:
     paths = [Path(a) for a in argv] or sorted(TOPICS.glob("*.md"))
-    found = [x for p in paths for x in check(p)]
+    found = [x for p in paths for x in check(p) + clashes(p)[0]]
+    blind = [x for p in paths for x in clashes(p)[1]]
     seen = skipped = unread = 0
     for path in paths:
         for _, period, line in judged_lines(path.read_text(encoding="utf-8")):
@@ -97,6 +123,7 @@ def main(argv: list[str]) -> int:
                 seen += 1
     print("\n".join(found) if found else "견준 줄에서는 다른 때의 기록을 댄 판정이 없습니다.")
     print(f"견준 줄 {seen}, 다른 때라고 밝혀 견주지 않은 줄 {skipped}, 때를 읽지 못한 줄 {unread}")
+    print(f"원문이 모자라 견줄 수 없는 '부딪친다' 문장 {len(blind)}" + "".join("\n   " + x for x in blind))
     return 1 if found else 0
 
 

@@ -152,6 +152,26 @@ class CheckMaps(unittest.TestCase):
     def test_later_book_only_as_guess(self) -> None:
         self.bad(svg(GOOD.replace("글-6세기", "글-뒤의책")), "뒤의 책이거나")
 
+    def test_overlap_is_shown_and_explained(self) -> None:
+        """땅은 겹쳐도 된다(163, 165, 167번). 비치게 칠하고 언제, 왜 겹치는지 적지 않으면 떨어진다."""
+        a = GOOD.replace('data-role="base"', 'data-role="base" data-nation="백제"').replace('data-role="held"', 'data-role="held" data-nation="백제"').replace('opacity=".9"', 'opacity=".5"')
+        b = a.replace("백제", "신라")
+        note = lambda t: f'<g data-kind="ui"><text x="0" y="-880">{t}</text></g>'
+        self.assertEqual(c.check(svg(a), DATA), [])
+        self.bad(svg(a + b), "땅이 겹치는데")
+        self.bad(svg(a + b + note("겹친 곳: 백제와 신라, 다툰 땅일 수 있음")), "땅이 겹치는데")
+        told = [x for x in c.check(svg(a + b + note("겹친 곳: 백제와 신라, 642년. 다툰 땅일 수 있음")), DATA) if "겹치" in x or "가려진다" in x]
+        self.assertEqual(told, [])
+        self.bad(svg((a + b).replace('opacity=".5"', 'opacity=".9"')), "가려진다")
+        self.bad(svg(a + HELD), "어느 나라의 것인지")
+
+    def test_land_leaving_the_map_is_still_measured(self) -> None:
+        """"지도 밖으로 더 나감"이라고 적기만 하면 크기를 보지 않던 것을 막는다."""
+        note = '<g data-kind="ui"><text x="0" y="-800">지도 밖으로 더 나감: 백제</text></g>'
+        a = GOOD.replace('data-role="base"', 'data-role="base" data-nation="백제"').replace('data-role="held"', 'data-role="held" data-nation="백제"')
+        self.bad(svg(a + note), "지도 끝에 닿지 않는다")
+        self.bad(svg(a.replace(rect(X, Y, 165, 330), rect(X, Y, 1400, 330)) + note), "크게 그렸다")
+
     def test_published_maps_pass(self) -> None:
         """쟁점 문서가 싣는 지도는 모두 본다. 표시가 없으면 떨어진다."""
         for p in c.embedded():

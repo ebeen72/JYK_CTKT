@@ -17,6 +17,7 @@ record, place, route, guess에는 두 가지를 따로 단다.
             inscribed:곳         새긴 글이 나온 곳(data/map_places.json의 "새긴 글")
             measured:고을;az=90;li=680;km=0.355;say=東/百八十里/五百里
                                  고을에서 잰 자리. 여러 번 이어 재면 ">"로 잇는다. say는 원문의 방향과 리 수이고, 원문에 있는지와 방향이 맞는지를 본다
+            joint:갈래/때/나라     모든 나라를 한 판에 놓고 앞뒤를 이어 얻은 자리(data/eras.json). guess에만 쓴다. 그린 땅의 가운데가 그 자리여야 한다
             chosen:닻;까닭       정한 것. guess에만 쓴다. 닻은 푼 고을이나 새긴 글이 나온 곳이고, 그린 땅에 들어야 한다
   data-locsrc  자리를 정한 글이 따로 있으면 그 번호. 지도의 때와 150년 넘게 떨어지면 추정에만 쓴다
   새긴 글은 "이 글이 여기서 나왔다"까지만 받친다. 도읍이나 나라의 자리라는 뜻이 아니다.
@@ -28,6 +29,10 @@ record, place, route, guess에는 두 가지를 따로 단다.
                그보다 어긋나는 곳은 지도의 설명에 "안 맞은 것"으로 적어야 한다. 땅을 덧붙이거나 구멍을 뚫어 맞추지 않는다. 더한 땅은 바탕과 이어져야 한다
                친 곳이 있으면 그 옆에 맞닿은 땅이 있어야 한다. 건너뛰고 칠 수는 없기 때문이다
                칠한 땅(land)은 차지한 곳을 하나는 품어야 하고, 친 곳과 다른 나라의 것을 품으면 안 된다
+  data-land    한 나라만 놓은 지도에 이웃의 땅을 함께 칠하면, 누구의 땅인지 적는다
+  data-nation  한 지도에 여러 나라를 놓으면 땅과 점마다 어느 나라의 것인지 단다. 나라마다 따로 본다. 땅은 겹쳐도 된다. 뺏고 빼앗긴
+               땅이거나 때가 다른 땅일 수 있다. 다만 아래 땅이 비치게 칠하고(불투명도 0.7 아래), 설명에 "겹친 곳: "으로
+               두 나라의 이름, 해, "다툰 땅" "주인이 바뀐 땅" "싸운 기록은 찾지 못함" 가운데 하나를 적어야 한다
 칠한 땅의 경계는 정확히 알 수 없으므로 번지게(표준편차 25km 넘게) 그린다. 딱 끊어 그리면 떨어진다.
 기록으로 칠한 땅에는 data-size="ew=450;ns=900;km=0.30,0.43"을 단다. 그려진 땅을 재어 견준다. 없으면 추정으로만 그린다.
 해의 폭이 150년을 넘거나, 그 일보다 한참 뒤에 엮은 책의 글은 추정에만 쓴다.
@@ -141,6 +146,8 @@ class Data:
         self.solved = s["고을"]
         m = json.loads((root / "data/map_places.json").read_text(encoding="utf-8"))
         self.inscribed, self.city = m["새긴 글"], m["도시"]
+        f = root / "data/eras.json"
+        self.eras = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"갈래": {}, "때": {}, "1리_km": 0.355}
 
 
 def _tag(e: ET.Element) -> str:
@@ -269,6 +276,20 @@ def check(text: str, data: Data) -> list[str]:
                     out.append(f"{name}: 정한 자리의 닻이나 까닭이 없다")
                 elif r and not (min(x for x, _ in r) - far <= q[0] <= max(x for x, _ in r) + far and min(y for _, y in r) - far <= q[1] <= max(y for _, y in r) + far):
                     out.append(f"{name}: 그린 것에 닻 {a}이(가) 들지 않는다")
+            elif loc.startswith("joint:"):
+                b, when, who = (loc[6:].split("/") + ["", ""])[:3]
+                p = data.eras["갈래"].get(b, {}).get("보기", {}).get(when, {}).get(who)
+                size = data.eras["때"].get(when, {}).get("나라", {}).get(who, {}).get("크기")
+                r = [z for e in g.iter() if _tag(e) == "path" for ring in rings(e.get("d")) for z in ring]
+                if p and not r and _points(g) == [] and texts:
+                    pass  # 땅의 이름만 따로 묶은 것
+                elif not p or not r:
+                    out.append(f"{name}: 한 판에 놓은 자리 {loc[6:]}이(가) data/eras.json에 없다")
+                else:
+                    x, y = project(*p)
+                    half = 0.5 * math.hypot(*size) * data.eras["1리_km"] + 25
+                    if not (min(a for a, _ in r) <= x <= max(a for a, _ in r) and min(a for _, a in r) <= y <= max(a for _, a in r)) or max(math.dist((x, y), z) for z in r) > half:
+                        out.append(f"{name}: 그린 땅이 data/eras.json의 자리와 다르다")
             elif any(place_ok(z) is None for z in loc.split("|")):
                 out.append(f"{name}: 자리의 근거를 확인할 수 없다")
             if "추정" not in words:
@@ -324,6 +345,17 @@ def check(text: str, data: Data) -> list[str]:
                     out.append(f"{name}: 추정한 땅을 진하게 칠했다")
                     break
         size = g.get("data-size")
+        if g.get("data-nation") and re.search(r"지도 밖으로 더 나감: [^\n]*" + g.get("data-nation"), "\n".join("".join(e.itertext()) for e in root.iter() if _tag(e) == "text")):
+            v = [q for e in areas if _tag(e) == "path" for z in rings(e.get("d")) for q in z]
+            if v and size:  # 지도 끝에서 잘린 땅은 다 잴 수 없다. 끝에 닿는지와, 원문의 크기보다 크지 않은지만 본다
+                o = _opts(size)
+                li = float(o["km"].split(",")[1])
+                half = 0.5 * math.hypot(float(o["ew"]), float(o["ns"])) * li * 1.06
+                if min(x for x, _ in v) > vx + 15 and min(y for _, y in v) > vy + 15 and max(x for x, _ in v) < vx + vw - 15 and max(y for _, y in v) < vy + vh - 15:
+                    out.append(f"{name}: 지도 밖으로 나간다고 적었는데 지도 끝에 닿지 않는다")
+                if max(x for x, _ in v) - min(x for x, _ in v) > 2 * half or max(y for _, y in v) - min(y for _, y in v) > 2 * half:
+                    out.append(f"{name}: 지도 밖으로 나간다고 적은 땅을 원문의 크기보다 크게 그렸다")
+            return
         if kind == "record" and areas and not size:
             out.append(f"{name}: 넓이를 받치는 크기(data-size)가 없어 추정으로만 그릴 수 있다")
         for e in areas:
@@ -371,66 +403,99 @@ def check(text: str, data: Data) -> list[str]:
                 walk(c, now)
 
     walk(root, False)
-    spots = {k: [(q, "".join(g.itertext())[:12]) for g in root.iter() if g.get("data-role") == k for q in _points(g)] for k in ("held", "raid", "rival")}
-    # 자리의 흔들림(45km와 칸의 크기 10km)까지는 받아들인다. 그보다 어긋나면 설명의 "안 맞은 것"에 이름이 있어야 한다
-    near = lambda q, cs: any(math.dist((vx + i * 10 + 5, vy + j * 10 + 5), q) <= 55 for i, j in cs)
-    misses = " ".join(m for m in re.findall(r"안 맞은 것: ([^\n]*)", "\n".join("".join(e.itertext()) for e in root.iter() if _tag(e) == "text")))
-    told = lambda n: len(n) > 1 and re.sub(r"[ ①②(].*|성$", "", n)[:3] in misses
-    own: set[tuple[int, int]] = set()
-    base_cells: set[tuple[int, int]] = set()
+    nations = sorted({g.get("data-nation") for g in root.iter() if g.get("data-nation")})
+
+    def nation(who: str | None) -> None:
+        """한 나라의 땅과 점을 본다. 나라를 적지 않은 지도는 통째로 한 나라로 본다."""
+        mine = lambda g: who is None or g.get("data-nation") == who
+        spots = {k: [(q, next((z.strip() for z in g.itertext() if z.strip()), "")[:12]) for g in root.iter() if g.get("data-role") == k and mine(g) for q in _points(g)] for k in ("held", "raid", "rival")}
+        # 자리의 흔들림(45km와 칸의 크기 10km)까지는 받아들인다. 그보다 어긋나면 설명의 "안 맞은 것"에 이름이 있어야 한다
+        near = lambda q, cs: any(math.dist((vx + i * 10 + 5, vy + j * 10 + 5), q) <= 55 for i, j in cs)
+        misses = " ".join(m for m in re.findall(r"안 맞은 것: ([^\n]*)", "\n".join("".join(e.itertext()) for e in root.iter() if _tag(e) == "text")))
+        # 싸운 상대의 고을이 땅 안에 들면 "겹친 곳"에 해를 적는다
+        misses += " ".join(m for m in re.findall(r"겹친 곳: ([^\n]*)", "\n".join("".join(e.itertext()) for e in root.iter() if _tag(e) == "text")) if re.search(r"\d{3}년", m) and "땅일 수 있음" in m)
+        told = lambda n: len(n) > 1 and re.sub(r"[ ①②(].*|성$", "", n)[:3] in misses
+        own: set[tuple[int, int]] = set()
+        base_cells: set[tuple[int, int]] = set()
+        for g in root.iter():
+            if g.get("data-role") == "base" and mine(g):
+                if not g.get("data-size"):
+                    out.append("바탕의 땅에 원문의 크기(data-size)가 없다")
+                else:
+                    o, li = _opts(g.get("data-size")), 0.32 if y1 <= 342 else 0.355
+                    drawn = [float(z) for z in g.get("data-box", "0,0").split(",")]
+                    if any(abs(a - float(o[k]) * li) > 2 for a, k in zip(drawn, ("ew", "ns"))):
+                        out.append(f"바탕의 땅이 원문의 크기가 아니다. {o['ew']}리와 {o['ns']}리는 1리 {li}km로 {float(o['ew']) * li:.0f}×{float(o['ns']) * li:.0f}km다")
+                base_cells |= fill([z for e in g.iter() if _tag(e) == "path" and e.get("fill") not in (None, "none") for z in rings(e.get("d"))], 10, box)
+        if base_cells:  # 바탕의 땅은 하나로 이어져 있어야 한다(섬처럼 작은 조각은 뺀다)
+            left, parts = set(base_cells), []
+            while left:
+                stack, n = [left.pop()], 1
+                while stack:
+                    i, j = stack.pop()
+                    for q in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1), (i + 1, j + 1), (i - 1, j - 1), (i + 1, j - 1), (i - 1, j + 1)):
+                        if q in left:
+                            left.remove(q)
+                            stack.append(q)
+                            n += 1
+                parts.append(n)
+            if sum(n >= 15 for n in parts) > 1:
+                out.append("바탕의 땅이 여러 조각으로 끊겨 있다")
+        if (spots["held"] or spots["raid"]) and not base_cells:
+            out.append("원문의 동서와 남북의 크기를 바탕으로 깔지 않았다")
+        for g in root.iter():
+            if g.get("data-kind") not in ("record", "guess") or not mine(g):
+                continue
+            shapes = [e for e in g.iter() if _tag(e) == "path" and e.get("fill") not in (None, "none")]
+            if not shapes or g.get("data-role") in ("neighbor", "compare"):
+                continue
+            cells = fill([z for e in shapes for z in rings(e.get("d"))], 10, box)
+            inside = lambda q: (int((q[0] - vx) / 10), int((q[1] - vy) / 10)) in cells
+            own |= cells
+            if g.get("data-role") == "base":
+                for q, n in spots["held"]:
+                    if not near(q, cells) and not told(n):
+                        out.append(f"차지한 곳인 {n}이(가) 바탕의 땅에 들지 않는데, '안 맞은 것'에 적지 않았다")
+            elif base_cells and not any((i + a, j + b) in base_cells for i, j in cells for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                out.append("더한 땅이 바탕의 땅과 이어지지 않는다")
+            if g.get("data-role") == "reach":
+                if not spots["raid"] or not any(math.dist((vx + i * 10, vy + j * 10), q) < 130 for q, _ in spots["raid"] for i, j in cells):
+                    out.append("친 곳과 떨어진 땅을 맞닿은 땅으로 칠했다")
+            elif g.get("data-role") not in ("base", "added") and not any(inside(q) for q, _ in spots["held"]):
+                out.append("차지한 곳을 품지 않은 땅을 칠했다")
+            for k, word in (("raid", "친 곳"), ("rival", "다른 나라의 것")):
+                for q, n in spots[k]:
+                    if inside(q) and not near(q, ground - cells) and not told(n):
+                        out.append(f"{word}인 {n}을(를) 차지한 땅으로 칠했다")
+        for q, n in spots["raid"]:
+            if not told(n) and not any(math.dist((vx + i * 10, vy + j * 10), q) < 130 for i, j in own):
+                out.append(f"친 곳인 {n}의 옆에 이어진 땅이 없다. 건너뛰고 칠 수 없다")
+
+    for who in nations or [None]:
+        nation(who)
+    if nations:
+        for g in root.iter():
+            if g.get("data-role") in ("base", "held", "raid", "rival") and not g.get("data-nation"):
+                out.append(f"여러 나라를 놓은 지도인데 어느 나라의 것인지(data-nation) 없다: {''.join(g.itertext())[:16]}")
+    # 땅과 땅이 겹친 곳. 나라를 적지 않은 땅은 그 땅에 적힌 나라 이름으로 안다
+    lands: dict[str, set] = {}
+    pale: dict[str, bool] = {}
     for g in root.iter():
-        if g.get("data-role") == "base":
-            if not g.get("data-size"):
-                out.append("바탕의 땅에 원문의 크기(data-size)가 없다")
-            else:
-                o, li = _opts(g.get("data-size")), 0.32 if y1 <= 342 else 0.355
-                drawn = [float(z) for z in g.get("data-box", "0,0").split(",")]
-                if any(abs(a - float(o[k]) * li) > 2 for a, k in zip(drawn, ("ew", "ns"))):
-                    out.append(f"바탕의 땅이 원문의 크기가 아니다. {o['ew']}리와 {o['ns']}리는 1리 {li}km로 {float(o['ew']) * li:.0f}×{float(o['ns']) * li:.0f}km다")
-            base_cells |= fill([z for e in g.iter() if _tag(e) == "path" and e.get("fill") not in (None, "none") for z in rings(e.get("d"))], 10, box)
-    if base_cells:  # 바탕의 땅은 하나로 이어져 있어야 한다(섬처럼 작은 조각은 뺀다)
-        left, parts = set(base_cells), []
-        while left:
-            stack, n = [left.pop()], 1
-            while stack:
-                i, j = stack.pop()
-                for q in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1), (i + 1, j + 1), (i - 1, j - 1), (i + 1, j - 1), (i - 1, j + 1)):
-                    if q in left:
-                        left.remove(q)
-                        stack.append(q)
-                        n += 1
-            parts.append(n)
-        if sum(n >= 15 for n in parts) > 1:
-            out.append("바탕의 땅이 여러 조각으로 끊겨 있다")
-    if (spots["held"] or spots["raid"]) and not base_cells:
-        out.append("원문의 동서와 남북의 크기를 바탕으로 깔지 않았다")
-    for g in root.iter():
-        if g.get("data-kind") not in ("record", "guess"):
+        if g.get("data-role") not in ("base", "neighbor"):
             continue
         shapes = [e for e in g.iter() if _tag(e) == "path" and e.get("fill") not in (None, "none")]
-        if not shapes or g.get("data-role") in ("neighbor", "compare"):
-            continue
-        cells = fill([z for e in shapes for z in rings(e.get("d"))], 10, box)
-        inside = lambda q: (int((q[0] - vx) / 10), int((q[1] - vy) / 10)) in cells
-        own |= cells
-        if g.get("data-role") == "base":
-            for q, n in spots["held"]:
-                if not near(q, cells) and not told(n):
-                    out.append(f"차지한 곳인 {n}이(가) 바탕의 땅에 들지 않는데, '안 맞은 것'에 적지 않았다")
-        elif base_cells and not any((i + a, j + b) in base_cells for i, j in cells for a in (-1, 0, 1) for b in (-1, 0, 1)):
-            out.append("더한 땅이 바탕의 땅과 이어지지 않는다")
-        if g.get("data-role") == "reach":
-            if not spots["raid"] or not any(math.dist((vx + i * 10, vy + j * 10), q) < 130 for q, _ in spots["raid"] for i, j in cells):
-                out.append("친 곳과 떨어진 땅을 맞닿은 땅으로 칠했다")
-        elif g.get("data-role") not in ("base", "added") and not any(inside(q) for q, _ in spots["held"]):
-            out.append("차지한 곳을 품지 않은 땅을 칠했다")
-        for k, word in (("raid", "친 곳"), ("rival", "다른 나라의 것")):
-            for q, n in spots[k]:
-                if inside(q) and not near(q, ground - cells) and not told(n):
-                    out.append(f"{word}인 {n}을(를) 차지한 땅으로 칠했다")
-    for q, n in spots["raid"]:
-        if not told(n) and not any(math.dist((vx + i * 10, vy + j * 10), q) < 130 for i, j in own):
-            out.append(f"친 곳인 {n}의 옆에 이어진 땅이 없다. 건너뛰고 칠 수 없다")
+        m = NATION.search("".join(g.itertext()))
+        who = g.get("data-nation") or g.get("data-land") or (m[0] if m else "이름 없는 나라")
+        lands.setdefault(who, set()).update(fill([z for e in shapes for z in rings(e.get("d"))], 10, box) & ground)
+        pale[who] = pale.get(who, True) and all(float(e.get("opacity") or 1) <= 0.7 for e in shapes)
+    notes = [m for e in root.iter() if _tag(e) == "text" for m in re.findall(r"^겹친 곳: (.*)", "".join(e.itertext()))]
+    for a in lands:
+        for b in lands:
+            both = lands[a] & lands[b]
+            if a < b and len(both) > 0.01 * min(len(lands[a]), len(lands[b])):
+                if not any(a in n and b in n and re.search(r"\d{3}|세기|진나라 때", n) and re.search(r"다툰 땅|주인이 바뀐 땅|싸운 기록은 찾지 못함", n) for n in notes):
+                    out.append(f"{a}와 {b}의 땅이 겹치는데 '겹친 곳'에 해와 까닭을 적지 않았다")
+                out += [f"{n}의 땅을 불투명하게 칠해 아래 땅이 가려진다" for n in (a, b) if not pale[n]]
     for c in root.iter():
         if c.get("data-kind") in ("city",) and NATION.search("".join(c.itertext())):
             out.append("도시로 나라 이름을 적었다")

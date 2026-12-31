@@ -40,8 +40,20 @@ class PeriodTest(unittest.TestCase):
         self.assertEqual(c.years("기원전 2세기"), (-200, -101))
         self.assertIsNone(c.years("때를 모름"))
 
+    def test_records_of_other_times_are_not_set_against_each_other(self):
+        """163번. 때가 다르면 땅의 주인이 바뀐 것일 수 있다."""
+        def run(a, b, text):
+            with tempfile.TemporaryDirectory() as d:
+                p = Path(d) / "x.md"
+                p.write_text(f"{text}\n\n<a id=\"w1-1\"></a>\n\n> 甲\n\n- **때** : {a}\n\n<a id=\"w1-2\"></a>\n\n> 乙\n\n- **때** : {b}\n", encoding="utf-8")
+                return c.clashes(p)[0]
+        clash = "- 두 글은 요서에서 부딪친다([가](#w1-1), [나](#w1-2))."
+        self.assertEqual(len(run("진나라 때(265~420년)", "435년", clash)), 1)
+        self.assertEqual(run("402년", "진나라 때(265~420년)", clash), [])
+        self.assertEqual(run("진나라 때(265~420년)", "435년", "- 두 글은 때가 달라 부딪치지 않는다([가](#w1-1), [나](#w1-2))."), [])
+
     def test_topics_have_no_cross_period_judgement(self):
-        found = [x for p in sorted(c.TOPICS.glob("*.md")) for x in c.check(p)]
+        found = [x for p in sorted(c.TOPICS.glob("*.md")) for x in c.check(p) + c.clashes(p)[0]]
         self.assertEqual(found, [])
 
 

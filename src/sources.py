@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PASSAGES = ROOT / "data" / "passages.jsonl"
 PAGE = ROOT / "topics" / "나라와_때로_찾는_원문.md"
 KINDS = ["크기", "경계", "거리", "이웃", "방향", "얻고 잃은 땅", "도읍", "고을의 주인", "싸움", "새긴 글", "그 밖"]
-NATIONS = ["고조선", "부여", "삼한", "고구려", "백제", "신라", "발해", "고려", "조선", "낙랑", "요동", "당나라의 산동"]
+NATIONS = ["고조선", "부여", "삼한", "고구려", "백제", "신라", "발해", "고려", "조선", "낙랑", "요동", "당나라의 산동", "후백제", "후고구려(태봉)", "중국 쪽 고을"]
 NOT_HANJA = re.compile(r"[^\u3400-\u9fff\uf900-\ufaff]")
 
 
@@ -78,7 +78,8 @@ def render(items: list[dict]) -> str:
         use = item["쓰임"][0]
         rows.append((NATIONS.index(use["나라"][0]), use["해"][0], min(KINDS.index(k) for k in use["종류"]), item, use))
     rows.sort(key=lambda r: r[:3])
-    same = sum(i["공인_쪽과_대조"] != "대조하지 못함" for i in items)
+    read = sum(i["공인_쪽과_대조"] == "화상을 읽음" for i in items)
+    same = sum(i["공인_쪽과_대조"] != "대조하지 못함" for i in items) - read
     no_link = sum(not i["주소"] for i in items)
     out = [
         "---", "title: 나라와 때로 찾는 원문", "kind: 원문 목록", "---", "",
@@ -87,7 +88,7 @@ def render(items: list[dict]) -> str:
         f"어느 나라의 어느 때를 적은 원문인지 확인한 **{len(items)}구절**을 나라와 때로 나누어 실었다. 같은 때에는 나라의 크기를 먼저 싣는다.", "",
         "- **여기 없다는 것은 기록이 없다는 뜻이 아니다.** 영상 검증 문서에만 있고 때를 따로 적어 두지 않은 원문은 싣지 않았다.",
         '- **"때"와 "무엇"은 원문에 적힌 말이 아니라 이 저장소가 읽은 것이다.** 점검을 한 번 받고 고쳤으며, 고친 뒤에 다시 점검받지는 않았다.',
-        f"- **확인**은 받아 둔 공인 원문 쪽과 글자를 맞춘 결과다. {same}구절이 맞았고, {len(items) - same}구절은 맞출 쪽이 없거나 찾지 못했다. 틀렸다는 뜻은 아니다.",
+        f"- **확인**은 받아 둔 공인 원문 쪽과 글자를 맞춘 결과다. {same}구절이 맞았고, {read}구절은 옛 책의 화상을 읽어 옮겼으며(글자를 프로그램으로 맞추지는 못함), {len(items) - same - read}구절은 맞출 쪽이 없거나 찾지 못했다. 틀렸다는 뜻은 아니다.",
         f"- 원문 주소를 찾지 못한 {no_link}구절은 \"주소 없음\"이라고 적었다.",
         "- …은 가운데를 줄인 곳이다. 해(海)는 바다인지 호수나 강인지 정하지 않고 그대로 두었다.",
         "- 여러 나라가 나오는 원문은 한 곳에만 실었다. 모두 찾으려면 `python src/sources.py find --nation 백제 --when 6세기`처럼 찾는다.", "",
