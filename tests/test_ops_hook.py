@@ -52,6 +52,26 @@ class OpsHook(unittest.TestCase):
         self.say("하나"); f = self.root / "kit.py"; f.write_text("subprocess.run(['herdr','agent','prompt',P])", encoding="utf-8"); g = self.root / "calc.py"; g.write_text("print(1)", encoding="utf-8")
         self.assertIn("deny", self.send(f"python -X utf8 {f.as_posix()} c1")); self.assertEqual(self.send(f"python {g.as_posix()}"), "")
 
+    def test_script_behind_a_variable_is_blocked(self):
+        """2026-12-31에 실제로 빠져나간 꼴: N=…; bash $N/send.sh"""
+        self.say("하나"); d = self.root / "local_sources" / "goal"; d.mkdir(parents=True); (d / "send.sh").write_text('herdr agent prompt $1 "일해라"', encoding="utf-8"); (d / "calc.sh").write_text("echo 1", encoding="utf-8")
+        n = d.as_posix()
+        for c in (f'N={n}; mkdir -p $N/ans; (bash $N/send.sh w1:p1 a "네 몫") & wait', f'export N="{n}"\nbash "$N/send.sh" w1:p1', f"D={self.root.as_posix()}; N=$D/local_sources/goal; bash ${{N}}/send.sh", "bash $UNKNOWN_DIR/send.sh w1:p1", f"source {n}/send.sh", f". {n}/send.sh", f"{n}/send.sh w1:p1", f"cd x && timeout 60 {n}/send.sh w1:p1"):
+            self.assertIn("deny", self.send(c), c)
+        for c in (f"N={n}; bash $N/calc.sh", f"N={n}; cat $N/send.sh", f"N={n}; sed -n 1,9p $N/send.sh | head", "bash $UNKNOWN_DIR/calc.sh", f"ls {n}/send.sh", f"sed -n 1,5p {n}/*.sh", "for x in a b; do python -X utf8 tools/*.py; done"):
+            self.assertEqual(self.send(c), "", c)
+
+    def test_script_made_in_the_same_command_is_blocked(self):
+        self.say("하나"); old = self.root / "old.sh"; old.write_text('herdr agent prompt $1 "일해라"', encoding="utf-8"); n = self.root.as_posix()
+        for c in (f'sed "s/a/b/" "{n}/old.sh" > {n}/new.sh; bash {n}/new.sh w1:p1', f"cat > {n}/x.sh <<'E'\nherdr agent prompt w1:p1 hi\nE\nbash {n}/x.sh", f"cp {n}/old.sh {n}/y.sh && bash {n}/y.sh"):
+            self.assertIn("deny", self.send(c), c)
+        for c in (f"cat > {n}/z.sh <<'E'\necho 1\nE\nbash {n}/z.sh", f"cat > {n}/w.md <<'E'\n보낼 때는 herdr agent prompt 를 쓴다\nE\nls"):
+            self.assertEqual(self.send(c), "", c)
+
+    def test_script_that_calls_a_sending_script_is_blocked(self):
+        self.say("하나"); n = self.root.as_posix(); (self.root / "in.sh").write_text("herdr pane send-text $1 hi", encoding="utf-8"); (self.root / "out.sh").write_text(f"for p in a b; do bash {n}/in.sh $p; done", encoding="utf-8")
+        self.assertIn("deny", self.send(f"bash {n}/out.sh"))
+
     def test_mention_inside_text_passes(self):
         self.say("하나")
         for c in ('echo "herdr agent prompt 를 쓴다"', "grep -n 'herdr agent prompt' a.md", "git commit -m 'send.py 고침'"):

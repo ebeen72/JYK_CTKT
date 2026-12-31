@@ -35,6 +35,12 @@ record, place, route, guess에는 두 가지를 따로 단다.
                두 나라의 이름, 해, "다툰 땅" "주인이 바뀐 땅" "싸운 기록은 찾지 못함" 가운데 하나를 적어야 한다
 칠한 땅의 경계는 정확히 알 수 없으므로 번지게(표준편차 25km 넘게) 그린다. 딱 끊어 그리면 떨어진다.
 기록으로 칠한 땅에는 data-size="ew=450;ns=900;km=0.30,0.43"을 단다. 그려진 땅을 재어 견준다. 없으면 추정으로만 그린다.
+원문의 크기를 옅은 네모로 깐 지도(data-size="나라"처럼 값이 나라 이름인 것이 하나라도 있는 지도)에는 다음을 더 건다.
+  - data-land가 있는 나라마다 data-size="나라"인 네모가 하나씩 있다. 네모는 path로 그리고, 바다 위에도 깔므로 땅으로 자르거나 번지게 하지 않는다
+  - 칠한 땅에는 data-fill="뭍 %"와 data-box="x0,y0,x1,y1"(네모를 감싸는 지도 좌표)을 단다. data-box는 viewBox 안에 모두 들어가고, 네모는 data-box 안에 든다
+  - 나라마다 "원문의 크기 가운데 뭍 N%"라고 적고 data-fill과 같은 수다. 90% 아래면 "크기가 모자람"도 적는다
+    글은 그 나라의 묶음(data-land, data-size, data-nation) 안에 두거나, 나라 이름을 앞에 함께 적는다
+  - "지도 밖으로 더 나감"으로 넘어가지 못한다
 해의 폭이 150년을 넘거나, 그 일보다 한참 뒤에 엮은 책의 글은 추정에만 쓴다.
 
 사용: python src/check_maps.py [SVG 파일 ...]   파일을 주지 않으면 쟁점 문서가 싣는 지도를 모두 본다.
@@ -150,6 +156,11 @@ class Data:
         self.eras = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"갈래": {}, "때": {}, "1리_km": 0.355}
 
 
+def li_of(eras: dict, when: str) -> float:
+    """그때의 1리(km). 때마다 적은 값, 자료 맨 위의 값, 0.355의 차례로 쓴다."""
+    return eras["때"].get(when, {}).get("1리_km", eras.get("1리_km", 0.355))
+
+
 def _tag(e: ET.Element) -> str:
     return e.tag.split("}")[-1]
 
@@ -160,6 +171,86 @@ def _points(g: ET.Element) -> list[tuple[float, float]]:
 
 def _opts(s: str) -> dict[str, str]:
     return dict(z.split("=", 1) for z in s.split(";") if "=" in z)
+
+
+def _named(g: ET.Element) -> bool:
+    """원문의 크기로 깐 옅은 네모인지. 값이 나라 이름이다(크기를 적은 옛 꼴은 "ew=…"다)."""
+    return "=" not in g.get("data-size", "=")
+
+
+def _drawn(g: ET.Element) -> list[ET.Element]:
+    return [e for e in g.iter() if _tag(e) in ("path", "polygon", "rect") and e.get("fill") not in (None, "none")]
+
+
+def _numbers(s: str) -> list[float]:
+    return [float(z) for z in s.split(",")] if re.fullmatch(r"\s*-?[\d.]+\s*(,\s*-?[\d.]+\s*)*", s) else []
+
+
+def _around(ew: float, ns: float, at: tuple[float, float]) -> tuple[float, float]:
+    """동서와 남북의 길이(km)인 네모를 그 자리에 놓았을 때, 감싸는 화면의 폭과 높이."""
+    a = abs(tilt(*at))
+    return ew * math.cos(a) + ns * math.sin(a), ew * math.sin(a) + ns * math.cos(a)
+
+
+def sizes(root: ET.Element, view: tuple[float, float, float, float]) -> list[str]:
+    """원문의 크기를 네모로 깐 지도에만 거는 규칙. 뭍의 비율과 모자람을 적었는지 본다."""
+    out: list[str] = []
+    squares = [g for g in root.iter() if _named(g)]
+    lands = [g for g in root.iter() if g.get("data-land")]
+    who = sorted({g.get("data-land") for g in lands})
+    texts = ["".join(e.itertext()) for e in root.iter() if _tag(e) == "text"]
+    if any("지도 밖으로 더 나감" in t for t in texts):
+        out.append("원문의 크기를 네모로 깐 지도에 '지도 밖으로 더 나감'이라고 적었다. 네모가 다 들어가게 그린다")
+    for g in root.iter():
+        if g.get("data-role") == "base" and not g.get("data-land") and not _named(g):
+            out.append(f"크기로 칠한 땅에 나라(data-land)가 없다: {''.join(g.itertext()).strip()[:16] or g.get('data-nation', '이름 없음')}")
+    for n in sorted({g.get("data-size") for g in squares} - set(who)):
+        out.append(f"{n}: 원문의 크기를 네모로 깔았는데 칠한 땅(data-land)이 없다")
+    for n in who:
+        mine = [g for g in squares if g.get("data-size") == n]
+        if len(mine) != 1:
+            out.append(f"{n}: 원문의 크기를 깐 네모(data-size)가 {len(mine)}개다. 하나여야 한다")
+        fills = set()
+        own = [g for g in lands if g.get("data-land") == n]
+        for g in [g for g in own if _drawn(g)] or own[:1]:
+            m = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*%?\s*", g.get("data-fill", ""))
+            if not m or float(m[1]) > 100:
+                out.append(f"{n}: 칠한 땅에 뭍의 비율(data-fill)이 없거나 0~100의 수가 아니다")
+            else:
+                fills.add(float(m[1]))
+            b = _numbers(g.get("data-box", ""))
+            if len(b) != 4 or b[0] >= b[2] or b[1] >= b[3]:
+                out.append(f"{n}: 네모를 감싸는 좌표(data-box)가 x0,y0,x1,y1이 아니다")
+                continue
+            if b[0] < view[0] or b[1] < view[1] or b[2] > view[2] or b[3] > view[3]:
+                out.append(f"{n}: 원문 크기의 네모가 지도 밖으로 나간다(data-box {g.get('data-box')})")
+            for s in mine:
+                v = [q for e in s.iter() if _tag(e) == "path" for z in rings(e.get("d")) for q in z]
+                if not v:
+                    out.append(f"{n}: 원문의 크기를 깐 네모에 그린 것(path)이 없다")
+                elif min(x for x, _ in v) < b[0] - 2 or min(y for _, y in v) < b[1] - 2 or max(x for x, _ in v) > b[2] + 2 or max(y for _, y in v) > b[3] + 2:
+                    out.append(f"{n}: 원문의 크기를 깐 네모가 data-box 밖으로 나간다")
+        if len(fills) > 1:
+            out.append(f"{n}: 뭍의 비율(data-fill)이 묶음마다 다르다")
+        # 그 나라의 묶음 안에 적은 글과, 다른 곳에 나라 이름과 함께 적은 글
+        inside = [e for g in root.iter() if n in (g.get("data-land"), g.get("data-nation")) or (_named(g) and g.get("data-size") == n) for e in g.iter() if _tag(e) == "text"]
+        said, short = set(), False
+        for e in root.iter():
+            if _tag(e) != "text":
+                continue
+            t = "".join(e.itertext())
+            for m in re.finditer(r"원문의 크기 가운데 뭍\s*(\d+(?:\.\d+)?)\s*%", t):
+                before = [(t.rfind(z, 0, m.start()), len(z), z) for z in who if z in t[:m.start()]]
+                if (max(before)[2] == n) if before else any(e is z for z in inside):
+                    said.add(float(m[1]))
+            short = short or "크기가 모자람" in t and (n in t or any(e is z for z in inside))
+        if not said:
+            out.append(f"{n}: '원문의 크기 가운데 뭍 N%'라고 적지 않았다")
+        elif fills and said != fills:
+            out.append(f"{n}: 글에는 뭍 {', '.join(f'{z:g}' for z in sorted(said))}%인데 data-fill은 {', '.join(f'{z:g}' for z in sorted(fills))}이다")
+        if fills and min(fills) < 90 and not short:
+            out.append(f"{n}: 뭍이 {min(fills):g}%인데 '크기가 모자람'이라고 적지 않았다")
+    return out
 
 
 def check(text: str, data: Data) -> list[str]:
@@ -186,6 +277,9 @@ def check(text: str, data: Data) -> list[str]:
         out.append("바탕의 땅(base)이 없다")
     box = (vx, vy, vx + vw, vy + vh)
     ground = fill(rings(land), 10, box)
+    new = any(_named(g) for g in root.iter())
+    if new:
+        out += sizes(root, box)
     if "stroke-dasharray" in text:
         out.append("점선을 썼다")
     words = " ".join("".join(e.itertext()) for e in root.iter() if _tag(e) == "text")
@@ -287,7 +381,7 @@ def check(text: str, data: Data) -> list[str]:
                     out.append(f"{name}: 한 판에 놓은 자리 {loc[6:]}이(가) data/eras.json에 없다")
                 else:
                     x, y = project(*p)
-                    half = 0.5 * math.hypot(*size) * data.eras["1리_km"] + 25
+                    half = 0.5 * math.hypot(*size) * li_of(data.eras, when) + 25
                     if not (min(a for a, _ in r) <= x <= max(a for a, _ in r) and min(a for _, a in r) <= y <= max(a for _, a in r)) or max(math.dist((x, y), z) for z in r) > half:
                         out.append(f"{name}: 그린 땅이 data/eras.json의 자리와 다르다")
             elif any(place_ok(z) is None for z in loc.split("|")):
@@ -321,6 +415,10 @@ def check(text: str, data: Data) -> list[str]:
                     out.append(f"{name}: {why}")
         shapes = [e for e in g.iter() if _tag(e) in DRAWN - {"text"}]
         areas = [e for e in shapes if e.get("fill") not in (None, "none") and _tag(e) != "circle" or (_tag(e) == "circle" and float(e.get("r", 0)) > 14)]
+        if _named(g):  # 바다 위에도 까는 옅은 네모. 땅으로 자르거나 번지게 하지 않는다
+            if any(float(e.get("opacity", g.get("opacity", 1))) * float(e.get("fill-opacity", 1)) > 0.6 for e in areas):
+                out.append(f"{name}: 원문의 크기를 깐 네모를 진하게 칠했다")
+            return
         if kind != "route":
             for x, y in _points(g):
                 i, j = int((x - vx) / 10), int((y - vy) / 10)
@@ -345,7 +443,7 @@ def check(text: str, data: Data) -> list[str]:
                     out.append(f"{name}: 추정한 땅을 진하게 칠했다")
                     break
         size = g.get("data-size")
-        if g.get("data-nation") and re.search(r"지도 밖으로 더 나감: [^\n]*" + g.get("data-nation"), "\n".join("".join(e.itertext()) for e in root.iter() if _tag(e) == "text")):
+        if not new and g.get("data-nation") and re.search(r"지도 밖으로 더 나감: [^\n]*" + g.get("data-nation"), "\n".join("".join(e.itertext()) for e in root.iter() if _tag(e) == "text")):
             v = [q for e in areas if _tag(e) == "path" for z in rings(e.get("d")) for q in z]
             if v and size:  # 지도 끝에서 잘린 땅은 다 잴 수 없다. 끝에 닿는지와, 원문의 크기보다 크지 않은지만 본다
                 o = _opts(size)
@@ -382,7 +480,8 @@ def check(text: str, data: Data) -> list[str]:
             for key, v, word in (("ew", u, "동서"), ("ns", w, "남북")):
                 if key in o:
                     got, li = v[-1] - v[0] + 10, float(o[key])
-                    if not lo * li * 0.94 <= got <= hi * li * 1.06:
+                    least = 0 if new and g.get("data-fill") else lo * li * 0.94  # 네모를 깐 지도에서 모자란 것은 data-fill과 글로 적는다
+                    if not least <= got <= hi * li * 1.06:
                         out.append(f"{name}: {word} {li:.0f}리인데 그린 땅은 {got:.0f}km다({got / li:.2f}km가 1리)")
 
     def walk(e: ET.Element, clipped: bool) -> None:
@@ -418,11 +517,21 @@ def check(text: str, data: Data) -> list[str]:
         own: set[tuple[int, int]] = set()
         base_cells: set[tuple[int, int]] = set()
         for g in root.iter():
-            if g.get("data-role") == "base" and mine(g):
-                if not g.get("data-size"):
+            if g.get("data-role") == "base" and mine(g) and not _named(g):
+                four = _numbers(g.get("data-box", "")) if new else []
+                o, li = _opts(g.get("data-size", "")), 0.32 if y1 <= 342 else 0.355
+                b, when, name = (g.get("data-loc", "").partition(":")[2].split("/") + ["", ""])[:3] if g.get("data-loc", "").startswith("joint:") else ("", "", "")
+                joint = data.eras["때"].get(when, {}).get("나라", {}).get(name, {}).get("크기")
+                if len(four) == 4 and (joint or {"ew", "ns"} <= set(o)):  # 네모를 감싸는 좌표로 적은 것. 기운 만큼 넓어진 폭을 견준다
+                    ew, ns = (float(z) for z in (joint or (o["ew"], o["ns"])))
+                    li = li_of(data.eras, when) if joint else li
+                    want = _around(ew * li, ns * li, ((four[0] + four[2]) / 2, (four[1] + four[3]) / 2))
+                    drawn = (four[2] - four[0], four[3] - four[1])
+                    if any(abs(p - q) > 0.04 * q + 2 for p, q in zip(drawn, want)):
+                        out.append(f"바탕의 땅이 원문의 크기가 아니다. {ew:.0f}리와 {ns:.0f}리는 1리 {li}km로 {want[0]:.0f}×{want[1]:.0f}km인데 data-box는 {drawn[0]:.0f}×{drawn[1]:.0f}km다")
+                elif not g.get("data-size"):
                     out.append("바탕의 땅에 원문의 크기(data-size)가 없다")
                 else:
-                    o, li = _opts(g.get("data-size")), 0.32 if y1 <= 342 else 0.355
                     drawn = [float(z) for z in g.get("data-box", "0,0").split(",")]
                     if any(abs(a - float(o[k]) * li) > 2 for a, k in zip(drawn, ("ew", "ns"))):
                         out.append(f"바탕의 땅이 원문의 크기가 아니다. {o['ew']}리와 {o['ns']}리는 1리 {li}km로 {float(o['ew']) * li:.0f}×{float(o['ns']) * li:.0f}km다")
@@ -444,7 +553,7 @@ def check(text: str, data: Data) -> list[str]:
         if (spots["held"] or spots["raid"]) and not base_cells:
             out.append("원문의 동서와 남북의 크기를 바탕으로 깔지 않았다")
         for g in root.iter():
-            if g.get("data-kind") not in ("record", "guess") or not mine(g):
+            if g.get("data-kind") not in ("record", "guess") or not mine(g) or _named(g):
                 continue
             shapes = [e for e in g.iter() if _tag(e) == "path" and e.get("fill") not in (None, "none")]
             if not shapes or g.get("data-role") in ("neighbor", "compare"):
@@ -481,7 +590,7 @@ def check(text: str, data: Data) -> list[str]:
     lands: dict[str, set] = {}
     pale: dict[str, bool] = {}
     for g in root.iter():
-        if g.get("data-role") not in ("base", "neighbor"):
+        if g.get("data-role") not in ("base", "neighbor") or _named(g):
             continue
         shapes = [e for e in g.iter() if _tag(e) == "path" and e.get("fill") not in (None, "none")]
         m = NATION.search("".join(g.itertext()))

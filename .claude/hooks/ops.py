@@ -2,6 +2,7 @@
 
 prompt : 사용자의 말을 번호를 붙여 그대로 저장하고, 지킬 것을 문맥에 넣는다(UserPromptSubmit).
 gate   : 점검 세션이나 advisor에 보내기 전에, 받은 지시를 모두 대조했는지 본다(PreToolUse).
+         보내는 명령을 파일에 넣어 실행해도 본다. 경로에 변수가 있거나, 같은 명령에서 만든 파일이거나, 파일이 다른 파일을 불러도 본다.
 
 저장하는 곳은 local_sources/check/ 이며 Git에 올리지 않는다. 세션마다 파일을 따로 쓴다.
 대조표의 꼴:
@@ -72,14 +73,59 @@ def problems(log: Path, chk: Path):
     return out
 
 
-def sends_by_script(cmd: str) -> bool:
-    """실행하는 .py나 .sh 파일 안에서 다른 세션으로 보내는지 본다."""
-    for name in re.findall(r"(?:^|[;&|(\s])(?:python3?|bash|sh)\b[^|;&\n]*?([^\s\"']+\.(?:py|sh))\b", cmd, re.M):
-        for p in (Path(name), ROOT / name):
-            if p.is_file() and p.resolve() != Path(__file__).resolve():
-                if re.search(r"herdr[\s\"',]+agent[\s\"',]+prompt|['\"]agent['\"]\s*,\s*['\"]prompt['\"]|send-text", p.read_text(encoding="utf-8", errors="ignore")):
-                    return True
-                break
+# 파일 안에서 다른 세션으로 보내는 말
+INSIDE = re.compile(r"herdr(?:\.exe)?[\s\"',]+agent[\s\"',]+(?:prompt|send|run)\b|['\"]agent['\"]\s*,\s*['\"](?:prompt|send|run)['\"]|\bsend-text\b")
+# 파일을 실행하는 꼴: bash x.sh, python x.py, source x.sh, . x.sh, ./x.sh, "$D/x.sh"
+RUN = re.compile(r"(?:^|[;&|(\s])(?:(?:python3?|py|bash|sh|zsh|source|powershell(?:\.exe)?|pwsh)\b[^|;&\n]*?|\.[ \t]+|&[ \t]*)[\"']?([^\s\"';&|()]+\.(?:py|sh|ps1))\b"
+                 r"|(?:^|[;&|(]|\bdo\s|\bthen\s)[ \t]*(?:\w+=\S*[ \t]+|timeout[ \t]+\S+[ \t]+)*[\"']?([^\s\"';&|()=]+\.(?:py|sh|ps1))\b", re.M)
+
+
+def fill_vars(cmd: str) -> str:
+    """명령 안에서 정한 변수와 환경 변수를 값으로 바꾼다. 모르는 변수는 그대로 둔다."""
+    known = dict(os.environ)
+    known.update((k, v.strip("\"'")) for k, v in re.findall(r"(?:^|[\s;&|(])\$?(?:env:)?(\w+)[ \t]*=[ \t]*(\"[^\"\n]*\"|'[^'\n]*'|[^\s;&|()]+)", cmd))
+    for _ in range(3):  # 변수 안에 변수가 든 것까지
+        cmd = re.sub(r"\$\{?(?:env:)?(\w+)\}?", lambda m: known.get(m[1], m[0]), cmd)
+    return cmd
+
+
+def find(name: str):
+    for p in (Path(name), ROOT / name):
+        try:
+            if p.is_file():
+                return p.resolve()
+        except OSError:
+            pass
+    return None
+
+
+def body(p: Path) -> str:
+    return p.read_text(encoding="utf-8", errors="ignore")
+
+
+def sends_by_script(cmd: str, depth: int = 0) -> bool:
+    """실행하는 파일 안에서 다른 세션으로 보내는지 본다. 그 파일이 부르는 파일까지 세 겹을 본다."""
+    text = fill_vars(cmd)
+    for m in RUN.finditer(text):
+        name = m[1] or m[2]
+        if re.search(r"[*?\[\]]", name):  # 여러 파일을 뜻하는 이름은 실행하는 파일이 아니다
+            continue
+        p, base = find(name), re.split(r"[\\/]", name)[-1]
+        if p == Path(__file__).resolve():
+            continue
+        made = re.search(r"(?:>|\btee\b|\bcp\b|\bmv\b|Out-File|Set-Content)[^\n;]*" + re.escape(base), text)
+        if p and not made:
+            s = body(p)
+            if INSIDE.search(s) or (depth < 3 and sends_by_script(s, depth + 1)):
+                return True
+            continue
+        # 아직 없거나 이 명령이 만드는 파일: 명령에 적힌 글, 명령에 나온 파일, 이름이 같은 파일을 본다
+        if depth:
+            continue
+        near = [q for q in (find(z) for z in re.findall(r"[^\s\"';&|()<>=#]+\.(?:py|sh|ps1)\b", text)) if q and q != Path(__file__).resolve()]
+        near += [q for d in ("local_sources", "src") if (ROOT / d).is_dir() for q in (ROOT / d).rglob(base)] if not p else []
+        if INSIDE.search(text) or any(INSIDE.search(body(q)) for q in near):
+            return True
     return False
 
 

@@ -7,22 +7,24 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
+import anchors
 import check_eras as c
 import check_maps as m
 
 ERAS = json.loads((ROOT / "data/eras.json").read_text(encoding="utf-8"))
 PASSAGES = m.Data().passages
+ANCHORS = anchors.load(ROOT / "data/anchors.json")
 
 
 class CheckEras(unittest.TestCase):
     def bad(self, change, word: str) -> None:
         e = copy.deepcopy(ERAS)
         change(e)
-        got = c.check(e, PASSAGES)
+        got = c.check(e, PASSAGES, ANCHORS)
         self.assertTrue(any(word in g for g in got), f"{word!r}을(를) 잡지 못함: {got}")
 
     def test_published_places_pass(self) -> None:
-        self.assertEqual(c.check(ERAS, PASSAGES), [])
+        self.assertEqual(c.check(ERAS, PASSAGES, ANCHORS), [])
 
     def test_border_of_the_size_record_must_hold(self) -> None:
         """169번. 크기를 적은 글의 "서쪽은 백제"가 다른 글에 밀려서는 안 된다."""
@@ -41,6 +43,13 @@ class CheckEras(unittest.TestCase):
             for n, p in e["갈래"]["다"]["보기"]["557"].items():
                 p[1] -= 8
         self.bad(move, "이어지지 않는다")
+
+    def test_recorded_loss_allows_only_half(self) -> None:
+        """잃은 기록이 있는 사이만 절반쯤 이어져도 된다. 적지 않으면 떨어뜨린다."""
+        def forget(e):
+            for t in e["때"].values():
+                t.pop("바뀜", None)
+        self.bad(forget, "이어지지 않는다")
 
     def test_side_must_be_in_the_text(self) -> None:
         self.bad(lambda e: e["때"]["660"]["사방"][0].update(쪽="동북"), "라는 말이")
