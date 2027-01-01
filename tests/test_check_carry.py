@@ -64,9 +64,10 @@ class Carry(unittest.TestCase):
         out = self.pair([*THREE, SAMHAN], THREE, "이어짐: 삼한, 신라가 아우름", "이어짐: 삼한, 009년에 백제가 아우름")
         self.assertEqual(out, ["'이어짐: 삼한' 줄에 해가 없다"])
 
-    def test_half_is_the_limit(self):
-        self.assertEqual(self.pair([*THREE, SAMHAN], [*THREE, ("삼한", box(0, 300, 200, 400))]), [])
-        self.assertIn("55%", self.pair([*THREE, SAMHAN], [*THREE, ("삼한", box(0, 300, 180, 400))])[0])
+    def test_four_tenths_is_the_limit(self):
+        # 땅의 45%가 사라진 지도가 통과한 일이 있어 절반에서 열에 넷으로 조였다
+        self.assertEqual(self.pair([*THREE, SAMHAN], [*THREE, ("삼한", box(0, 300, 240, 400))]), [])
+        self.assertIn("삼한", " ".join(self.pair([*THREE, SAMHAN], [*THREE, ("삼한", box(0, 300, 200, 400))])))
 
     def test_pieces_are_added_together(self):
         """한 나라의 땅이 여럿이고 서로 겹쳐도 합쳐서 센다"""

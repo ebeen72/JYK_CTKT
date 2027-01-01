@@ -8,15 +8,14 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import check_maps as c
 
-ERAS = {"때": {"100": {"1리_km": 0.32, "나라": {"부여": {"크기": [2000, 1000]}}}}, "갈래": {"가": {"보기": {"100": {"부여": [37.0, 121.0]}}}}}
 FILES = {"passages.jsonl": {"원문": "方二千里", "책": "삼국지", "쓰임": [{"번호": "글1", "해": [1, 300], "언제": "3세기", "종류": ["크기"]}]},
-         "solved_places.json": {"고을": {}}, "map_places.json": {"새긴 글": {}, "도시": {}}, "eras.json": ERAS}
+         "solved_places.json": {"고을": {"가운데": [37.0, 121.0]}}, "map_places.json": {"새긴 글": {}, "도시": {}}}
 LAND = "M-600,-800L200,-800L200,500L-600,500Z"  # 동쪽 200km부터는 바다
 SQUARE = "M-320,-160L320,-160L320,160L-320,160Z"  # 2,000 × 1,000리, 1리 0.32km
 ON_LAND = "M-320,-160L200,-160L200,160L-320,160Z"
-AT = 'data-kind="guess" data-src="글1" data-loc="joint:가/100/부여"'
+AT = 'data-kind="guess" data-src="글1" data-loc="solved:가운데"'
 PALE = f'<g {AT} data-size="부여"><path d="{SQUARE}" fill="red" opacity=".2"/></g>'
-DARK = f'<g {AT} clip-path="url(#c1)" data-role="base" data-land="부여" data-fill="81" data-box="-320,-160,320,160"><path d="{ON_LAND}" fill="red" opacity=".5" filter="url(#soft)"/></g>'
+DARK = f'<g {AT} clip-path="url(#c1)" data-role="base" data-land="부여" data-size="ew=2000;ns=1000;km=0.32,0.32" data-fill="81" data-box="-320,-160,320,160"><path d="{ON_LAND}" fill="red" opacity=".5" filter="url(#soft)"/></g>'
 TEXT = f'<g {AT} data-land="부여"><text x="0" y="0">부여(추정)</text><text x="0" y="30">원문의 크기 가운데 뭍 81%</text><text x="0" y="60">크기가 모자람</text></g>'
 
 
@@ -47,17 +46,29 @@ class NewMaps(unittest.TestCase):
 
     def test_old_map_is_not_touched(self) -> None:
         """값이 나라 이름인 data-size가 없으면 새 규칙을 걸지 않는다."""
-        old = DARK.replace(' data-fill="81" data-box="-320,-160,320,160"', ' data-size="ew=2000;ns=1000;km=0.25,0.32" data-box="640,320"')
+        old = DARK.replace(' data-fill="81" data-box="-320,-160,320,160"', ' data-box="640,320"').replace("km=0.32,0.32", "km=0.25,0.32")
         self.good(old + TEXT.replace("원문의 크기 가운데 뭍 81%", "").replace("크기가 모자람", ""))
 
-    def test_land_may_keep_the_old_size(self) -> None:
-        """칠한 땅에 옛 꼴의 크기(ew=…)를 함께 단 것. 모자란 것은 글로 적었으면 되고, 넘치는 것은 그대로 떨어진다."""
-        both = DARK.replace(' data-land="부여"', ' data-land="부여" data-size="ew=2000;ns=1000;km=0.32,0.32"')
-        self.good(PALE + both + TEXT)
-        self.bad(PALE + both.replace("ew=2000", "ew=1000") + TEXT, "동서 1000리인데")
+    def test_painted_land_is_measured(self) -> None:
+        """모자란 것은 글로 적었으면 되고, 넘치는 것은 떨어진다. 크기를 달지 않은 바탕의 땅도 떨어진다."""
+        self.bad(PALE + DARK.replace("ew=2000", "ew=1000") + TEXT, "동서 1000리인데")
+        self.bad(PALE + DARK.replace(' data-size="ew=2000;ns=1000;km=0.32,0.32"', "") + TEXT, "원문의 크기(data-size)가 없다")
+
+    def test_place_from_the_dropped_lanes_is_refused(self) -> None:
+        """한 나라를 한 지역에 놓고 처음부터 끝까지 묶어 푼 자리(joint)는 자리의 근거가 되지 못한다(210번)."""
+        self.bad(PALE + DARK.replace("solved:가운데", "joint:가/100/부여") + TEXT, "자리의 근거를 확인할 수 없다")
+
+    def test_carried_land_needs_a_reason(self) -> None:
+        """앞 시기의 땅은 네모가 없어도 되지만, 그렇게 적지 않으면 크기 검사를 피하는 길이 된다(209번 감시)."""
+        old = f'<g data-kind="guess" data-src="글1" data-loc="solved:가운데" clip-path="url(#c1)" data-role="neighbor" data-land="삼한"><path d="{ON_LAND}" fill="red" opacity=".2" filter="url(#soft)"/></g>'
+        say = lambda t: f'<g data-kind="guess" data-src="글1" data-loc="solved:가운데" data-nation="삼한"><text x="0" y="200">삼한{t}(추정)</text></g>'
+        words = lambda t, o=old: [z for z in c.check(svg(PALE + DARK + TEXT + o + say(t)), self.data) if "삼한" in z and "겹치" not in z]
+        self.assertEqual(words("의 앞 시기 땅"), [])
+        self.assertTrue(any("까닭" in z for z in words("")))
+        self.assertTrue(any("진하게" in z for z in words("의 앞 시기 땅", old.replace('opacity=".2"', 'opacity=".65"'))))
 
     def test_square_for_every_land(self) -> None:
-        other = '<g data-kind="guess" data-src="글1" data-loc="joint:가/100/부여" data-land="삼한"><text x="0" y="0">삼한</text></g>'
+        other = '<g data-kind="guess" data-src="글1" data-loc="solved:가운데" data-land="삼한"><text x="0" y="0">삼한</text></g>'
         self.bad(PALE + DARK + TEXT + other, "삼한: 원문의 크기를 깐 네모(data-size)가 0개다")
         self.bad(PALE + PALE + DARK + TEXT, "부여: 원문의 크기를 깐 네모(data-size)가 2개다")
         self.bad(PALE + DARK.replace(' data-land="부여"', ' data-nation="부여"'), "나라(data-land)가 없다")
@@ -99,6 +110,11 @@ class NewMaps(unittest.TestCase):
         self.bad(PALE + DARK + TEXT.replace("크기가 모자람", ""), "'크기가 모자람'이라고 적지 않았다")
         self.good(PALE + DARK.replace('data-fill="81"', 'data-fill="90"') + TEXT.replace("81%", "90%").replace("크기가 모자람", ""))
         self.bad(PALE + DARK.replace('data-fill="81"', 'data-fill="89"') + TEXT.replace("81%", "89%").replace("크기가 모자람", ""), "'크기가 모자람'이라고 적지 않았다")
+
+    def test_li_of_each_time(self) -> None:
+        self.assertEqual(c.li_of({"1리_km": 0.4, "때": {"100": {"1리_km": 0.32}, "200": {}}}, "100"), 0.32)
+        self.assertEqual(c.li_of({"1리_km": 0.4, "때": {"200": {}}}, "200"), 0.4)
+        self.assertEqual(c.li_of({"때": {}}, "100"), 0.355)
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ DATA = c.Data()
 DATA.passages.update({
     "글-4세기": {"해": [[265, 420]], "언제": "진나라 때", "종류": {"그 밖"}, "글": "在遼東之東千里", "책": "진서"},
     "글-6세기": {"해": [[557, 581]], "언제": "북주 때", "종류": {"크기"}, "글": "東四百八十里 東千三百里", "책": "주서"},
+    "글-사방": {"해": [[557, 581]], "언제": "북주 때", "종류": {"크기"}, "글": "地方千里 東四百八十里", "책": "주서"},
     "글-때모름": {"해": [[600, 660]], "언제": "해 없음", "종류": {"크기"}, "글": "", "책": "구당서"},
     "글-뒤의책": {"해": [[557, 581]], "언제": "560년", "종류": {"싸움"}, "글": "", "책": "삼국사기"},
 })
@@ -108,6 +109,11 @@ class CheckMaps(unittest.TestCase):
         two = rect(X, Y, 165, 330) + rect(X + 300, Y, 90, 90)
         self.bad(svg(GOOD.replace(rect(X, Y, 165, 330), two)), "여러 조각")
 
+    def test_layers_do_not_cut_each_other(self) -> None:
+        """짙기를 달리해 같은 땅을 겹쳐 칠한 것은 한 덩어리로 본다. 안쪽 겹이 바깥 겹에 구멍을 내지 않는다."""
+        inner = f'<path d="{rect(X, Y, 100, 200)}" fill="var(--b)" opacity=".5" filter="url(#soft)"/><path d="{rect(X, Y, 40, 80)}" fill="var(--b)" opacity=".5" filter="url(#soft)"/>'
+        self.assertEqual(c.check(svg(GOOD.replace("</g>", inner + "</g>", 1) if GOOD.count("<text") == 0 else GOOD.replace("<text", inner + "<text", 1)), DATA), [])
+
     def test_misfit_must_be_told(self) -> None:
         """안 맞는 곳을 땅에 덧붙이거나 구멍을 뚫지 않고, 설명에 적으면 통과한다."""
         x, y = c.project(*DATA.solved["北平"])
@@ -171,6 +177,44 @@ class CheckMaps(unittest.TestCase):
         a = GOOD.replace('data-role="base"', 'data-role="base" data-nation="백제"').replace('data-role="held"', 'data-role="held" data-nation="백제"')
         self.bad(svg(a + note), "지도 끝에 닿지 않는다")
         self.bad(svg(a.replace(rect(X, Y, 165, 330), rect(X, Y, 1400, 330)) + note), "크게 그렸다")
+
+    def test_square_li_read_as_area(self) -> None:
+        """"사방 몇 리"를 넓이로 읽은 땅(209번). 넓이만 맞으면 통과시키지 않는다."""
+        side = 355.0
+        long = lambda w, h, dx=0: rect(X + dx, Y, w, h)
+        note = lambda t: f'<g data-kind="ui"><text x="0" y="-880">{t}</text></g>'
+        g = lambda d, more="", src="글-사방", size="ew=1000;ns=1000;km=0.355,0.355": (
+            f'<g data-kind="guess" data-role="base" data-read="area" data-src="{src}" data-loc="solved:柳城" data-size="{size}">'
+            f'<path data-core="1" d="{d}" fill="var(--b)" opacity=".5" filter="url(#soft)"/>{more}<text x="{X:.0f}" y="{Y:.0f}">땅(추정)</text></g>')
+        told = note("넓이로 읽음: 동서 1.4배, 남북 0.7배")
+        self.assertEqual(c.check(svg(g(long(side * 1.4, side / 1.4)) + told), DATA), [])
+        self.bad(svg(g(long(side * 1.4, side * 1.0)) + told), "넓이가 원문")
+        self.bad(svg(g(long(side * 1.4, side / 1.4))), "폭이 원문의 몇 배인지")
+        self.bad(svg(g(long(side * 1.4, side / 1.4)) + note("넓이로 읽음: 동서 1.0배, 남북 0.7배")), "폭이 원문의 몇 배인지")
+        two = rect(X, Y, 250, 250) + rect(X - 380, Y, 252, 252)
+        self.bad(svg(g(two) + note("넓이로 읽음: 동서 1.8배, 남북 0.7배")), "한 덩어리가 아니다")
+        self.bad(svg(g(long(side * 1.4, side / 1.4, -330)) + told), "잰 자리를 품지 않는다")
+        self.bad(svg(g(long(side * 1.4, side / 1.4), src="글-6세기") + told), "사방 몇 리라는 글이 아니다")
+        self.bad(svg(g(long(side * 1.4, side / 1.4), size="ew=1400;ns=714;km=0.355,0.355") + told), "사방 몇 리라는 글이 아니다")
+        self.bad(svg(g(long(side * 1.4, side / 1.4)).replace(' data-core="1"', "") + told), "짙은 땅(data-core)")
+        self.bad(svg(g(long(320 * 1.4, 320 / 1.4), size="ew=1000;ns=1000;km=0.32,0.32") + told), "1리가 0.355km가 아니다")
+        # 해까지 넣어 센 넓이는 그렇게 적은 글이 있고, 지도에 적었을 때만 받는다
+        sea = g(rect(300, Y, 500, 252)).replace("solved:柳城", "chosen:柳城;동쪽 해까지 걸쳐 놓음").replace('data-read="area"', 'data-read="area" data-sea="1"')
+        self.bad(svg(sea + note("넓이로 읽음: 동서 1.4배, 남북 0.7배. 해까지 넣은 넓이")), "해까지 넣어 셀 글이 없다")
+        DATA.passages["글-사방해"] = {**DATA.passages["글-사방"], "글": "各在山海間 地合方千里"}
+        far = sea.replace("글-사방", "글-사방해").replace("chosen:柳城", "chosen:柳城")
+        got = [z for z in c.check(svg(far + note("넓이로 읽음: 동서 1.4배, 남북 0.7배. 해까지 넣은 넓이")), DATA) if "넓이" in z and "물에" not in z and "뭍" not in z]
+        self.assertEqual(got, [])
+        self.bad(svg(far + note("넓이로 읽음: 동서 1.4배, 남북 0.7배")), "해까지 넣은 넓이라고 적지")
+        # 크기를 빼거나, 테두리와 가지로 넓이만 맞추거나, 해로 채우는 길(감시가 찾은 것)
+        self.bad(svg(g(long(900, 40)).replace(' data-size="ew=1000;ns=1000;km=0.355,0.355"', "") + told), "원문의 크기(data-size)가 없다")
+        ring = rect(X, Y, 480, 480) + rect(X, Y, 326, 326)
+        self.bad(svg(g(ring).replace('data-core="1"', 'data-core="1" fill-rule="evenodd"') + told), "안에 빈 곳이")
+        cross = "M" + "L".join(f"{a:.0f},{b:.0f}" for a, b in ((X - 340, Y - 50), (X - 50, Y - 50), (X - 50, Y - 340), (X + 50, Y - 340), (X + 50, Y - 50), (X + 340, Y - 50), (X + 340, Y + 50), (X + 50, Y + 50), (X + 50, Y + 340), (X - 50, Y + 340), (X - 50, Y + 50), (X - 340, Y + 50))) + "Z"
+        self.bad(svg(g(cross) + told), "가지를 뻗어")
+        self.bad(svg(far + note("넓이로 읽음: 동서 1.4배, 남북 0.7배. 해까지 넣은 넓이이고 뭍은 99%")), "뭍의 비율을 적지 않았거나 다르다")
+        wide = f'<path d="{rect(X - 60, Y, 800, 700)}" fill="var(--b)" opacity=".2" filter="url(#soft)"/>'
+        self.bad(svg(g(long(side * 1.4, side / 1.4), wide) + told), "옅은 땅이 너무 넓다")
 
     def test_published_maps_pass(self) -> None:
         """쟁점 문서가 싣는 지도는 모두 본다. 표시가 없으면 떨어진다."""
